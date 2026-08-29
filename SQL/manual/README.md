@@ -1,10 +1,10 @@
-# 📘 SQL — Manual Tổng Quan
+# SQL — Manual Tổng Quan
 
 > Folder này chứa toàn bộ tài liệu học SQL từ cơ bản đến nâng cao, phục vụ cho vai trò **Data Engineer**.
 
 ---
 
-## 🎯 Mục Tiêu
+## Mục Tiêu
 
 - Nắm vững SQL queries: SELECT, WHERE, JOIN, GROUP BY, HAVING
 - Thành thạo Window Functions (ROW_NUMBER, RANK, LAG, LEAD)
@@ -14,11 +14,11 @@
 
 ---
 
-## 📂 Cấu Trúc Folder
+## Cấu Trúc Folder
 
 ```
 SQL/
-├── manual/                ← 📘 Bạn đang ở đây
+├── manual/                ← Bạn đang ở đây
 │   ├── README.md          ← Tổng quan & điều hướng
 │   ├── 01_select_where.md ← SELECT, WHERE, LIKE, IN, BETWEEN
 │   ├── 02_joins.md        ← INNER, LEFT, RIGHT, FULL, CROSS JOIN
@@ -33,7 +33,7 @@ SQL/
 
 ---
 
-## 🗺️ Lộ Trình Học
+## Lộ Trình Học
 
 ```
 1. SELECT & WHERE (cơ bản nhất)
@@ -53,15 +53,15 @@ SQL/
 
 ---
 
-## 🔗 Liên Kết Với DE_Hub
+## Liên Kết Với DE_Hub
 
-- 📄 Roadmap chi tiết: `DE_Hub/roadmap/level-1-beginner/02_sql/`
-- 💻 Bài tập thực hành: `DE_Hub/practice/sql/`
-- 📊 Tracking tiến độ: `DE_Hub/notes/tong_hop.md`
+- Roadmap chi tiết: `DE_Hub/roadmap/level-1-beginner/02_sql/`
+- Bài tập thực hành: `DE_Hub/practice/sql/`
+- Tracking tiến độ: `DE_Hub/notes/tong_hop.md`
 
 ---
 
-## 📚 Tài Nguyên Bổ Sung
+## Tài Nguyên Bổ Sung
 
 | Nguồn | Loại | Link |
 |-------|------|------|

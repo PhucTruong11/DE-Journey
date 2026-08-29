@@ -59,7 +59,7 @@ SELECT * FROM employees ORDER BY salary DESC LIMIT 10 OFFSET 20; -- Trang 3
 
 ---
 
-## 💡 Tips
+## Tips
 
 - `SELECT *` chỉ dùng khi explore data, production nên chỉ lấy cột cần thiết
 - `LIKE` với `%` ở đầu (VD: `'%son'`) không dùng được index → chậm

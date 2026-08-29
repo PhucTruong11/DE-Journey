@@ -1,4 +1,4 @@
-# 📖 Subquery & CTE
+# Subquery & CTE
 
 ## Subquery — Query lồng trong query
 
@@ -95,7 +95,7 @@ SELECT * FROM org_chart ORDER BY level;
 
 ---
 
-## 💡 CTE vs Subquery — Khi nào dùng cái nào?
+## CTE vs Subquery — Khi nào dùng cái nào?
 
 | Tiêu chí | Subquery | CTE |
 |----------|----------|-----|
@@ -104,4 +104,4 @@ SELECT * FROM org_chart ORDER BY level;
 | Recursive | Không hỗ trợ | Hỗ trợ |
 | Performance | Tương đương | Tương đương (optimizer xử lý giống nhau) |
 
-> 🎯 **Quy tắc**: Ưu tiên dùng **CTE** — dễ đọc, dễ debug, dễ maintain.
+> **Quy tắc**: Ưu tiên dùng **CTE** — dễ đọc, dễ debug, dễ maintain.
