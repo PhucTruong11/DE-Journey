@@ -1,4 +1,4 @@
-# 📖 DDL & DML — Tạo/Sửa Bảng & Dữ Liệu
+# DDL & DML — Tạo/Sửa Bảng & Dữ Liệu
 
 ## DDL — Data Definition Language (cấu trúc bảng)
 
@@ -107,7 +107,7 @@ DROP INDEX idx_emp_department;
 
 ---
 
-## 💡 Tips
+## Tips
 
 - `TRUNCATE` nhanh hơn `DELETE` vì không log từng dòng
 - Luôn có `WHERE` trong `UPDATE`/`DELETE` — không có WHERE = sửa/xóa TẤT CẢ

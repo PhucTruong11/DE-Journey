@@ -1,4 +1,4 @@
-# 📖 Window Functions — Phân Tích Nâng Cao
+# Window Functions — Phân Tích Nâng Cao
 
 > Window Functions cho phép tính toán trên một "cửa sổ" các dòng liên quan mà **không gộp dòng** như GROUP BY.
 
@@ -93,7 +93,7 @@ FROM employees;
 
 ---
 
-## 💡 Tips
+## Tips
 
 - Window Function **không gộp dòng** (khác GROUP BY)
 - Dùng `PARTITION BY` như `GROUP BY` nhưng giữ nguyên số dòng

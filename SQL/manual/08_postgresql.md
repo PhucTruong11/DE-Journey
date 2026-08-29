@@ -1,4 +1,4 @@
-# 📖 PostgreSQL — Quản Trị & Thực Hành
+# PostgreSQL — Quản Trị & Thực Hành
 
 ## PostgreSQL là gì?
 
@@ -89,7 +89,7 @@ CREATE TABLE orders (
 
 ---
 
-## ⚡ Index & Performance
+## Index & Performance
 
 ```sql
 -- Tạo index
@@ -106,7 +106,7 @@ SELECT pg_size_pretty(pg_indexes_size('orders'));
 
 ---
 
-## 💡 Tips
+## Tips
 
 - Luôn dùng `SERIAL` hoặc `BIGSERIAL` cho primary key auto-increment
 - `TIMESTAMP WITH TIME ZONE` (timestamptz) tốt hơn `TIMESTAMP` thường

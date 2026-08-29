@@ -1,4 +1,4 @@
-# 📖 SQL Nâng Cao — Index, EXPLAIN, Partitioning
+# SQL Nâng Cao — Index, EXPLAIN, Partitioning
 
 ## EXPLAIN ANALYZE — Phân tích hiệu năng query
 
@@ -87,7 +87,7 @@ GROUP BY DATE_TRUNC('month', hire_date);
 
 ---
 
-## 💡 Tips
+## Tips
 
 - Luôn chạy `EXPLAIN ANALYZE` trước khi tối ưu
 - Index không phải silver bullet — quá nhiều index làm INSERT/UPDATE chậm
