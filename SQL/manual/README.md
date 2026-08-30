@@ -26,7 +26,9 @@ SQL/
 │   ├── 04_subquery_cte.md ← Subquery, CTE, EXISTS
 │   ├── 05_window_functions.md ← ROW_NUMBER, RANK, LAG, LEAD, SUM OVER
 │   ├── 06_ddl_dml.md      ← CREATE, ALTER, INSERT, UPDATE, DELETE
-│   └── 07_advanced.md     ← Index, EXPLAIN, Partitioning, Materialized View
+│   ├── 07_advanced.md     ← Index, EXPLAIN, Partitioning, Materialized View
+│   ├── 08_postgresql.md   ← Quản trị & Thực hành PostgreSQL
+│   └── 09_sql_functions_reference.md ← Tổng hợp toàn bộ các nhóm hàm
 ├── Manual_SQL/            ← Ảnh chụp tài liệu tham khảo
 └── Top_Questions_SQL/     ← Ảnh chụp câu hỏi phỏng vấn SQL
 ```
@@ -49,6 +51,8 @@ SQL/
 6. DDL & DML (tạo/sửa bảng & dữ liệu)
    ↓
 7. Advanced (tối ưu, indexing)
+   ↓
+8. SQL Functions Reference (tổng ôn tập các hàm)
 ```
 
 ---
