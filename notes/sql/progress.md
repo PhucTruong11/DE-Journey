@@ -828,16 +828,56 @@ CROSS JOIN LATERAL (
 
 ---
 
-## 💡 Tips Hay
+## 💡 Kinh nghiệm thực chiến & Mẹo (Từ quá trình học)
 
-- Dùng `--` để viết comment trong SQL
-- `DISTINCT` để loại bỏ giá trị trùng lặp: `SELECT DISTINCT country FROM customers`
-- Chữ string phải có dấu nháy đơn `''`, số thì không cần
-- `=` để so sánh bằng (không phải `==` như Python)
-- Luôn dùng `WHERE` khi `UPDATE` / `DELETE` để tránh xóa/sửa toàn bộ bảng
-- Ưu tiên CTE (`WITH ... AS`) hơn subquery lồng nhau → code sạch, dễ debug
-- `EXPLAIN ANALYZE` là "bạn thân" khi tối ưu query chậm
-- Đặt tên alias có ý nghĩa: `c` cho customers, `o` cho orders, `p` cho products
+### 1. Kinh nghiệm chọn & xử lý JOIN
+- **Khi nào dùng `INNER JOIN` vs `LEFT JOIN`?**
+  - **`INNER JOIN`**: Dùng khi chỉ phân tích những đối tượng CHẮC CHẮN đã có dữ liệu ở cả 2 bên. *(Ví dụ: Tính điểm học lực của sinh viên ĐÃ THI, danh sách đơn hàng ĐÃ BÁN).*
+  - **`LEFT JOIN`**: Dùng khi cần GIỮ LẠI toàn bộ danh sách gốc bất kể họ đã phát sinh hành động hay chưa. *(Ví dụ: Lấy danh sách toàn bộ khách hàng kể cả người CHƯA TỪNG mua hàng, ứng viên CHƯA phỏng vấn).*
+
+- **Mẹo lọc dữ liệu thiếu (NULL) / Tìm đối tượng "chưa từng làm gì":**
+  - Hãy dùng `LEFT JOIN` và chọn cột ID của bảng bên phải `IS NULL`. *(Ví dụ: `WHERE orders.id IS NULL` → Khách hàng chưa mua hàng bao giờ).*
+  - **Bẫy:** Tránh đặt điều kiện `WHERE` trên bảng bên trái *(Ví dụ: `users.id IS NULL`)* vì cột gốc bên trái luôn luôn có giá trị trong trường hợp `LEFT JOIN`.
+
+- **Xử lý giá trị rỗng khi JOIN:**
+  - Nếu dùng `LEFT JOIN`, các hàm tính toán bên phải có thể trả về `NULL`.
+  - **Mẹo:** Luôn dùng `COALESCE(SUM(...), 0)` hoặc `COALESCE(ROUND(...), 0)` để đưa giá trị `NULL` về `0` cho an toàn và dễ tính toán tiếp.
+
+### 2. Các nhóm hàm SQL thông dụng & Dấu hiệu nhận biết
+- **Window Functions (Hàm phân tích / xếp hạng):**
+  - *Đặc điểm:* Luôn đi kèm với mệnh đề `OVER (PARTITION BY ... ORDER BY ...)`.
+  - `ROW_NUMBER()`: Đánh số thứ tự liên tục 1, 2, 3... *(Ví dụ: xếp hàng ứng viên từ cao xuống thấp).*
+  - `DENSE_RANK()`: Đánh thứ hạng, đồng hạng thì bằng số và **KHÔNG nhảy số** phía sau. *(Ví dụ: Xếp loại học lực sinh viên, điểm bằng nhau cùng hạng).*
+  - `PERCENT_RANK()`: Tính vị trí phần trăm từ `0` đến `1` (hoặc `0%` đến `100%`).
+  - `NTILE(n)`: Chia đều toàn bộ tập dữ liệu thành `n` nhóm bằng nhau. *(Ví dụ: `NTILE(4)` chia thành 4 nhóm quartile).*
+
+- **Aggregate Functions (Hàm gom nhóm tổng hợp):**
+  - *Đặc điểm:* Bắt buộc đi kèm với `GROUP BY` cho các cột nằm ngoài hàm tổng hợp trong `SELECT`.
+  - Bao gồm: `COUNT()`, `SUM()`, `AVG()`, `MIN()`, `MAX()`.
+
+- **Scalar Functions (Hàm biến đổi dữ liệu từng dòng):**
+  - `ROUND(giá_trị, n)`: Làm tròn `n` chữ số thập phân.
+  - `CASE WHEN ... THEN ... ELSE ... END`: Cấu trúc điều kiện rẽ nhánh. *(Ví dụ: phân loại điểm Excellent, Good, Fair).*
+  - `COALESCE(val1, val2, ...)`: Lấy giá trị ĐẦU TIÊN khác `NULL`.
+
+### 3. Mẹo & Bẫy cần lưu ý khi viết SQL
+- **Mẹo nhớ thứ tự viết code:**
+  - `SELECT` $\rightarrow$ `FROM` $\rightarrow$ `JOIN ... ON` $\rightarrow$ `WHERE` $\rightarrow$ `GROUP BY` $\rightarrow$ `HAVING` $\rightarrow$ `ORDER BY` $\rightarrow$ `LIMIT`.
+
+- **Mẹo nhớ thứ tự SQL thực thi (Logic Engine bên dưới):**
+  - `FROM / JOIN` $\rightarrow$ `WHERE` $\rightarrow$ `GROUP BY` $\rightarrow$ `HAVING` $\rightarrow$ `SELECT (Window Functions)` $\rightarrow$ `ORDER BY` $\rightarrow$ `LIMIT`.
+  - *(Nhờ thứ tự này, bạn luôn nhớ rằng `WHERE` chạy TRƯỚC `GROUP BY`, còn `ORDER BY` và `LIMIT` thì chạy SAU CÙNG).*
+
+- **Tránh lỗi phân biệt chữ hoa/thường & gõ sai:**
+  - Luôn kiểm tra kỹ chính tả giá trị chuỗi *(Ví dụ: 'Electronics' có chữ r, không phải 'Electonics')*.
+  - Mặc định lọc chuỗi trong SQL có phân biệt chữ hoa/thường (Case-Sensitive). Hãy dùng `LOWER(col) = 'giá_trị_thường'` nếu cần.
+
+- **Lưu ý tiêu chuẩn đầu ra (Tips làm bài tập/Thực tế):**
+  - Nếu bài toán yêu cầu: *"Bằng điểm thì xếp cùng hạng và KHÔNG bỏ trống hạng tiếp theo"*, hãy nghĩ ngay tới **`DENSE_RANK()`**.
+  - Nếu yêu cầu tie-break (xử lý khi bằng điểm): **LUÔN thêm cột thứ 2 vào `ORDER BY`**. *(Ví dụ: `ORDER BY avg_score DESC, student_code ASC` — ưu tiên điểm, nếu bằng điểm thì ưu tiên mã sinh viên theo Alphabet).*
+  - `DISTINCT` để loại bỏ giá trị trùng lặp.
+  - Dùng `--` để viết comment trong SQL.
+  - `EXPLAIN ANALYZE` là "bạn thân" khi cần tối ưu query chậm.
 
 ---
 
