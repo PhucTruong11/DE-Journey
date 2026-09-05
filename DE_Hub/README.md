@@ -47,6 +47,29 @@ Trong kiến trúc dữ liệu hiện đại, việc hiểu và phân biệt 3 m
 
 ---
 
+## 💡 Tư Duy Nghề Nghiệp Trong Kỷ Nguyên AI
+
+Nếu bạn còn là sinh viên hoặc đang mới bắt đầu định hướng, với sự phát triển của AI hiện tại, không nên chỉ đi theo lối mòn truyền thống (chỉ làm Backend hay Frontend cơ bản). Hãy trang bị tư duy và kỹ năng để thích ứng:
+
+1. **Tiếng Anh là điều kiện tiên quyết:** 
+   - Có chứng chỉ thì rất tốt, nhưng quan trọng nhất là **tối thiểu phải giao tiếp và làm việc được bằng Tiếng Anh**.
+
+2. **Tập trung vào nền tảng (Foundation):**
+   - Học sâu về **Data Structure** (Cấu trúc dữ liệu).
+   - **Application Architecture** (Kiến trúc ứng dụng).
+   - **SDLC** (Software Development Life Cycle) & **Cloud**.
+   - **CI/CD Automation** (Tự động hóa tích hợp và triển khai).
+
+3. **Làm chủ AI Agentic Coding:**
+   - Khi đã nắm chắc các nền tảng trên, hãy học cách sử dụng AI Agent để điều khiển chúng. AI sẽ đóng vai trò như các "worker" thực hiện công việc và task code, còn bạn là người kiểm soát (control) và định hướng.
+
+4. **Sự dịch chuyển vai trò (Role Shift):**
+   - Lúc này, bạn không còn thuần túy đóng vai trò "Dev" (thợ gõ code) nữa, mà sẽ tiến tới vai trò **Product Operation Engineer**.
+   - Bạn là người hiểu sâu về sản phẩm, hiểu kiến trúc của sản phẩm đó và biết cách triển khai nó hoạt động trơn tru tới tận tay khách hàng (end-user).
+   - Và đặc biệt, **phải làm được tất cả những điều trên bằng Tiếng Anh.**
+
+---
+
 ## 📂 Cấu Trúc Thư Mục (Repository Structure)
 
 Cấu trúc hiện tại của repository tập trung hoàn toàn vào lộ trình học tập, tài liệu lý thuyết chi tiết và các hướng dẫn đi kèm:
