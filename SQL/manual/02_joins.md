@@ -72,14 +72,14 @@ ORDER BY so_nhan_vien DESC;
 ### Lưu ý
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
-│ INNER JOIN có thể GIẢM số dòng so với bảng gốc!                   │
+│ INNER JOIN có thể GIẢM số dòng so với bảng gốc!                     │
 │                                                                     │
-│ Nếu bạn JOIN bảng orders (1000 dòng) với customers (500 dòng)      │
-│ mà có 50 orders không có customer_id hợp lệ                       │
-│ → kết quả chỉ còn 950 dòng                                        │
+│ Nếu bạn JOIN bảng orders (1000 dòng) với customers (500 dòng)       │
+│ mà có 50 orders không có customer_id hợp lệ                         │
+│ → kết quả chỉ còn 950 dòng                                          │
 │                                                                     │
-│ → Đây là "data loss ẩn" — nếu không biết thì nghĩ dữ liệu đầy đủ │
-│   nhưng thực ra đã mất 50 đơn hàng                                │
+│ → Đây là "data loss ẩn" — nếu không biết thì nghĩ dữ liệu đầy đủ    │  
+│   nhưng thực ra đã mất 50 đơn hàng                                  │
 └─────────────────────────────────────────────────────────────────────┘
 ```
 

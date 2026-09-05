@@ -1,0 +1,33 @@
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDEs and Editors
+.vscode/
+.idea/
+.DS_Store
+
+# Logs and databases
+*.log
+*.sqlite
+*.db
+
+# Data files (often too large for Git)
+*.csv
+*.parquet
+*.json
+*.avro
+*.xml
+# Ngoại trừ các file data nhỏ dùng làm ví dụ học tập thì bỏ qua (dùng !)
+!data_example.csv
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
