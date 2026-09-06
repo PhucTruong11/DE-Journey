@@ -271,16 +271,16 @@ ORDER BY so_nhan_vien;
 
 ```
 ┌───────────────────────────────────────────────────────────────────┐
-│ Trong thực tế doanh nghiệp, RIGHT JOIN RẤT ÍT được dùng.       │
+│ Trong thực tế doanh nghiệp, RIGHT JOIN RẤT ÍT được dùng.          │
 │                                                                   │
-│ Lý do:                                                           │
-│ 1. Đọc code khó hơn — não người quen đọc "giữ bên trái"        │
-│ 2. LEFT JOIN làm được y hệt — chỉ cần đổi thứ tự bảng          │
-│ 3. Nhiều team có coding standard cấm RIGHT JOIN                  │
-│ 4. Code review dễ gây nhầm lẫn                                  │
+│ Lý do:                                                            │
+│ 1. Đọc code khó hơn — não người quen đọc "giữ bên trái"           │
+│ 2. LEFT JOIN làm được y hệt — chỉ cần đổi thứ tự bảng             │
+│ 3. Nhiều team có coding standard cấm RIGHT JOIN                   │
+│ 4. Code review dễ gây nhầm lẫn                                    │
 │                                                                   │
-│ → Quy tắc: LUÔN dùng LEFT JOIN, đổi thứ tự bảng nếu cần.       │
-│   RIGHT JOIN chỉ dùng khi JOIN chuỗi dài, đổi thứ tự quá rối.  │
+│ → Quy tắc: LUÔN dùng LEFT JOIN, đổi thứ tự bảng nếu cần.          │
+│   RIGHT JOIN chỉ dùng khi JOIN chuỗi dài, đổi thứ tự quá rối.     │
 └───────────────────────────────────────────────────────────────────┘
 ```
 
