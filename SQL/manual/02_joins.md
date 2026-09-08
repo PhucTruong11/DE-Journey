@@ -371,17 +371,17 @@ FULL OUTER JOIN orders o ON c.customer_id = o.customer_id;
 
 ```
 ┌───────────────────────────────────────────────────────────────────┐
-│ FULL OUTER JOIN có thể tạo ra SỐ DÒNG RẤT LỚN!                 │
+│ FULL OUTER JOIN có thể tạo ra SỐ DÒNG RẤT LỚN!                    │
 │                                                                   │
-│ Bảng A: 100K dòng + Bảng B: 200K dòng                           │
-│ → Kết quả có thể lên tới 300K dòng (nếu không dòng nào khớp)   │
+│ Bảng A: 100K dòng + Bảng B: 200K dòng                             │
+│ → Kết quả có thể lên tới 300K dòng (nếu không dòng nào khớp)      │
 │                                                                   │
-│ → Luôn kiểm tra COUNT(*) trước khi SELECT *                     │
-│ → Dùng EXPLAIN ANALYZE để đánh giá performance                  │
+│ → Luôn kiểm tra COUNT(*) trước khi SELECT *                       │
+│ → Dùng EXPLAIN ANALYZE để đánh giá performance                    │
 │                                                                   │
-│ Luu y: MySQL KHONG ho tro FULL OUTER JOIN!                       │
-│ → Phải giả lập bằng: LEFT JOIN UNION RIGHT JOIN                  │
-│ → PostgreSQL, SQL Server, Oracle hỗ trợ đầy đủ                  │
+│ Luu y: MySQL KHONG ho tro FULL OUTER JOIN!                        │
+│ → Phải giả lập bằng: LEFT JOIN UNION RIGHT JOIN                   │
+│ → PostgreSQL, SQL Server, Oracle hỗ trợ đầy đủ                    │
 └───────────────────────────────────────────────────────────────────┘
 ```
 
@@ -401,18 +401,18 @@ FULL OUTER JOIN orders o ON c.customer_id = o.customer_id;
 │ Loại JOIN      │ Giữ bảng nào │ NULL xuất    │ Dùng khi                 │
 │                │              │ hiện ở đâu?  │                          │
 ├────────────────┼──────────────┼──────────────┼──────────────────────────┤
-│ INNER JOIN     │ Chỉ phần     │ Không có     │ Báo cáo chính xác,      │
-│                │ khớp nhau    │ NULL do JOIN │ dữ liệu đã sạch         │
+│ INNER JOIN     │ Chỉ phần     │ Không có     │ Báo cáo chính xác,       │
+│                │ khớp nhau    │ NULL do JOIN │ dữ liệu đã sạch          │
 ├────────────────┼──────────────┼──────────────┼──────────────────────────┤
-│ LEFT JOIN      │ TẤT CẢ      │ Cột bảng     │ Báo cáo toàn diện,      │
+│ LEFT JOIN      │ TẤT CẢ      │ Cột bảng     │ Báo cáo toàn diện,        │
 │                │ bảng trái    │ phải = NULL  │ ETL enrichment,          │
-│                │              │              │ tìm dữ liệu mồ côi      │
+│                │              │              │ tìm dữ liệu mồ côi       │
 ├────────────────┼──────────────┼──────────────┼──────────────────────────┤
-│ RIGHT JOIN     │ TẤT CẢ      │ Cột bảng     │ Hầu như không dùng,      │
+│ RIGHT JOIN     │ TẤT CẢ      │ Cột bảng     │ Hầu như không dùng,       │
 │                │ bảng phải    │ trái = NULL  │ thay bằng LEFT JOIN      │
 ├────────────────┼──────────────┼──────────────┼──────────────────────────┤
-│ FULL OUTER     │ TẤT CẢ      │ Cả hai bên   │ Đối soát dữ liệu,       │
-│ JOIN           │ cả 2 bảng   │ đều có thể   │ merge 2 nguồn,           │
+│ FULL OUTER     │ TẤT CẢ      │ Cả hai bên   │ Đối soát dữ liệu,         │
+│ JOIN           │ cả 2 bảng   │ đều có thể   │ merge 2 nguồn,            │
 │                │              │ NULL         │ data quality audit       │
 └────────────────┴──────────────┴──────────────┴──────────────────────────┘
 ```
