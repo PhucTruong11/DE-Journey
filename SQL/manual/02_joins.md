@@ -508,12 +508,12 @@ WHERE o.order_id IS NOT NULL  -- lấy dòng CÓ khớp (semi-join)
 ### Quy tắc vàng cho Data Engineer
 ```
 ┌───────────────────────────────────────────────────────────────┐
-│ 1. Mặc định dùng LEFT JOIN → không mất dữ liệu              │
-│ 2. Dùng INNER JOIN khi CHẮC CHẮN dữ liệu sạch              │
-│ 3. KHÔNG dùng RIGHT JOIN → đổi thứ tự bảng + LEFT JOIN      │
-│ 4. FULL OUTER JOIN chỉ dùng cho đối soát / merge             │
-│ 5. Luôn dùng COALESCE cho cột có thể NULL sau JOIN           │
-│ 6. COUNT(cot_cu_the) thay vì COUNT(*) khi có LEFT JOIN       │
-│ 7. Kiểm tra số dòng TRƯỚC và SAU JOIN → phát hiện data loss  │
+│ 1. Mặc định dùng LEFT JOIN → không mất dữ liệu                │
+│ 2. Dùng INNER JOIN khi CHẮC CHẮN dữ liệu sạch                 │
+│ 3. KHÔNG dùng RIGHT JOIN → đổi thứ tự bảng + LEFT JOIN        │
+│ 4. FULL OUTER JOIN chỉ dùng cho đối soát / merge              │
+│ 5. Luôn dùng COALESCE cho cột có thể NULL sau JOIN            │
+│ 6. COUNT(cot_cu_the) thay vì COUNT(*) khi có LEFT JOIN        │
+│ 7. Kiểm tra số dòng TRƯỚC và SAU JOIN → phát hiện data loss   │
 └───────────────────────────────────────────────────────────────┘
 ```
