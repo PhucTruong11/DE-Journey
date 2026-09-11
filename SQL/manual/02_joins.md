@@ -404,15 +404,15 @@ FULL OUTER JOIN orders o ON c.customer_id = o.customer_id;
 │ INNER JOIN     │ Chỉ phần     │ Không có     │ Báo cáo chính xác,       │
 │                │ khớp nhau    │ NULL do JOIN │ dữ liệu đã sạch          │
 ├────────────────┼──────────────┼──────────────┼──────────────────────────┤
-│ LEFT JOIN      │ TẤT CẢ      │ Cột bảng     │ Báo cáo toàn diện,        │
+│ LEFT JOIN      │ TẤT CẢ       │ Cột bảng     │ Báo cáo toàn diện,       │
 │                │ bảng trái    │ phải = NULL  │ ETL enrichment,          │
 │                │              │              │ tìm dữ liệu mồ côi       │
 ├────────────────┼──────────────┼──────────────┼──────────────────────────┤
-│ RIGHT JOIN     │ TẤT CẢ      │ Cột bảng     │ Hầu như không dùng,       │
+│ RIGHT JOIN     │ TẤT CẢ       │ Cột bảng     │ Hầu như không dùng,      │
 │                │ bảng phải    │ trái = NULL  │ thay bằng LEFT JOIN      │
 ├────────────────┼──────────────┼──────────────┼──────────────────────────┤
-│ FULL OUTER     │ TẤT CẢ      │ Cả hai bên   │ Đối soát dữ liệu,         │
-│ JOIN           │ cả 2 bảng   │ đều có thể   │ merge 2 nguồn,            │
+│ FULL OUTER     │ TẤT CẢ       │ Cả hai bên   │ Đối soát dữ liệu,        │
+│ JOIN           │ cả 2 bảng    │ đều có thể   │ merge 2 nguồn,           │
 │                │              │ NULL         │ data quality audit       │
 └────────────────┴──────────────┴──────────────┴──────────────────────────┘
 ```
