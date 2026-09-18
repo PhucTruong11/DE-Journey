@@ -7,7 +7,7 @@ CI (Continuous Integration)     CD (Continuous Delivery/Deployment)
 ┌───────────────────────┐      ┌────────────────────────────┐
 │ Code → Build → Test   │  →   │ Release → Deploy → Monitor │
 │                       │      │                            │
-│ Tự động kiểm tra mỗi │      │ Tự động deploy khi test    │
+│ Tự động kiểm tra mỗi  │      │ Tự động deploy khi test    │
 │ khi push code mới     │      │ pass (hoặc manual approve) │
 └───────────────────────┘      └────────────────────────────┘
 ```

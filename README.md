@@ -1,135 +1,92 @@
-# 🚀 DataEngineer Hub — Từ Zero đến Hero 🎓
+# 🚀 Data Engineer Journey (DE-Journey)
 
-> **DataEngineer Hub** là không gian lưu trữ lộ trình học tập, tài liệu chi tiết, các bài tập thực hành, notebooks thí nghiệm và các dự án (projects) thực tế trên con đường chinh phục vị trí **Data Engineer**.
+Chào mừng bạn đến với **DE-Journey** - Không gian lưu trữ toàn bộ lộ trình học tập, tài liệu lý thuyết, code thực hành và các dự án thực tế để chinh phục vị trí **Data Engineer (Kỹ sư Dữ liệu)**.
 
----
-
-## ⚡ Các Công Nghệ Chủ Chốt
-
-<p align="left">
-  <img src="https://img.shields.io/badge/Python-3.10%2B-blue?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/SQL-Advanced-orange?style=for-the-badge&logo=postgresql&logoColor=white" alt="SQL" />
-  <img src="https://img.shields.io/badge/Docker-Container-blue?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
-  <img src="https://img.shields.io/badge/Apache%20Spark-3.x-red?style=for-the-badge&logo=apachespark&logoColor=white" alt="Apache Spark" />
-  <img src="https://img.shields.io/badge/Apache%20Airflow-2.x-017A9B?style=for-the-badge&logo=apacheairflow&logoColor=white" alt="Apache Airflow" />
-  <img src="https://img.shields.io/badge/Apache%20Kafka-Streaming-black?style=for-the-badge&logo=apachekafka&logoColor=white" alt="Apache Kafka" />
-  <img src="https://img.shields.io/badge/Lakehouse-Delta%20%7C%20Iceberg-008080?style=for-the-badge&logo=databricks&logoColor=white" alt="Lakehouse" />
-  <img src="https://img.shields.io/badge/Cloud-AWS%20%7C%20GCP-orange?style=for-the-badge&logo=amazonwebservices&logoColor=white" alt="Cloud" />
-  <img src="https://img.shields.io/badge/Kubernetes-Orchestration-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white" alt="Kubernetes" />
-</p>
+Repo này được cấu trúc theo từng mảng công nghệ, từ những khái niệm nền tảng nhất cho đến các hệ thống phân tán khổng lồ.
 
 ---
 
-## 🗺️ Tóm Tắt Lộ Trình 4 Giai Đoạn
-
-Lộ trình học tập được chia thành 4 cấp độ bài bản, bám sát thực tế nhu cầu tuyển dụng:
-
-| Giai Đoạn | Thời Gian | Kiến Thức Trọng Tâm | Mục Tiêu Đầu Ra |
-| :--- | :--- | :--- | :--- |
-| **[Level 1 — Beginner](roadmap/level-1-beginner/)** | 3–4 tháng | Python cơ bản & nâng cao, SQL Queries, PostgreSQL (RDBMS), Linux & Command Line, Git & GitHub, API & Data Formats (JSON, Parquet), **Data Structures & Algorithms** cơ bản, **Networking Fundamentals** (TCP/IP, DNS, Load Balancing). | Xây dựng script Python thu thập dữ liệu tự động, viết query SQL nâng cao, làm quen với hệ điều hành Linux, hiểu rõ **Data Engineering Lifecycle** 4 giai đoạn. |
-| **[Level 2 — Intermediate](roadmap/level-2-intermediate/)** | 4–6 tháng | Data Modeling (Star/Snowflake), **Data Mart**, Data Warehouse (BigQuery, Redshift, Snowflake), Apache Airflow + **Luigi**, Modern ELT với **dbt** & **Airbyte**, Docker & Cloud Computing (AWS/GCP), **Serverless Options**, **BI Tools** (Power BI, Tableau, Looker), **Testing đầy đủ** (Unit, Integration, E2E, Load, Smoke). | Thiết kế Data Warehouse schema, xây dựng batch pipeline tự động hóa quy trình ETL/ELT hoàn chỉnh, container hóa ứng dụng, xây dựng dashboard BI. |
-| **[Level 3 — Advanced](roadmap/level-3-advanced/)** | 6–9 tháng | Big Data Processing với **Apache Spark (PySpark)**, **Distributed Systems Basics**, Real-time Stream Processing với **Apache Kafka**, **Messaging Systems** (RabbitMQ, AWS SQS/SNS), **Reverse ETL** (Census, Hightouch), Data Lakehouse (Delta Lake & Iceberg), Terraform + **OpenTofu** (IaC), Kubernetes, CI/CD + **ArgoCD**. | Xử lý Big Data song song, thiết kế streaming pipeline thời gian thực, hiểu toàn bộ Messaging ecosystem, đưa dữ liệu trở lại operational tools (Reverse ETL), quản lý hạ tầng bằng code (IaC). |
-| **[Level 4 — Expert](roadmap/level-4-expert/)** | 6-12+ tháng | System Design cho Data Systems chuyên nghiệp, **Data Fabric & Metadata-first Architecture**, MLOps & GenAI/LLMOps Pipelines (Vector DB, RAG), Performance Engineering (Spark Tuning), Observability, Cloud FinOps, Security (**Authentication vs Authorization**, **Data Obfuscation**, **EU AI Act**, **ECPA**) & Leadership. | Thiết kế kiến trúc Data Platform end-to-end có khả năng scale hàng triệu record, tối ưu hiệu năng và chi phí cloud, đảm bảo compliance (GDPR/ECPA/EU AI Act), dẫn dắt đội ngũ. |
-
----
-
-## 🏛️ Kiến Thức Cốt Lõi: So Sánh DWH vs. Data Lake vs. Lakehouse
-
-Trong kiến trúc dữ liệu hiện đại, việc hiểu và phân biệt 3 mô hình lưu trữ này là tối quan trọng đối với mọi Data Engineer:
-
-| Tiêu Chí | Data Warehouse (DWH) 🗄️ | Data Lake 🌊 | Data Lakehouse 🏠 |
-| :--- | :--- | :--- | :--- |
-| **Đặc Trưng** | Lưu trữ dữ liệu có cấu trúc (Structured), đã qua xử lý và thiết kế schema chặt chẽ. | Lưu trữ mọi loại dữ liệu (Raw, Structured, Semi-structured, Unstructured) ở dạng thô. | Kết hợp tính tin cậy, transaction (ACID) của DWH và khả năng lưu trữ giá rẻ, linh hoạt của Data Lake. |
-| **Công Nghệ** | Google BigQuery, Snowflake, Amazon Redshift, PostgreSQL. | AWS S3, Google Cloud Storage (GCS), Azure Blob Storage, HDFS. | Delta Lake, Apache Iceberg, Apache Hudi (chạy trên Object Storage). |
-| **Ưu Điểm** | Truy vấn cực nhanh, hỗ trợ ACID transaction, bảo mật phân quyền tốt, tối ưu cho BI/Report. | Chi phí lưu trữ cực rẻ, khả năng lưu trữ không giới hạn, lưu trữ được hình ảnh, video, log thô. | ACID transaction trên Object Store, Time Travel (truy cập lịch sử dữ liệu), Schema Evolution, hỗ trợ cả BI và AI/ML. |
-| **Nhược Điểm** | Chi phí lưu trữ cao, khó mở rộng cho dữ liệu phi cấu trúc, schema cứng nhắc (Schema-on-Write). | Không hỗ trợ transaction (ACID), chất lượng dữ liệu kém nếu không quản lý tốt (dễ thành Data Swamp), truy vấn chậm. | Phức tạp hơn trong việc thiết lập ban đầu, công nghệ đang phát triển nhanh. |
-| **Use Cases** | Làm Business Intelligence (BI), Dashboard, SQL Analytics, Financial Reporting. | Lưu trữ dữ liệu thô, Machine Learning (hình ảnh/âm thanh), phân tích dữ liệu log dung lượng lớn. | Phân tích SQL hiệu năng cao, xây dựng luồng luân chuyển dữ liệu Medallion (Bronze/Silver/Gold), Machine Learning trực tiếp trên hồ dữ liệu. |
-
----
-
-## 💡 Tư Duy Nghề Nghiệp Trong Kỷ Nguyên AI
-
-Nếu bạn còn là sinh viên hoặc đang mới bắt đầu định hướng, với sự phát triển của AI hiện tại, không nên chỉ đi theo lối mòn truyền thống (chỉ làm Backend hay Frontend cơ bản). Hãy trang bị tư duy và kỹ năng để thích ứng:
-
-1. **Tiếng Anh là điều kiện tiên quyết:** 
-   - Có chứng chỉ thì rất tốt, nhưng quan trọng nhất là **tối thiểu phải giao tiếp và làm việc được bằng Tiếng Anh**.
-
-2. **Tập trung vào nền tảng (Foundation):**
-   - Học sâu về **Data Structure** (Cấu trúc dữ liệu).
-   - **Application Architecture** (Kiến trúc ứng dụng).
-   - **SDLC** (Software Development Life Cycle) & **Cloud**.
-   - **CI/CD Automation** (Tự động hóa tích hợp và triển khai).
-
-3. **Làm chủ AI Agentic Coding:**
-   - Khi đã nắm chắc các nền tảng trên, hãy học cách sử dụng AI Agent để điều khiển chúng. AI sẽ đóng vai trò như các "worker" thực hiện công việc và task code, còn bạn là người kiểm soát (control) và định hướng.
-
-4. **Sự dịch chuyển vai trò (Role Shift):**
-   - Lúc này, bạn không còn thuần túy đóng vai trò "Dev" (thợ gõ code) nữa, mà sẽ tiến tới vai trò **Product Operation Engineer**.
-   - Bạn là người hiểu sâu về sản phẩm, hiểu kiến trúc của sản phẩm đó và biết cách triển khai nó hoạt động trơn tru tới tận tay khách hàng (end-user).
-   - Và đặc biệt, **phải làm được tất cả những điều trên bằng Tiếng Anh.**
-
----
-
-## 📂 Cấu Trúc Thư Mục (Repository Structure)
-
-Cấu trúc hiện tại của repository tập trung hoàn toàn vào lộ trình học tập, tài liệu lý thuyết chi tiết và các hướng dẫn đi kèm:
+## 🗺️ Bản Đồ Không Gian Làm Việc (Workspace Structure)
 
 ```text
-DataEngineer_Hub/
-├── 📘 roadmap/                        ← Lộ trình học tập & tài liệu lý thuyết chi tiết
-│   ├── data_engineer_roadmap.md       ← [FILE CHÍNH] Roadmap tổng quan & mục lục
-│   ├── AI_augmented_study_plan.md     ← Hướng dẫn học cùng AI (Prompt Engineering)
-│   ├── projects_and_exercises.md      ← Danh sách 16 projects từ mini đến capstone
-│   ├── tools_and_resources.md         ← Các công cụ, apps, websites cần thiết
-│   ├── level-1-beginner/              ← Tài liệu chi tiết Level 1 (8 chủ đề)
-│   ├── level-2-intermediate/          ← Tài liệu chi tiết Level 2 (7 chủ đề)
-│   ├── level-3-advanced/              ← Tài liệu chi tiết Level 3 (6 chủ đề)
-│   └── level-4-expert/                ← Tài liệu chi tiết Level 4 (7 chủ đề)
-├── 💻 practice/                       ← Code thực hành theo chủ đề
-│   ├── python/                        ← 10 bài Python (kiểu dữ liệu → thư viện)
-│   ├── sql/                           ← 7 folders SQL (basics → nâng cao)
-│   ├── postgresql/                    ← 4 bài PostgreSQL (kết nối → indexing)
-│   ├── dsa/                           ← 8 folders DSA (mảng → đệ quy)
-│   ├── linux_cli/                     ← 5 bài Linux/Bash scripting
-│   ├── git/                           ← 4 bài Git (cơ bản → nâng cao)
-│   ├── api_networking/                ← 3 bài API & HTTP
-│   ├── data_formats/                  ← 2 bài Data Formats (CSV/JSON → Parquet)
-│   └── data_warehouse/                ← 5 bài DWH (Star/Snowflake → Data Mart)
-├── .cursorrules                       ← Quy tắc AI Agent cho việc học
-└── README.md                          ← File này (hướng dẫn và mục lục tổng quan)
+DE-Journey/
+├── 01_Foundation/                      ← Nền tảng Kỹ thuật
+│   ├── API_Networking/                 # Giao thức mạng & REST API
+│   ├── DSA/                            # Cấu trúc dữ liệu & Giải thuật
+│   ├── Git_Github/                     # Version Control
+│   ├── Language_Python/                # Python (Core, Pandas, Numpy)
+│   ├── Linux_CLI/                      # Hệ điều hành & Bash script
+│   └── SQL/                            # PostgreSQL & Query tối ưu
+│
+├── 02_Data_Storage/                    ← Các Mô hình Lưu trữ
+│   ├── Data_Formats/                   # Parquet, Avro, ORC
+│   ├── Data_Lake/                      # Hồ dữ liệu (S3, GCS)
+│   ├── Data_Lakehouse/                 # Delta Lake, Apache Iceberg
+│   └── Data_Warehouse/                 # Kho dữ liệu (BigQuery, Snowflake)
+│
+├── 03_Orchestration_And_Deployment/    ← Vận hành & Điều phối
+│   ├── Airflow/                        # Nền tảng điều phối chuẩn ngành
+│   ├── CI_CD/                          # Tích hợp & Triển khai liên tục
+│   ├── Dagster/                        # Next-gen Data-Aware Orchestrator
+│   ├── Docker/                         # Containerization
+│   ├── GitHub_Actions/                 # Tự động hóa CI/CD cơ bản
+│   └── Prefect/                        # Next-gen Python Orchestrator
+│
+├── 04_Data_Processing/                 ← Xử lý Dữ liệu Lớn
+│   ├── Apache_Spark/                   # Tính toán phân tán (Big Data)
+│   └── Data_Pipeline/                  # Kiến trúc ETL vs ELT
+│
+├── 05_System_Design_And_Ops/           ← Tư duy hệ thống & Quản trị
+│   └── Product_Ops_And_System_Design/  # Thiết kế hệ thống & Vận hành
+│
+├── DE_Hub/                             ← Trạm điều khiển trung tâm (Roadmap)
+│   ├── roadmap/                        # Lộ trình học chi tiết (giáo trình)
+│   └── ...
+│
+├── notes/                              ← Ghi chú cá nhân
+└── README.md                           ← Bản đồ dẫn đường (Master README)
 ```
 
+Dưới đây là các mảnh ghép kiến thức bạn sẽ phải chinh phục. Hãy đi theo thứ tự từ trên xuống dưới:
+
+### 1. Nền Tảng Kỹ Thuật (Foundation)
+- 🐍 **`01_Foundation/Language_Python/`**: Trái tim của Data Engineering. Học cú pháp Python chuẩn và tập trung mạnh vào `pandas`, `numpy` để thao tác dữ liệu siêu tốc.
+- 🗄️ **`01_Foundation/SQL/`**: Ngôn ngữ giao tiếp với Database. Bao gồm từ cơ bản, hàm cửa sổ (Window Functions) cho đến kiến trúc & tối ưu hóa PostgreSQL.
+- 🐧 **`01_Foundation/Linux_CLI/`**: Làm chủ hệ điều hành máy chủ và các dòng lệnh Bash.
+- 🐙 **`01_Foundation/Git_Github/`**: Quản lý phiên bản code và làm việc nhóm.
+- 🌐 **`01_Foundation/API_Networking/`**: Hiểu cách dữ liệu truyền tải qua Internet (REST API, TCP/IP, DNS).
+- 🧩 **`01_Foundation/DSA/`**: Cấu trúc dữ liệu và giải thuật cơ bản (Tư duy lập trình).
+
+### 2. Các Mô Hình Lưu Trữ Dữ Liệu (Data Storage)
+Đây là nơi lưu trữ hàng Terabytes dữ liệu của doanh nghiệp:
+- 💽 **`02_Data_Storage/Data_Warehouse/`**: (Kho Dữ Liệu) Có cấu trúc, siêu nhanh, dùng để làm báo cáo BI (Ví dụ: BigQuery, Snowflake, Redshift).
+- 🌊 **`02_Data_Storage/Data_Lake/`**: (Hồ Dữ Liệu) Rẻ tiền, lưu mọi định dạng file (CSV, JSON, Audio), Schema-on-Read. (Ví dụ: S3, GCS).
+- 🏠 **`02_Data_Storage/Data_Lakehouse/`**: Sự kết hợp hoàn hảo giữa Warehouse (tính vẹn toàn ACID, tốc độ) và Data Lake (lưu trữ cực rẻ, linh hoạt). (Ví dụ: Iceberg, Delta Lake).
+- 📄 **`02_Data_Storage/Data_Formats/`**: Các định dạng file tối ưu cho Big Data (Parquet, ORC, Avro).
+
+### 3. Vận Hành & Điều Phối (Operations & Orchestration)
+Làm sao để các đoạn script tự động chạy vào lúc 12h đêm một cách trơn tru?
+- ⚙️ **`03_Orchestration_And_Deployment/GitHub_Actions/`**: CI/CD tự động hóa cơ bản và các job nhỏ.
+- 💧 **`03_Orchestration_And_Deployment/Prefect/`**: Next-gen Orchestrator, biến code Python thường thành Pipeline chỉ bằng vài `@decorator`.
+- 🐙 **`03_Orchestration_And_Deployment/Dagster/`**: Next-gen Orchestrator, kiến trúc Data-Aware (nhận thức dữ liệu) cực xịn.
+- 🌪️ **`03_Orchestration_And_Deployment/Airflow/`**: (Trùm cuối) Nền tảng điều phối khổng lồ, tiêu chuẩn của ngành DE.
+- 🐳 **`03_Orchestration_And_Deployment/Docker/`**: Đóng gói môi trường chạy code (Containerization).
+- 🚀 **`03_Orchestration_And_Deployment/CI_CD/`**: Khái niệm về Tích hợp liên tục và Triển khai liên tục trên quy mô lớn.
+
+### 4. Xử Lý Dữ Liệu Lớn (Big Data Processing)
+- ✨ **`04_Data_Processing/Apache_Spark/`**: Framework tính toán phân tán. Dùng để xử lý hàng trăm GB đến vài TB dữ liệu bằng cụm máy chủ khổng lồ.
+- 🔄 **`04_Data_Processing/Data_Pipeline/`**: Kiến thức tổng quan về luồng dữ liệu (ETL vs ELT).
+
+### 5. Tư Duy Hệ Thống & Quản Trị
+- 🧠 **`05_System_Design_And_Ops/Product_Ops_And_System_Design/`**: Chuyển mình từ thợ gõ code sang Product Operation Engineer (Kỹ sư điều phối hệ thống).
+- 📚 **`DE_Hub/`**: Kho lưu trữ các tài liệu tổng quan, lộ trình roadmap chi tiết và các tips thực chiến.
+- 📝 **`notes/`**: Ghi chú cá nhân (nhật ký học tập, mẹo vặt).
+
 ---
 
-## 🚀 Hướng Dẫn Bắt Đầu Nhanh
+## 🎯 Cách Bắt Đầu
+1. Đọc bài viết so sánh **[So Sánh DWH vs Data Lake vs Lakehouse](DE_Hub/data_storage_comparison.md)** để hiểu bức tranh lưu trữ tổng quan.
+2. Nếu bạn chưa quen Python, hãy vào **`Language_Python/Base_Python/`** và cày nát `pandas` + `numpy`.
+3. Nếu bạn muốn vọc vạch tự động hóa ngay, hãy vào **`GitHub_Actions/`** trước khi đụng tới con quái vật `Airflow`.
 
-Hãy bắt đầu hành trình học tập theo các bước dưới đây:
-
-### Bước 1: Khám phá lộ trình tổng quan
-Đọc kỹ file chính **[roadmap/data_engineer_roadmap.md](roadmap/data_engineer_roadmap.md)** để nắm rõ bức tranh toàn cảnh về Data Engineering và thời gian học tập dự kiến.
-
-### Bước 2: Setup môi trường học tập
-Xem danh sách công cụ cần cài đặt tại **[roadmap/tools_and_resources.md](roadmap/tools_and_resources.md)**. Cài đặt các IDE (VS Code/PyCharm), Docker, Git và các tài khoản cloud (free-tier) cần thiết.
-
-### Bước 3: Lựa chọn bài tập và Project thực hành
-Mở **[roadmap/projects_and_exercises.md](roadmap/projects_and_exercises.md)** để chọn dự án phù hợp với level hiện tại của bạn.
-
-> [!TIP]
-> Hãy luôn bắt đầu từ các mini-project ở **Level 1** để xây dựng nền tảng vững chắc trước khi nhảy vào các hệ thống phân tán phức tạp ở **Level 3 & 4**.
-
----
-
-## 📈 Nhật Ký & Tiến Độ Học Tập
-
-Bạn có thể tự theo dõi tiến độ của bản thân bằng cách đánh dấu vào bảng dưới đây:
-
-- [ ] **Level 1: Nền tảng cơ bản** (Python, SQL, Linux, Git, API, Data Formats, **Data Structures & Algorithms**, **Networking Fundamentals**)
-- [ ] **Level 2: Trung cấp** (Data Warehouse + **Data Mart**, Airflow + **Luigi**, dbt, Docker, Cloud basics + **Serverless**, **BI Tools**, **Testing đầy đủ**)
-- [ ] **Level 3: Nâng cao** (Apache Spark, **Distributed Systems**, Apache Kafka + **Messaging Systems**, **Reverse ETL**, Delta Lake, Terraform + **OpenTofu**, Kubernetes + **ArgoCD**)
-- [ ] **Level 4: Chuyên gia** (System Design, **Data Fabric**, **Metadata-first Architecture**, MLOps, Spark Tuning, Observability, FinOps, Security + **EU AI Act/ECPA**)
-
----
-
-> [!IMPORTANT]
-> **"Học đi đôi với hành"**. Sự khác biệt lớn nhất của một Data Engineer giỏi là số lượng pipeline thực tế họ đã xây dựng và vận hành. Chúc bạn học tập hiệu quả! 🚀🔥
-
+> 💡 **Khẩu quyết học tập:** Luôn đi từ cái Đơn giản (Ví dụ: Chạy script Python bằng Cronjob/GitHub Actions) rồi mới giải quyết vấn đề bằng công cụ khổng lồ (Spark/Airflow). Đừng dùng dao mổ trâu để giết gà!

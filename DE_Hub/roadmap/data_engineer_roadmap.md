@@ -7,10 +7,11 @@
 ## 📋 Mục lục
 
 1. [Tổng quan về Data Engineering](#1-tổng-quan)
-2. [Level 1 — Nền tảng (Beginner)](#2-level-1--nền-tảng-beginner)
-3. [Level 2 — Trung cấp (Intermediate)](#3-level-2--trung-cấp-intermediate)
-4. [Level 3 — Nâng cao (Advanced)](#4-level-3--nâng-cao-advanced)
-5. [Level 4 — Chuyên gia (Expert)](#5-level-4--chuyên-gia-expert)
+2. [01 - Nền tảng Kỹ thuật (Foundation)](#2-01--nền-tảng-kỹ-thuật-foundation)
+3. [02 - Các Mô hình Lưu trữ (Data Storage)](#3-02--các-mô-hình-lưu-trữ-data-storage)
+4. [03 - Vận hành & Điều phối (Orchestration & Deployment)](#4-03--vận-hành--điều-phối-orchestration--deployment)
+5. [04 - Xử lý Dữ liệu Lớn (Data Processing)](#5-04--xử-lý-dữ-liệu-lớn-data-processing)
+6. [05 - Tư duy Hệ thống (System Design & Ops)](#6-05--tư-duy-hệ-thống-system-design--ops)
 6. [Công cụ & Công nghệ tổng hợp](#6-công-cụ--công-nghệ-tổng-hợp)
 7. [Lộ trình thời gian gợi ý](#7-lộ-trình-thời-gian-gợi-ý)
 8. [Tài nguyên học tập](#8-tài-nguyên-học-tập)
@@ -71,13 +72,13 @@
 
 ---
 
-## 2. Level 1 — Nền tảng (Beginner)
+## 2. 01 - Nền tảng Kỹ thuật (Foundation)
 
 > ⏱ Thời gian gợi ý: **3–4 tháng**
 
 ### 2.1 Ngôn ngữ lập trình
 
-#### Python (Bắt buộc) → 📄 [Chi tiết](level-1-beginner/01_python/README.md)
+#### Python (Bắt buộc) → 📄 [Chi tiết](01_Foundation/01_python/README.md) | 💻 [Thực hành](../../01_Foundation/Language_Python)
 - Cú pháp cơ bản, kiểu dữ liệu, vòng lặp, hàm
 - OOP cơ bản (class, inheritance)
 - Xử lý file (CSV, JSON, XML)
@@ -86,7 +87,7 @@
 - Package manager (`pip`)
 - (Tùy chọn) Java, Scala, Go — hữu ích khi làm việc với Spark/Kafka ecosystem
 
-#### 🧠 Data Structures & Algorithms (Cơ bản) → 📄 [Chi tiết](level-1-beginner/08_dsa/README.md)
+#### 🧠 Data Structures & Algorithms (Cơ bản) → 📄 [Chi tiết](01_Foundation/07_dsa/README.md) | 💻 [Thực hành](../../01_Foundation/DSA)
 
 > **Lý do**: DE xử lý dữ liệu lớn — hiểu cấu trúc dữ liệu giúp viết code hiệu quả hơn, tối ưu pipeline tốt hơn.
 
@@ -96,7 +97,7 @@
 - **Tìm kiếm**: Binary search, BFS/DFS (cơ bản)
 - **Ứng dụng thực tế**: Join algorithms trong SQL/Spark, hash join vs sort-merge join
 
-#### SQL (Bắt buộc) → 📄 [Chi tiết](level-1-beginner/02_sql/README.md)
+#### SQL (Bắt buộc) → 📄 [Chi tiết](01_Foundation/02_sql/README.md) | 💻 [Thực hành](../../01_Foundation/SQL)
 - SELECT, WHERE, JOIN (INNER, LEFT, RIGHT, FULL)
 - GROUP BY, HAVING, ORDER BY
 - Subquery, CTE (Common Table Expression)
@@ -104,7 +105,7 @@
 - INSERT, UPDATE, DELETE
 - CREATE TABLE, ALTER TABLE, INDEX
 
-### 2.2 Cơ sở dữ liệu quan hệ (RDBMS) → 📄 [Chi tiết](level-1-beginner/03_rdbms_postgresql/README.md)
+### 2.2 Cơ sở dữ liệu quan hệ (RDBMS) → 📄 [Chi tiết](01_Foundation/03_rdbms_postgresql/README.md) | 💻 [Thực hành](../../01_Foundation/SQL)
 
 - Khái niệm: Table, Row, Column, Primary Key, Foreign Key
 - Normalization (1NF, 2NF, 3NF, BCNF)
@@ -113,7 +114,7 @@
 - Cài đặt, tạo database, viết query
 - Sử dụng tool: pgAdmin, DBeaver, DataGrip
 
-### 2.3 Hệ điều hành & Command Line → 📄 [Chi tiết](level-1-beginner/04_linux_cli/README.md)
+### 2.3 Hệ điều hành & Command Line → 📄 [Chi tiết](01_Foundation/04_linux_cli/README.md) | 💻 [Thực hành](../../01_Foundation/Linux_CLI)
 
 - **Linux cơ bản**: navigation, file management, permissions
 - Lệnh thường dùng: `ls`, `cd`, `grep`, `awk`, `sed`, `cat`, `head`, `tail`
@@ -121,7 +122,7 @@
 - SSH, SCP
 - Bash scripting cơ bản
 
-### 2.4 Version Control — Git → 📄 [Chi tiết](level-1-beginner/05_git/README.md)
+### 2.4 Version Control — Git → 📄 [Chi tiết](01_Foundation/05_git/README.md) | 💻 [Thực hành](../../01_Foundation/Git_Github)
 
 - `git init`, `clone`, `add`, `commit`, `push`, `pull`
 - Branching & Merging
@@ -129,7 +130,7 @@
 - `.gitignore`
 - Platform: **GitHub** hoặc **GitLab**
 
-### 2.5 Kiến thức mạng & API cơ bản → 📄 [Chi tiết](level-1-beginner/06_api_networking/README.md)
+### 2.5 Kiến thức mạng & API cơ bản → 📄 [Chi tiết](01_Foundation/06_api_networking/README.md) | 💻 [Thực hành](../../01_Foundation/API_Networking)
 
 - **HTTP/HTTPS**: request methods (GET, POST, PUT, DELETE), status codes
 - **REST API** — cách gọi và xử lý response, pagination, rate limiting
@@ -142,7 +143,7 @@
   - Ports & Protocols: TCP vs UDP, các port thường gặp (5432 Postgres, 9092 Kafka, 8080 HTTP)
   - Firewall, VPN, Private vs Public network
 
-### 2.6 Định dạng dữ liệu (Data Formats) → 📄 [Chi tiết](level-1-beginner/07_data_formats/README.md)
+### 2.6 Định dạng dữ liệu (Data Formats) → 📄 [Chi tiết](02_Data_Storage/04_data_formats/README.md) | 💻 [Thực hành](../../02_Data_Storage/Data_Formats)
 
 - Row-based vs Column-based storage
 - File types: CSV, JSON, XML
@@ -158,11 +159,11 @@
 
 ---
 
-## 3. Level 2 — Trung cấp (Intermediate)
+## 3. 02 - Các Mô hình Lưu trữ (Data Storage)
 
-> ⏱ Thời gian gợi ý: **4–6 tháng**
+> ⏱ Thời gian gợi ý: **4–6 tháng** (Cho cả Storage & Orchestration)
 
-### 3.1 Data Warehouse & Data Modeling → 📄 [Chi tiết](level-2-intermediate/01_data_warehouse_modeling.md)
+### 3.1 Data Warehouse & Data Modeling → 📄 [Chi tiết](02_Data_Storage/01_data_warehouse_modeling.md) | 💻 [Thực hành](../../02_Data_Storage/Data_Warehouse)
 
 #### Khái niệm
 - Data Warehouse vs Data Lake vs Data Lakehouse
@@ -182,7 +183,13 @@
 - Thiết kế schema cho 1 hệ thống e-commerce đơn giản
 - Hiểu khái niệm **Data Hub** — trung tâm chia sẻ dữ liệu giữa các hệ thống
 
-### 3.2 ETL/ELT Pipeline → 📄 [Chi tiết](level-2-intermediate/02_etl_elt_airflow.md)
+### 3.2 NoSQL Databases (Hiểu biết cơ bản) → 📄 [Chi tiết](02_Data_Storage/02_nosql.md)
+
+- Tối ưu chi phí (không muốn trả tiền lưu trữ đắt đỏ cho Snowflake/BigQuery) nhưng vẫn muốn có tính năng UPDATE/DELETE dữ liệu như Database truyền thống.
+
+## 4. 03 - Vận hành & Điều phối (Orchestration & Deployment)
+
+### 4.1 ETL/ELT Pipeline & Orchestration → 📄 [Chi tiết](03_Orchestration_And_Deployment/01_etl_elt_airflow.md) | 💻 [Thực hành](../../03_Orchestration_And_Deployment/)
 
 #### Khái niệm
 - Extract → Transform → Load (ETL)
@@ -207,7 +214,7 @@
   - Testing & Documentation với dbt
   - Materializations (Table, View, Incremental)
 
-### 3.3 NoSQL Databases (Hiểu biết cơ bản) → 📄 [Chi tiết](level-2-intermediate/03_nosql.md)
+### 4.2 Containerization — Docker → 📄 [Chi tiết](03_Orchestration_And_Deployment/02_docker.md) | 💻 [Thực hành](../../03_Orchestration_And_Deployment/Docker)
 
 | Loại | Database | Use case |
 |---|---|---|
@@ -228,7 +235,7 @@
 - Multi-stage builds
 - Docker Compose cho multi-service setup
 
-### 3.5 Cloud Computing (Chọn 1 cloud) → 📄 [Chi tiết](level-2-intermediate/05_cloud_computing.md)
+### 4.3 Cloud Computing (Chọn 1 cloud) → 📄 [Chi tiết](03_Orchestration_And_Deployment/03_cloud_computing.md)
 
 #### AWS (Phổ biến nhất)
 | Service | Mục đích |
@@ -302,11 +309,11 @@
 
 ---
 
-## 4. Level 3 — Nâng cao (Advanced)
+## 5. 04 - Xử lý Dữ liệu Lớn (Data Processing)
 
 > ⏱ Thời gian gợi ý: **6–9 tháng**
 
-### 4.1 Big Data Processing → 📄 [Chi tiết](level-3-advanced/01_apache_spark.md)
+### 5.1 Big Data Processing → 📄 [Chi tiết](04_Data_Processing/01_apache_spark.md) | 💻 [Thực hành](../../04_Data_Processing/Apache_Spark)
 
 #### Apache Spark (Bắt buộc)
 - Kiến trúc: Driver, Executor, Cluster Manager
@@ -330,7 +337,7 @@
 - **Cluster Computing**: khái niệm cluster, job scheduling, distributed file systems
 - YARN (Hadoop), Kubernetes — cluster management tools
 
-### 4.2 Stream Processing (Real-time) → 📄 [Chi tiết](level-3-advanced/02_stream_processing_kafka.md)
+### 5.2 Stream Processing (Real-time) → 📄 [Chi tiết](04_Data_Processing/02_stream_processing_kafka.md)
 
 #### Apache Kafka
 - Producer, Consumer, Topic, Partition, Offset
@@ -345,7 +352,7 @@
 - Watermark & Late data handling
 - Exactly-once semantics
 
-### 4.3 Messaging Systems → 📄 [Chi tiết](level-3-advanced/02_stream_processing_kafka.md)
+### 5.3 Messaging Systems → 📄 [Chi tiết](04_Data_Processing/02_stream_processing_kafka.md)
 
 > **Tại sao cần hiểu Messaging Systems?** — Đây là "xương sống" của kiến trúc microservices và real-time pipeline.
 
@@ -365,7 +372,7 @@
 | **GCP Pub/Sub** | Managed Pub/Sub (GCP) | Real-time messaging trên GCP | 🟡 Nên biết |
 
 
-### 4.4 Data Lake & Lakehouse → 📄 [Chi tiết](level-3-advanced/03_data_lake_lakehouse.md)
+### 5.4 Reverse ETL → 📄 [Chi tiết](04_Data_Processing/03_reverse_etl.md)
 
 - **Delta Lake** & **Apache Iceberg** (Hai công nghệ dẫn đầu, nên biết cả hai)
   - ACID transactions trên data lake
@@ -396,13 +403,18 @@
 - CI/CD cho data pipeline
   - GitHub Actions hoặc GitLab CI
   - CircleCI, ArgoCD (GitOps)
-  - Automated testing & deployment
-- **Kubernetes** cơ bản
+  - **Kubernetes** cơ bản
   - Pod, Service, Deployment, ConfigMap, Secret
   - kubectl commands, Helm charts
   - AWS EKS, Google GKE — managed Kubernetes
 
-### 4.7 Advanced SQL & Data Governance → 📄 [Chi tiết](level-3-advanced/05_advanced_sql_governance.md)
+---
+
+## 6. 05 - Tư duy Hệ thống & Quản trị (System Design & Ops)
+
+> ⏱ Thời gian gợi ý: **6–12+ tháng** (liên tục cập nhật)
+
+### 6.1 Advanced SQL & Data Governance → 📄 [Chi tiết](05_System_Design_And_Ops/05_advanced_sql_governance.md)
 
 - Execution Plan (EXPLAIN ANALYZE)
 - Index types: B-tree, Hash, GIN, GiST, BRIN
@@ -422,13 +434,7 @@
 - Hiểu được toàn bộ các kiểu Messaging System và khi nào dùng Kafka vs RabbitMQ vs SQS
 - Thiết kế Reverse ETL pipeline đưa dữ liệu trở lại operational tools
 
----
-
-## 5. Level 4 — Chuyên gia (Expert)
-
-> ⏱ Thời gian gợi ý: **6–12+ tháng** (liên tục cập nhật)
-
-### 5.1 System Design, Architecture & Expert Topics → 📄 [Chi tiết](level-4-expert/01_system_design_architecture.md)
+### 6.2 System Design, Architecture & Expert Topics → 📄 [Chi tiết](05_System_Design_And_Ops/01_system_design_architecture.md)
 
 #### System Design cho Data Systems
 
@@ -440,7 +446,7 @@
 - Capacity planning
 - Multi-region architecture
 
-### 5.2 Advanced Data Architecture → 📄 [Chi tiết](level-4-expert/02_advanced_data_architecture.md)
+### 6.3 Advanced Data Architecture → 📄 [Chi tiết](05_System_Design_And_Ops/02_advanced_data_architecture.md)
 
 - Data Mesh — domain-oriented decentralized architecture
 - **Data Fabric** — intelligent data integration layer, tự động kết nối data sources với metadata & AI
@@ -451,7 +457,7 @@
 - Change Data Capture (CDC) — Debezium
 - **Metadata-first Architecture** — đặt Metadata làm trung tâm: dữ liệu chỉ có giá trị khi được hiểu (đi kèm metadata)
 
-### 5.3 Performance Engineering → 📄 [Chi tiết](level-4-expert/03_performance_engineering.md)
+### 6.4 Performance Engineering → 📄 [Chi tiết](05_System_Design_And_Ops/03_performance_engineering.md)
 
 - Distributed systems fundamentals
   - Consensus (Raft, Paxos)
@@ -463,14 +469,14 @@
   - Custom partitioner
 - Database internals: LSM Tree, B+ Tree, WAL
 
-### 5.4 MLOps & GenAI/LLMOps Pipelines → 📄 [Chi tiết](level-4-expert/04_mlops_genai_llmops.md)
+### 6.5 MLOps & GenAI/LLMOps Pipelines → 📄 [Chi tiết](05_System_Design_And_Ops/04_mlops_genai_llmops.md)
 
 - Feature Store (Feast, Tecton)
 - ML Pipeline integration, Data versioning (DVC, LakeFS)
 - **Vector Databases** (Pinecone, Milvus, Qdrant, pgvector) cho RAG
 - Xử lý dữ liệu phi cấu trúc (Unstructured Data) cho LLMs
 
-### 5.5 Observability, Reliability & FinOps → 📄 [Chi tiết](level-4-expert/05_observability_finops.md)
+### 6.6 Observability, Reliability & FinOps → 📄 [Chi tiết](05_System_Design_And_Ops/06_observability_finops.md)
 
 - Data pipeline monitoring (Datadog, Grafana, Prometheus)
 - SLA/SLO/SLI cho data systems
@@ -478,7 +484,7 @@
 - Data observability platforms (Monte Carlo, Elementary)
 - **FinOps (Cloud Cost Management)**: Theo dõi và tối ưu chi phí hạ tầng dữ liệu (BigQuery/Snowflake billing, resource tuning)
 
-### 5.6 Security → 📄 [Chi tiết](level-4-expert/06_security.md)
+### 6.7 Security → 📄 [Chi tiết](05_System_Design_And_Ops/08_security.md)
 
 - **Authentication vs Authorization** — xác thực (là ai?) vs phân quyền (làm gì được?)
 - Encryption at rest & in transit
@@ -498,7 +504,7 @@
 | **CCPA** | California | Tương tự GDPR cho thị trường Mỹ |
 
 
-### 5.7 Leadership & Soft Skills → 📄 [Chi tiết](level-4-expert/07_leadership_soft_skills.md)
+### 6.8 Leadership & Soft Skills → 📄 [Chi tiết](05_System_Design_And_Ops/10_leadership_soft_skills.md)
 
 - Technical documentation writing
 - Architecture Decision Records (ADR)
@@ -515,7 +521,7 @@
 
 ---
 
-## 6. Công cụ & Công nghệ tổng hợp
+## 7. Công cụ & Công nghệ tổng hợp
 
 ### Bảng tổng hợp theo category
 
@@ -553,7 +559,7 @@
 
 ---
 
-## 7. Lộ trình thời gian gợi ý
+## 8. Lộ trình thời gian gợi ý
 
 ```
 Tháng 1–2    ▸ Python + SQL cơ bản
@@ -572,7 +578,7 @@ Tháng 24+    ▸ Liên tục cập nhật, đào sâu chuyên môn
 
 ---
 
-## 8. Tài nguyên học tập
+## 9. Tài nguyên học tập
 
 ### Sách
 | Sách | Tác giả | Level |
@@ -605,7 +611,7 @@ Tháng 24+    ▸ Liên tục cập nhật, đào sâu chuyên môn
 
 ---
 
-## 🎯 Lời khuyên
+## 10. Lời khuyên
 
 1. **Học bằng cách làm project** — Đừng chỉ xem video, hãy xây dựng pipeline thực tế
 2. **Bắt đầu nhỏ, scale dần** — Không cần học hết mọi thứ cùng lúc
