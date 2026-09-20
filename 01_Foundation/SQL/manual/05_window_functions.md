@@ -30,7 +30,7 @@ FROM employees;
 
 **Khác nhau khi có giá trị bằng nhau:**
 
-| Salary | ROW_NUMBER | RANK | DENSE_RANK |
+| Salary | ROW_NUMBER| RANK | DENSE_RANK |
 |--------|-----------|------|------------|
 | 100k   | 1         | 1    | 1          |
 | 100k   | 2         | 1    | 1          |

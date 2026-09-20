@@ -16,7 +16,7 @@ SELECT * FROM employees WHERE department = 'Engineering';
 ## Index Types (PostgreSQL)
 
 | Index | Dùng cho | Ví dụ |
-|-------|---------|-------|
+|-------|----------|-------|
 | **B-tree** (default) | `=`, `<`, `>`, `BETWEEN`, `ORDER BY` | Cột thường query |
 | **Hash** | Chỉ `=` | Exact match |
 | **GIN** | Full-text search, JSONB, Array | `@>`, `?`, `to_tsvector` |

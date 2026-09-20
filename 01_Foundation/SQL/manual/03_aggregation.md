@@ -141,9 +141,9 @@ HAVING AVG(salary) > 60000;
 │              │ WHERE                   │ HAVING                   │
 ├──────────────┼─────────────────────────┼──────────────────────────┤
 │ Thời điểm    │ TRƯỚC GROUP BY          │ SAU GROUP BY             │
-│ Lọc cái gì?  │ Từng dòng               │ Từng nhóm               │
-│ Dùng agg?    │ KHÔNG dùng được         │ Dùng được (COUNT, SUM)  │
-│ Ví dụ        │ WHERE salary > 50000    │ HAVING COUNT(*) > 5     │
+│ Lọc cái gì?  │ Từng dòng               │ Từng nhóm                │
+│ Dùng agg?    │ KHÔNG dùng được         │ Dùng được (COUNT, SUM)   │
+│ Ví dụ        │ WHERE salary > 50000    │ HAVING COUNT(*) > 5      │
 └──────────────┴─────────────────────────┴──────────────────────────┘
 ```
 
