@@ -12,7 +12,6 @@ Repo này được cấu trúc theo từng mảng công nghệ, từ những kh�
 DE-Journey/
 ├── 01_Foundation/                      ← Nền tảng Kỹ thuật
 │   ├── API_Networking/                 # Giao thức mạng & REST API
-│   ├── DSA/                            # Cấu trúc dữ liệu & Giải thuật
 │   ├── Git_Github/                     # Version Control
 │   ├── Language_Python/                # Python (Core, Pandas, Numpy)
 │   ├── Linux_CLI/                      # Hệ điều hành & Bash script
@@ -55,7 +54,6 @@ Dưới đây là các mảnh ghép kiến thức bạn sẽ phải chinh phục
 - 🐧 **`01_Foundation/Linux_CLI/`**: Làm chủ hệ điều hành máy chủ và các dòng lệnh Bash.
 - 🐙 **`01_Foundation/Git_Github/`**: Quản lý phiên bản code và làm việc nhóm.
 - 🌐 **`01_Foundation/API_Networking/`**: Hiểu cách dữ liệu truyền tải qua Internet (REST API, TCP/IP, DNS).
-- 🧩 **`01_Foundation/DSA/`**: Cấu trúc dữ liệu và giải thuật cơ bản (Tư duy lập trình).
 
 ### 2. Các Mô Hình Lưu Trữ Dữ Liệu (Data Storage)
 Đây là nơi lưu trữ hàng Terabytes dữ liệu của doanh nghiệp:
