@@ -1,0 +1,52 @@
+# Linux CLI đủ dùng để hiểu runtime DE
+
+Linux CLI giúp đọc trạng thái filesystem, process, logs và tài nguyên khi pipeline chạy trong server/container. Mục tiêu là chẩn đoán và hiểu ranh giới runtime; không xây một giáo trình quản trị hệ điều hành đầy đủ.
+
+## Công đoạn, input và output
+
+| Công đoạn | Input | Output / quyết định |
+| --- | --- | --- |
+| Run task | Command, environment, working directory | Process và exit code có ý nghĩa |
+| Read/write data | Paths, permissions, mounts | File/batch output ở nơi downstream truy cập được |
+| Diagnose | Logs, process status, CPU/RAM/disk | Phân biệt lỗi code, tài nguyên, quyền và kết nối |
+| Remote/container context | Host/container identity | Biết lệnh đang chạy ở đâu và nhìn thấy filesystem nào |
+
+## Concepts cần học
+
+| Nhóm | Mức cần hiểu |
+| --- | --- |
+| Paths và filesystem | Absolute/relative paths, working directory, file/directory, mount/volume |
+| File inspection | Xem đầu/cuối file, kích thước, timestamps, tìm text và file |
+| Process | PID, parent/child, foreground/background, exit code, signals |
+| Standard streams | stdin/stdout/stderr, pipe và redirect; logs không phải data contract |
+| Permissions | Owner/group/read/write/execute, service account và least privilege |
+| Environment | Biến môi trường/config, không đưa secret vào log |
+| Resources | CPU, resident memory, disk space, I/O và process bị kill |
+| Remote access | SSH context và credentials; không giả định local path có trên server |
+
+Ví dụ chỉ để hiểu các loại bằng chứng:
+
+```bash
+pwd
+ls -lh /data/raw
+ps -eo pid,etime,rss,args
+```
+
+Các lệnh minh họa không xác nhận file đã ghi xong, batch đủ dữ liệu hoặc business totals đúng. Cần manifest/commit marker/load protocol của pipeline.
+
+## Liên hệ system architecture
+
+- Scheduler và worker có thể ở process/container/host khác; file local của task trước không mặc định có ở task sau.
+- Exit code 0 chỉ cho biết command thành công theo chương trình; vẫn cần quality/freshness checks.
+- Thiếu disk, quyền ghi hoặc memory limit có thể làm load dở; reader phải biết khi nào output được công bố.
+- Cron/scheduler kích hoạt công việc; không tự đảm bảo idempotency, source completeness hoặc retry an toàn.
+- Restart container không đảm bảo dữ liệu trong writable layer còn; persistence cần volume hoặc storage phù hợp.
+
+## Đủ hiểu khi
+
+- Nói được task chạy ở host/container nào, dùng environment nào và ghi vào đâu.
+- Phân biệt lỗi permission, path/mount, process exit và tài nguyên cạn.
+- Biết cách tìm logs và exit status để khoanh stage lỗi.
+- Giải thích được vì sao shared storage và publish contract quan trọng cho nhiều workers.
+
+Liên kết: [Python I/O và runtime](../../01_Python/manual/02_data_io_and_reliability.md) · [Git và thay đổi pipeline](../../04_Git/manual/README.md) · [Lộ trình DE](../../../DE_Hub/README.md).

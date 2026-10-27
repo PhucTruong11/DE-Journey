@@ -1,90 +1,86 @@
-# 🚀 Data Engineer Journey (DE-Journey)
+# DE Journey · học kiến trúc theo thứ tự
 
-Chào mừng bạn đến với **DE-Journey** - Không gian lưu trữ toàn bộ lộ trình học tập, tài liệu lý thuyết, code thực hành và các dự án thực tế để chinh phục vị trí **Data Engineer (Kỹ sư Dữ liệu)**.
+Mục tiêu: hiểu **dữ liệu phục vụ câu hỏi nào, đi qua stage nào, mỗi tech nhận/trả gì và hệ thống làm gì khi lỗi**. Python, SQL, dbt, Airflow và Spark là trục học chính; mỗi mảng có các chương đánh số và một case xuyên suốt.
 
-Repo này được cấu trúc theo từng mảng công nghệ, từ những khái niệm nền tảng nhất cho đến các hệ thống phân tán khổng lồ.
+## Thứ tự đọc chính
 
----
+| Bước | Nội dung | Điểm bắt đầu |
+| --- | --- | --- |
+| 00 | Business/focus question → metric/grain → flow ELT | [Bản đồ flow](04_Data_Processing/00_ELT_Flow/manual/README.md) |
+| 01 | Python ingestion, API, JSON/CSV/Parquet, state và recovery | [Python · 01 → 04](01_Foundation/01_Python/manual/README.md) |
+| 02 | SQL query/grain → JOIN → window/analysis → modeling/state → PostgreSQL → reconciliation | [SQL · 01 → 06](01_Foundation/02_SQL/manual/README.md) |
+| 03 | dbt model graph → materialization → macro/Jinja → snapshots/tests → execution → case | [dbt · 01 → 06](04_Data_Processing/01_dbt/manual/README.md) |
+| 04 | Airflow architecture → DAG/tasks → scheduling/recovery → assets → ELT case | [Airflow · 01 → 05](03_Orchestration_And_Deployment/01_Airflow/manual/README.md) |
+| 05 | Spark execution → DataFrame/SQL/layout → reliability/streaming → case | [Spark · 01 → 04](04_Data_Processing/02_Spark/manual/README.md) |
+| 06 | Ghép kiến trúc, metadata, quality, publish và serving | [System architecture](05_System_Design_And_Ops/manual/README.md) |
 
-## 🗺️ Bản Đồ Không Gian Làm Việc (Workspace Structure)
+[Hướng dẫn đọc từng chương](DE_Hub/README.md) liên kết đầy đủ các bước và điều kiện cần hiểu. Bắt đầu bằng question/flow để có ngữ cảnh; sau đó đi theo năm mảng cốt lõi ở trên.
 
-```text
-DE-Journey/
-├── 01_Foundation/                      ← Nền tảng Kỹ thuật
-│   ├── API_Networking/                 # Giao thức mạng & REST API
-│   ├── Git_Github/                     # Version Control
-│   ├── Language_Python/                # Python (Core, Pandas, Numpy)
-│   ├── Linux_CLI/                      # Hệ điều hành & Bash script
-│   └── SQL/                            # PostgreSQL & Query tối ưu
-│
-├── 02_Data_Storage/                    ← Các Mô hình Lưu trữ
-│   ├── Data_Formats/                   # Parquet, Avro, ORC
-│   ├── Data_Lake/                      # Hồ dữ liệu (S3, GCS)
-│   ├── Data_Lakehouse/                 # Delta Lake, Apache Iceberg
-│   └── Data_Warehouse/                 # Kho dữ liệu (BigQuery, Snowflake)
-│
-├── 03_Orchestration_And_Deployment/    ← Vận hành & Điều phối
-│   ├── Airflow/                        # Nền tảng điều phối chuẩn ngành
-│   ├── CI_CD/                          # Tích hợp & Triển khai liên tục
-│   ├── Dagster/                        # Next-gen Data-Aware Orchestrator
-│   ├── Docker/                         # Containerization
-│   ├── GitHub_Actions/                 # Tự động hóa CI/CD cơ bản
-│   └── Prefect/                        # Next-gen Python Orchestrator
-│
-├── 04_Data_Processing/                 ← Xử lý Dữ liệu Lớn
-│   ├── Apache_Spark/                   # Tính toán phân tán (Big Data)
-│   └── Data_Pipeline/                  # Kiến trúc ETL vs ELT
-│
-├── 05_System_Design_And_Ops/           ← Tư duy hệ thống & Quản trị
-│   └── Product_Ops_And_System_Design/  # Thiết kế hệ thống & Vận hành
-│
-├── DE_Hub/                             ← Trạm điều khiển trung tâm (Roadmap)
-│   ├── roadmap/                        # Lộ trình học chi tiết (giáo trình)
-│   └── ...
-│
-├── notes/                              ← Ghi chú cá nhân
-└── README.md                           ← Bản đồ dẫn đường (Master README)
+## Luồng đầu vào tới modeling
+
+| Cần hiểu | Tài liệu |
+| --- | --- |
+| Ingestion là quá trình; raw giữ dữ liệu gì và bàn giao gì? | [Raw và ingestion](04_Data_Processing/00_ELT_Flow/manual/03_extract_load_raw.md) |
+| Clean string/text/date/money, NULL, type/schema/value swaps | [Clean rules](04_Data_Processing/00_ELT_Flow/manual/04_clean_standardize.md) · [case schema evolution](04_Data_Processing/00_ELT_Flow/manual/11_cleaning_and_schema_evolution_case.md) |
+| HTTP/API, nested JSON, CSV và Parquet | [API contract](01_Foundation/03_API/manual/01_http_to_raw_contract.md) · [formats và schema drift](02_Data_Storage/01_Data_Formats/manual/01_representation_schema_and_drift.md) |
+| Lookback, incremental loading/modeling, dedup, watermark, idempotency, late data | [State và affected-scope recovery](04_Data_Processing/00_ELT_Flow/manual/09_incremental_state_and_late_data.md) |
+| source/ref, view/table và ingest → freshness → build → reconcile → publish | [Case xuyên stages](04_Data_Processing/00_ELT_Flow/manual/10_ingest_to_publish_case.md) |
+
+Mỗi phần nối concept với stage, input/output, failure policy và case có giới hạn rõ. Tài liệu clean/schema evolution giải thích cả lỗi parse lẫn thay đổi giữ nguyên type nhưng đổi nghĩa.
+
+## Các trách nhiệm ghép thành hệ thống
+
+```mermaid
+flowchart LR
+    Q["Question + metric/grain"] --> P["Python: ingest + load raw"]
+    P --> R["Raw / source context"]
+    R --> S["SQL: clean + model"]
+    D["dbt: model graph + tests"] -. "tổ chức SQL theo target" .-> S
+    S --> G{"Quality + publish"} --> V["Serve / insight"]
+    A["Airflow: run / dependencies / recovery"] -.-> P
+    A -.-> D
+    A -.-> G
+    SP["Spark: engine theo workload"] -. "có thể thực thi transforms" .-> S
 ```
 
-Dưới đây là các mảnh ghép kiến thức bạn sẽ phải chinh phục. Hãy đi theo thứ tự từ trên xuống dưới:
+Sơ đồ phân công trách nhiệm; không yêu cầu cài mọi công nghệ cùng lúc. Case sales/refund nối các phần, có giải thích expected results, failure boundaries và trade-offs. Snippet chỉ minh họa cơ chế, không tổ chức thành bài tập hoặc project code.
 
-### 1. Nền Tảng Kỹ Thuật (Foundation)
-- 🐍 **`01_Foundation/Language_Python/`**: Trái tim của Data Engineering. Học cú pháp Python chuẩn và tập trung mạnh vào `pandas`, `numpy` để thao tác dữ liệu siêu tốc.
-- 🗄️ **`01_Foundation/SQL/`**: Ngôn ngữ giao tiếp với Database. Bao gồm từ cơ bản, hàm cửa sổ (Window Functions) cho đến kiến trúc & tối ưu hóa PostgreSQL.
-- 🐧 **`01_Foundation/Linux_CLI/`**: Làm chủ hệ điều hành máy chủ và các dòng lệnh Bash.
-- 🐙 **`01_Foundation/Git_Github/`**: Quản lý phiên bản code và làm việc nhóm.
-- 🌐 **`01_Foundation/API_Networking/`**: Hiểu cách dữ liệu truyền tải qua Internet (REST API, TCP/IP, DNS).
+## Cấu trúc đã sắp xếp
 
-### 2. Các Mô Hình Lưu Trữ Dữ Liệu (Data Storage)
-Đây là nơi lưu trữ hàng Terabytes dữ liệu của doanh nghiệp:
-- 💽 **`02_Data_Storage/Data_Warehouse/`**: (Kho Dữ Liệu) Có cấu trúc, siêu nhanh, dùng để làm báo cáo BI (Ví dụ: BigQuery, Snowflake, Redshift).
-- 🌊 **`02_Data_Storage/Data_Lake/`**: (Hồ Dữ Liệu) Rẻ tiền, lưu mọi định dạng file (CSV, JSON, Audio), Schema-on-Read. (Ví dụ: S3, GCS).
-- 🏠 **`02_Data_Storage/Data_Lakehouse/`**: Sự kết hợp hoàn hảo giữa Warehouse (tính vẹn toàn ACID, tốc độ) và Data Lake (lưu trữ cực rẻ, linh hoạt). (Ví dụ: Iceberg, Delta Lake).
-- 📄 **`02_Data_Storage/Data_Formats/`**: Các định dạng file tối ưu cho Big Data (Parquet, ORC, Avro).
+```text
+DE_Hub/README.md                    # Một lộ trình đọc duy nhất
+01_Foundation/
+  01_Python/                       # Bốn chương ingestion và reliability
+  02_SQL/                          # JOIN, window/analysis, model, engine, case
+  03_API/                          # HTTP/source contract
+  04_Git/                          # Version và review thay đổi
+  05_Linux/                        # Runtime và tài nguyên
+02_Data_Storage/
+  01_Data_Formats/                  # JSON, CSV, Parquet
+  02_Data_Lake/                     # Raw/object storage
+  03_Data_Warehouse/                # Facts, dimensions, marts
+  04_Data_Lakehouse/                # Table format, catalog, commit
+03_Orchestration_And_Deployment/
+  01_Airflow/                      # DAG/tasks, assets, scheduling, recovery
+  02_Docker/
+  03_CI_CD/
+04_Data_Processing/
+  00_ELT_Flow/                     # Context, stage input/output, metadata
+  01_dbt/                          # Models, macros, snapshots, tests, runtime
+  02_Spark/                        # Bốn chương compute phân tán
+  03_Kafka/                        # Event log/transport/replay
+  04_Databricks/                   # Platform và governance
+05_System_Design_And_Ops/           # Ghép flow và đánh giá trade-offs
+```
 
-### 3. Vận Hành & Điều Phối (Operations & Orchestration)
-Làm sao để các đoạn script tự động chạy vào lúc 12h đêm một cách trơn tru?
-- ⚙️ **`03_Orchestration_And_Deployment/GitHub_Actions/`**: CI/CD tự động hóa cơ bản và các job nhỏ.
-- 💧 **`03_Orchestration_And_Deployment/Prefect/`**: Next-gen Orchestrator, biến code Python thường thành Pipeline chỉ bằng vài `@decorator`.
-- 🐙 **`03_Orchestration_And_Deployment/Dagster/`**: Next-gen Orchestrator, kiến trúc Data-Aware (nhận thức dữ liệu) cực xịn.
-- 🌪️ **`03_Orchestration_And_Deployment/Airflow/`**: (Trùm cuối) Nền tảng điều phối khổng lồ, tiêu chuẩn của ngành DE.
-- 🐳 **`03_Orchestration_And_Deployment/Docker/`**: Đóng gói môi trường chạy code (Containerization).
-- 🚀 **`03_Orchestration_And_Deployment/CI_CD/`**: Khái niệm về Tích hợp liên tục và Triển khai liên tục trên quy mô lớn.
+Mỗi topic giữ `manual/` cho tài liệu. Các lớp thư mục `elt/`, `roadmap/`, thư mục project rỗng và bản Git cũ đã được đưa ra khỏi cây học.
 
-### 4. Xử Lý Dữ Liệu Lớn (Big Data Processing)
-- ✨ **`04_Data_Processing/Apache_Spark/`**: Framework tính toán phân tán. Dùng để xử lý hàng trăm GB đến vài TB dữ liệu bằng cụm máy chủ khổng lồ.
-- 🔄 **`04_Data_Processing/Data_Pipeline/`**: Kiến thức tổng quan về luồng dữ liệu (ETL vs ELT).
+Chỉ mục nhóm: [Foundation](01_Foundation/README.md) · [Storage](02_Data_Storage/README.md) · [Orchestration/deployment](03_Orchestration_And_Deployment/README.md) · [Processing](04_Data_Processing/README.md) · [System design/ops](05_System_Design_And_Ops/README.md).
 
-### 5. Tư Duy Hệ Thống & Quản Trị
-- 🧠 **`05_System_Design_And_Ops/Product_Ops_And_System_Design/`**: Chuyển mình từ thợ gõ code sang Product Operation Engineer (Kỹ sư điều phối hệ thống).
-- 📚 **`DE_Hub/`**: Kho lưu trữ các tài liệu tổng quan, lộ trình roadmap chi tiết và các tips thực chiến.
-- 📝 **`notes/`**: Ghi chú cá nhân (nhật ký học tập, mẹo vặt).
+## Tài liệu bổ trợ theo lúc cần
 
----
+[API](01_Foundation/03_API/manual/README.md) và [formats](02_Data_Storage/01_Data_Formats/manual/README.md) đọc cùng Python. [Warehouse modeling](02_Data_Storage/03_Data_Warehouse/manual/README.md) đọc cùng SQL. [Docker](03_Orchestration_And_Deployment/02_Docker/manual/README.md) và [CI/CD](03_Orchestration_And_Deployment/03_CI_CD/manual/README.md) hỗ trợ phần runtime/release. [Kafka](04_Data_Processing/03_Kafka/manual/README.md) và [Databricks](04_Data_Processing/04_Databricks/manual/README.md) nối vào phần Spark và kiến trúc khi case cần.
 
-## 🎯 Cách Bắt Đầu
-1. Đọc bài viết so sánh **[So Sánh DWH vs Data Lake vs Lakehouse](DE_Hub/data_storage_comparison.md)** để hiểu bức tranh lưu trữ tổng quan.
-2. Nếu bạn chưa quen Python, hãy vào **`Language_Python/Base_Python/`** và cày nát `pandas` + `numpy`.
-3. Nếu bạn muốn vọc vạch tự động hóa ngay, hãy vào **`GitHub_Actions/`** trước khi đụng tới con quái vật `Airflow`.
+ELT là flow phân tích chính; batch/stream là trục riêng. Metadata, ownership, security và quality đi cùng từ đầu. Nguồn official và ngày đối chiếu được ghi trong từng bài; các chương bổ sung được rà ngày **27/10/2026**. Pin runtime/adapter versions tương thích khi triển khai.
 
-> 💡 **Khẩu quyết học tập:** Luôn đi từ cái Đơn giản (Ví dụ: Chạy script Python bằng Cronjob/GitHub Actions) rồi mới giải quyết vấn đề bằng công cụ khổng lồ (Spark/Airflow). Đừng dùng dao mổ trâu để giết gà!
+[SVG tổng quan](04_Data_Processing/00_ELT_Flow/manual/assets/elt_architecture.svg) dùng khi trình đọc không render Mermaid.
