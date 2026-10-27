@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" role="img" aria-labelledby="title desc">
+  <title id="title">Data Engineering: focus question đến insight qua ELT</title>
+  <desc id="desc">Question và contract định hướng source, extract, load raw, clean, model, gate và serving. Metadata, orchestration, quality và security xuyên suốt. Storage và compute là các vai trò riêng.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#4d7165"/></marker>
+    <style>
+      text{font-family:'Segoe UI',Arial,sans-serif;fill:#24473b}.small{font-size:14px;fill:#4c675c}.label{font-size:18px;font-weight:650}.num{font-size:12px;letter-spacing:1.4px;fill:#47705e}.node{fill:#fff;stroke:#b3c8bb;stroke-width:1.5}.flow{fill:none;stroke:#4d7165;stroke-width:2;marker-end:url(#arrow)}.control{fill:none;stroke:#759086;stroke-width:1.5;stroke-dasharray:5 5;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="660" rx="18" fill="#f4f7f2"/>
+  <text x="38" y="42" class="num">DE JOURNEY / ELT LEARNING PATH</text>
+  <text x="38" y="83" font-size="30" font-weight="650">Từ focus question đến dữ liệu có thể tin</text>
+  <text x="38" y="112" class="small">Học vai trò, input/output và điều kiện đúng trước khi chọn công nghệ.</text>
+  <rect x="38" y="140" width="1124" height="68" rx="10" fill="#234d3f"/>
+  <text x="60" y="168" style="fill:#fff;font-size:18px;font-weight:650">Business → Decision → Focus question → Metric + Grain + Source contract</text>
+  <text x="60" y="192" style="fill:#d4e3d7;font-size:14px">Đầu dự án: insight cần tìm / giả thuyết. Sau kiểm chứng: insight có bằng chứng.</text>
+  <text x="38" y="241" class="num">DATA PLANE / LUỒNG DỮ LIỆU</text>
+  <rect class="node" x="38" y="260" width="250" height="94" rx="10"/>
+  <text x="55" y="284" class="num">01 / SOURCE</text><text x="55" y="311" class="label">Nguồn nghiệp vụ</text><text x="55" y="336" class="small">DB · API · Files · Events</text>
+  <rect class="node" x="330" y="260" width="250" height="94" rx="10"/>
+  <text x="347" y="284" class="num">02 / EXTRACT</text><text x="347" y="311" class="label">Collector / connector</text><text x="347" y="336" class="small">Payload + source context</text>
+  <rect class="node" x="622" y="260" width="250" height="94" rx="10"/>
+  <text x="639" y="284" class="num">03 / LOAD RAW</text><text x="639" y="311" class="label">Raw destination</text><text x="639" y="336" class="small">Batch · schema · fingerprint</text>
+  <path class="flow" d="M288 307H326"/><path class="flow" d="M580 307H618"/>
+  <rect x="910" y="260" width="252" height="94" rx="10" fill="#e8efe9" stroke="#b3c8bb"/>
+  <text x="927" y="288" class="label">Nơi lưu / nơi tính</text><text x="927" y="314" class="small">Storage giữ bytes/tables.</text><text x="927" y="337" class="small">Engine chạy transform.</text>
+  <path class="flow" d="M747 354V376H163V398"/>
+  <rect class="node" x="38" y="402" width="250" height="94" rx="10"/>
+  <text x="55" y="426" class="num">04 / TRANSFORM</text><text x="55" y="453" class="label">Clean / standardize</text><text x="55" y="478" class="small">Typed · dedup · reject reasons</text>
+  <rect class="node" x="330" y="402" width="250" height="94" rx="10"/>
+  <text x="347" y="426" class="num">05 / TRANSFORM</text><text x="347" y="453" class="label">Model / metrics</text><text x="347" y="478" class="small">Facts · dimensions · marts</text>
+  <rect class="node" x="622" y="402" width="250" height="94" rx="10"/>
+  <text x="639" y="426" class="num">06 / GATE + PUBLISH</text><text x="639" y="453" class="label">Approved release</text><text x="639" y="478" class="small">Pass → serve; fail → hold</text>
+  <rect class="node" x="910" y="402" width="252" height="94" rx="10"/>
+  <text x="927" y="426" class="num">07 / SERVE</text><text x="927" y="453" class="label">Insight / decision</text><text x="927" y="478" class="small">SQL · BI · API · memo</text>
+  <path class="flow" d="M288 449H326"/><path class="flow" d="M580 449H618"/><path class="flow" d="M872 449H906"/>
+  <rect x="38" y="541" width="1124" height="77" rx="10" fill="#e2ebe3"/>
+  <text x="58" y="568" class="label">Các lớp xuyên suốt</text>
+  <text x="58" y="596" class="small">Metadata + lineage + ownership · orchestration + retry/backfill · quality + observability · security + retention</text>
+  <path class="control" d="M163 540V501"/><path class="control" d="M455 540V501"/><path class="control" d="M747 540V501"/>
+  <text x="38" y="643" class="small">ELT: load vào raw trước business clean/model. Mỗi arrow phải có contract và bằng chứng kiểm chứng.</text>
+</svg>
