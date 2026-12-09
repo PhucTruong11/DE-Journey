@@ -1,7 +1,7 @@
 import { readdir, readFile, realpath, stat } from 'node:fs/promises';
 import path from 'node:path';
 
-export const LEARNING_SCOPES = ['README.md', 'DE_Hub', '01_Foundation', '02_Data_Storage', '03_Orchestration_And_Deployment', '04_Data_Processing', '05_System_Design_And_Ops', 'local-app/README.md', 'local-app/RUNTIME.md', 'local-app/RUST_AND_MCP.md'];
+export const LEARNING_SCOPES = ['README.md', 'DE_Hub', '01_Foundation', '02_Data_Storage', '03_Orchestration_And_Deployment', '04_Data_Processing', '05_System_Design_And_Ops', 'local-app/README.md', 'local-app/RUST_AND_MCP.md'];
 const posix = value => value.split(path.sep).join('/');
 const within = (root, file) => file === root || file.startsWith(`${root}${path.sep}`);
 

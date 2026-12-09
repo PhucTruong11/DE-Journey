@@ -26,7 +26,7 @@ Workspace local để thiết kế flow ETL/ELT, khám phá công nghệ theo t�
 
 Đường dẫn repo là thư mục local có sẵn. Atlas không sửa repo liên kết, không thực thi code, không gọi lệnh Docker/dbt/warehouse; tab Runtime chỉ đọc Airflow API và không tải source lên dịch vụ ngoài. Snapshot chỉ chứa tên/kích thước/thời điểm sửa tối đa 300 source/config files, depth 5, tối đa 3000 entries; bỏ hidden/secrets/data/build/venv và liên kết ra ngoài. Tên file chỉ là tín hiệu công nghệ. Snapshot không đọc nội dung source để tự suy luận lại graph; model khởi đầu của LapLapTech được khảo sát riêng.
 
-Tab **Runtime · chỉ đọc** bổ sung connector Airflow API, run/tasks và bằng chứng dbt. [Cấu hình, quyền đọc và giới hạn](RUNTIME.md). API/service/token phải sẵn sàng; file snapshot không chứng minh DAG xanh. Checklist vẫn là người dùng cập nhật. Seed có phần Gold publication tương lai được đánh dấu “Dự kiến”.
+Checklist do người dùng cập nhật. Seed có phần Gold publication tương lai được đánh dấu “Dự kiến”.
 
 [Hướng Tauri/Rust](RUST_AND_MCP.md) mô tả hướng desktop tương lai.
 

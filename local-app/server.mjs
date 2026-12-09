@@ -4,7 +4,6 @@ import { realpath, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createProjectStore, ProjectError } from './projects.mjs';
-import { createRuntimeMonitor } from './runtime.mjs';
 import { discoverProject } from './discovery.mjs';
 
 const appRoot = path.dirname(fileURLToPath(import.meta.url));
@@ -24,10 +23,9 @@ async function readBody(request) {
   catch { throw new ProjectError(400, 'Invalid JSON'); }
 }
 
-export function createAppServer({ directory = path.join(appRoot, 'dist'), projectDirectory = path.join(appRoot, '.data'), runtimeMonitor } = {}) {
+export function createAppServer({ directory = path.join(appRoot, 'dist'), projectDirectory = path.join(appRoot, '.data') } = {}) {
   const base = path.resolve(directory);
   const projects = createProjectStore(projectDirectory);
-  const runtime = runtimeMonitor ?? createRuntimeMonitor({directory:projectDirectory});
   return createServer(async (request, response) => {
     response.setHeader('Content-Security-Policy', CSP);
     response.setHeader('X-Content-Type-Options', 'nosniff');
@@ -42,7 +40,7 @@ export function createAppServer({ directory = path.join(appRoot, 'dist'), projec
       const json = (status, body) => { response.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' }); response.end(JSON.stringify(body)); };
       const origin = request.headers.origin;
       if (request.headers['x-atlas-client'] !== '1' || (origin && origin !== `http://${request.headers.host}`) || (request.headers['sec-fetch-site'] && !['same-origin', 'none'].includes(request.headers['sec-fetch-site']))) return json(403, { error: 'Same-origin Atlas access only' });
-      const match = /^\/api\/projects(?:\/([a-zA-Z0-9_-]{1,80})(\/(?:refresh|runtime|discovery))?)?$/.exec((request.url ?? '').split('?')[0]);
+      const match = /^\/api\/projects(?:\/([a-zA-Z0-9_-]{1,80})(\/(?:refresh|discovery))?)?$/.exec((request.url ?? '').split('?')[0]);
       if (!match) return json(404, { error: 'Unknown API route' });
       const [, id, action] = match;
       try {
@@ -51,11 +49,6 @@ export function createAppServer({ directory = path.join(appRoot, 'dist'), projec
           if(request.method!=='GET')return json(405,{error:'Discovery accepts GET only'});
           const project=(await projects.list()).find(project=>project.id===id);
           return project?json(200,await discoverProject(project)):json(404,{error:'Project not found'});
-        }
-        if (action==='/runtime') {
-          if(request.method!=='GET')return json(405,{error:'Runtime connector accepts GET only'});
-          const project=(await projects.list()).find(project=>project.id===id);
-          return project?json(200,await runtime.read(project)):json(404,{error:'Project not found'});
         }
         if (request.method === 'POST' && !id) { const body = await readBody(request); return json(201, await projects.create(body?.project)); }
         if (request.method === 'PUT' && id && !action) { const body = await readBody(request); return json(200, await projects.update(id, body?.project)); }
@@ -91,9 +84,9 @@ export function createAppServer({ directory = path.join(appRoot, 'dist'), projec
   });
 }
 
-export async function startServer({ port = 4173, directory, projectDirectory, runtimeMonitor } = {}) {
+export async function startServer({ port = 4173, directory, projectDirectory } = {}) {
   if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error('PORT must be an integer between 0 and 65535');
-  const server = createAppServer({ directory, projectDirectory, runtimeMonitor });
+  const server = createAppServer({ directory, projectDirectory });
   await new Promise((resolve, reject) => {
     server.once('error', reject);
     server.listen(port, '127.0.0.1', resolve);

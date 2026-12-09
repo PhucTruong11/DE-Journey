@@ -33,7 +33,7 @@ export function mountPortfolio(container,projects,{onCreate,onSeed,onImport}={})
     </div>
     <div class="overview-toolbar"><label class="sr-only" for="portfolio-search">Tìm project hoặc công nghệ</label><input id="portfolio-search" type="search" placeholder="Tìm tên project, câu hỏi, công nghệ…" autocomplete="off"><label class="sr-only" for="portfolio-status">Trạng thái mô hình</label><select id="portfolio-status"><option value="all">Mọi trạng thái</option>${Object.entries(statuses).map(([value,label])=>`<option value="${value}">${label}</option>`).join('')}</select><div class="segmented" role="group" aria-label="Cách xem project">${Object.entries(views).map(([view,label])=>`<button data-portfolio-view="${view}" aria-pressed="${view===state.view}">${label}</button>`).join('')}</div></div>
     <div class="portfolio-result-count" role="status" aria-live="polite"></div><div class="portfolio-content"></div>
-    <p class="portfolio-source-note">Trạng thái và checklist thuộc mô hình đã lưu. Snapshot chỉ phản ánh file trong repo tại thời điểm quét; mở từng project để xem bằng chứng vận hành trong Runtime.</p>
+    <p class="portfolio-source-note">Trạng thái và checklist thuộc mô hình đã lưu. Snapshot chỉ phản ánh file trong repo tại thời điểm quét.</p>
   </section>`;
   for(const [id,callback] of [['portfolio-create',onCreate],['portfolio-seed',onSeed],['portfolio-import',onImport]]){
     const button=container.querySelector(`#${id}`);if(button)button.onclick=()=>callback();
