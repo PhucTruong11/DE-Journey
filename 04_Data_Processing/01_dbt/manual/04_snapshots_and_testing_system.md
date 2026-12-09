@@ -178,6 +178,10 @@ Nguồn: [Contract](https://docs.getdbt.com/reference/resource-configs/contract)
 ## 7. Quality đi qua graph thế nào?
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     I["Complete raw inputs + snapshot state"] --> U["Unit tests: selected logic"]
     U --> M["Build selected models/resources"]

@@ -2,12 +2,11 @@ import { loadState, persist, escapeHtml as e, findDocuments, toast } from './sta
 import { mountMap } from './map.js';
 import { mountReader } from './reader.js';
 import { mountProjects } from './projects.js';
-import { mountWorkspaceTools } from './workspace-tools.js';
 
 const main=document.querySelector('main'),state=loadState();let data,workspaceController,currentHash='',routeSequence=0;
 document.documentElement.dataset.theme=state.theme;
 const dialog=document.querySelector('#search-dialog');
-const labels={projects:'Workspace project',studio:'Architecture Studio',operations:'Vận hành',connections:'MCP & kết nối',map:'Flow DE',library:'Thư viện kiến thức',progress:'Tiến độ của bạn',sources:'Nguồn chính thức',doc:'Bài học'};
+const labels={projects:'Workspace project',map:'Flow DE',library:'Thư viện kiến thức',progress:'Tiến độ của bạn',sources:'Nguồn chính thức',doc:'Bài học'};
 function openDoc(doc){if(doc)location.hash=`doc=${encodeURIComponent(doc.id)}`;}
 const validRead=()=>data.documents.filter(d=>state.read.has(d.id));
 function heading(kicker,title,description,action=''){return `<div class="page-heading"><div><div class="eyebrow">${e(kicker)}</div><h1>${e(title)}</h1><p>${e(description)}</p></div>${action}</div>`;}
@@ -28,7 +27,7 @@ function route(){
   if(workspaceController){if(location.hash===currentHash)return;if(!workspaceController.canLeave()){history.replaceState(null,'',currentHash);return;}workspaceController.destroy();workspaceController=null;}
   currentHash=location.hash;const sequence=++routeSequence;
   const hash=location.hash.slice(1);const params=new URLSearchParams(hash.startsWith('doc=')?hash:hash.split('?')[1]||'');const docId=params.get('doc');const key=docId?'doc':hash.split('?')[0]||'map';
-  if(key==='tasks'){location.replace('#projects');return;}
+  if(['tasks','studio','operations','connections'].includes(key)){location.replace('#projects');return;}
   document.querySelector('#page-label').textContent=labels[key]||labels.map;
   document.querySelectorAll('[data-nav]').forEach(a=>{a.classList.toggle('active',a.dataset.nav===key);if(a.dataset.nav===key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   document.querySelector('#sidebar').classList.remove('open');document.querySelector('#menu').setAttribute('aria-expanded','false');
@@ -37,16 +36,45 @@ function route(){
   else if(key==='library'||key==='progress'){document.title=`${labels[key]} · DE Atlas`;library(key==='progress');}
   else if(key==='sources'){document.title='Nguồn chính thức · DE Atlas';sources();}
   else if(key==='projects'){document.title='Workspace project · DE Atlas';mountProjects(main,data,params.get('id')||'',params.get('view')||'',state).then(controller=>{if(sequence===routeSequence)workspaceController=controller;else controller.destroy();});}
-  else if(['studio','operations','connections'].includes(key)){document.title=`${labels[key]} · DE Atlas`;mountWorkspaceTools(main,data,key,params,state).then(controller=>{if(sequence===routeSequence)workspaceController=controller;else controller.destroy();});}
-else {document.title='Flow DE · DE Atlas';main.innerHTML=heading('DE PROCESS / PROJECT OPERATIONS','Từ quy trình đến hệ thống.','Thiết kế flow ETL/ELT, đi sâu vào tech stack và đối chiếu với project của bạn.','<a class="primary-button" href="#projects">Quản lý project ↗</a>')+'<div id="map-container"></div>';mountMap(main.querySelector('#map-container'),data,state,openDoc,params.get('step')||params.get('stage')||'');}
+  else {document.title='Flow DE · DE Atlas';main.innerHTML=heading('DE PROCESS / PROJECT OPERATIONS','Từ quy trình đến hệ thống.','Thiết kế flow ETL/ELT, đi sâu vào tech stack và đối chiếu với project của bạn.','<a class="primary-button" href="#projects">Quản lý project ↗</a>')+'<div id="map-container"></div>';mountMap(main.querySelector('#map-container'),data,state,openDoc,params.get('step')||params.get('stage')||'');}
 }
-document.querySelector('#theme').onclick=()=>{state.theme=state.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=state.theme;if(!persist(state))toast('Không lưu được giao diện; vẫn áp dụng trong phiên này.');route();};
+function syncThemeLabel(){
+  const button=document.querySelector('#theme');if(!button)return;
+  button.innerHTML=state.theme==='dark'?'☀ <span>Chuyển giao diện sáng</span>':'☾ <span>Chuyển giao diện tối</span>';
+}
+syncThemeLabel();
+document.querySelector('#theme').onclick=()=>{
+  state.theme=state.theme==='dark'?'light':'dark';
+  document.documentElement.dataset.theme=state.theme;
+  syncThemeLabel();
+  if(!persist(state))toast('Không lưu được giao diện; vẫn áp dụng trong phiên này.');
+  if(data&&location.hash.startsWith('#doc=')&&main.querySelector('.mermaid-wrap'))route();
+};
 document.querySelector('#menu').onclick=()=>{const expanded=document.querySelector('#sidebar').classList.toggle('open');document.querySelector('#menu').setAttribute('aria-expanded',String(expanded));};
 document.addEventListener('click',event=>{if(document.querySelector('#sidebar').classList.contains('open')&&!event.target.closest('#sidebar,#menu')){document.querySelector('#sidebar').classList.remove('open');document.querySelector('#menu').setAttribute('aria-expanded','false');}});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'){document.querySelector('#sidebar').classList.remove('open');document.querySelector('#menu').setAttribute('aria-expanded','false');}if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();openSearch();}});
-function openSearch(){if(document.querySelector('.project-dialog[open]'))return;dialog.showModal();document.querySelector('#search-input').focus();}
+let searchIndex=-1;
+function updateSearchActive(){
+  const links=[...document.querySelectorAll('#search-results a')];
+  links.forEach((a,i)=>{const active=i===searchIndex;a.classList.toggle('search-active',active);if(active)a.scrollIntoView({block:'nearest'});});
+}
+function renderSearch(query){
+  if(!data)return;
+  const results=document.querySelector('#search-results');
+  if(!query.trim()){searchIndex=-1;results.innerHTML='<p>Tìm toàn bộ nội dung Markdown, hỗ trợ tiếng Việt có hoặc không dấu. Dùng ↑ ↓ để chọn và Enter để mở.</p>';return;}
+  const docs=findDocuments(data.documents,query).slice(0,30);
+  searchIndex=docs.length?0:-1;
+  results.innerHTML=docs.length?`<div class="search-meta">${docs.length} kết quả · ↑↓ di chuyển · Enter mở</div>`+docs.map((doc,i)=>`<a href="#doc=${encodeURIComponent(doc.id)}" class="${i===0?'search-active':''}"><strong>${e(doc.title)}</strong><small>${e(data.topics.find(t=>t.id===doc.topicId)?.title||'Tài liệu')} · ${e(doc.id)}</small></a>`).join(''):'<p>Không tìm thấy kết quả. Thử từ khóa khác hoặc không dấu.</p>';
+}
+function openSearch(){if(document.querySelector('.project-dialog[open]'))return;dialog.showModal();const input=document.querySelector('#search-input');input.focus();input.select();renderSearch(input.value);}
 document.querySelector('#search-open').onclick=openSearch;document.querySelector('#search-close').onclick=()=>dialog.close();
-document.querySelector('#search-input').oninput=event=>{if(!data)return;const query=event.target.value;const docs=findDocuments(data.documents,query).slice(0,30);document.querySelector('#search-results').innerHTML=query.trim()?(docs.length?docs.map(doc=>`<a href="#doc=${encodeURIComponent(doc.id)}"><strong>${e(doc.title)}</strong><small>${e(doc.id)}</small></a>`).join(''):'<p>Không tìm thấy kết quả. Thử từ khóa khác hoặc không dấu.</p>'):'<p>Tìm toàn bộ nội dung Markdown, hỗ trợ tiếng Việt có hoặc không dấu.</p>';};
+document.querySelector('#search-input').oninput=event=>renderSearch(event.target.value);
+document.querySelector('#search-input').onkeydown=event=>{
+  const links=[...document.querySelectorAll('#search-results a')];if(!links.length)return;
+  if(event.key==='ArrowDown'){event.preventDefault();searchIndex=(searchIndex+1)%links.length;updateSearchActive();}
+  else if(event.key==='ArrowUp'){event.preventDefault();searchIndex=(searchIndex-1+links.length)%links.length;updateSearchActive();}
+  else if(event.key==='Enter'){event.preventDefault();const target=links[Math.max(0,searchIndex)];if(target){dialog.close();location.hash=target.getAttribute('href');}}
+};
 document.querySelector('#search-results').onclick=event=>{if(event.target.closest('a'))dialog.close();};
 document.querySelector('.skip-link').onclick=event=>{event.preventDefault();main.focus();};
 window.addEventListener('hashchange',route);

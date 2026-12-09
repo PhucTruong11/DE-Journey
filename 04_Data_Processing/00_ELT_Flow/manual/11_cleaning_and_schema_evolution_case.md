@@ -247,6 +247,10 @@ Với v2 đã **xác nhận** unit là nghìn VND, raw `"100"` map thành 100000
 ## 8. Migration và quarantine reprocess
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     R["Raw v1 / v2 giữ nguyên + source version"] --> A["Parser/map đã version theo nguồn"]
     A --> O["Candidate canonical vNext"]

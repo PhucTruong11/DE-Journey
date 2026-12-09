@@ -33,6 +33,10 @@ Nguồn: [Grafana data sources](https://grafana.com/docs/grafana/latest/datasour
 ## 3. Flow từ container tới người vận hành
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     A["Ingestion / Airflow / engines / APIs"] --> L["Structured logs"]
     L --> C["Configured collector / agent"] --> K["Loki log backend"]

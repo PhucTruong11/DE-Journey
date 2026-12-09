@@ -31,6 +31,10 @@ Sources, API/SDKs, feature support và ngày đối chiếu được dẫn tại
 ## 3. Bản đồ trách nhiệm tham chiếu
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     Q["Question + metric/grain"] --> I["Source ingestion"]
     I --> R["Raw + manifest/state"] --> C["Clean/current state/history"]

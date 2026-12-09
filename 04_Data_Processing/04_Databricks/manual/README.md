@@ -13,6 +13,10 @@ Databricks là platform; Spark là một compute engine, Delta Lake là công ng
 | Điều không tự giải quyết | Question, grain, metric, source completeness và logic business |
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     S["API / DB / cloud files / events"] --> I["Ingestion / jobs"]
     I --> B["Bronze: raw tables"]

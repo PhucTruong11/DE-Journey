@@ -7,6 +7,10 @@
 ## 1. Input → feature stores → consumers
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     D["Canonical data + versioned feature computation"] --> O["Offline feature history"]
     DEF["Definitions / entity keys / schema / registry"] -.-> O

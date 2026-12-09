@@ -14,6 +14,10 @@
 Window nhìn tập rows sau FROM/WHERE/GROUP BY/HAVING của query level đó. Vì vậy dùng CTE để roll-up orders thành ngày/kênh **trước** khi tính xu hướng ngày. Nếu WHERE loại các ngày cũ trước LAG/rolling, history cần cho phép tính cũng mất; tính trên đủ scope trong CTE rồi mới lọc kỳ hiển thị bên ngoài. [Window tutorial](https://www.postgresql.org/docs/current/tutorial-window.html).
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     F["Facts: đúng grain + business time"] --> D["Daily aggregate: một row / ngày / kênh"]
     D --> C["Calendar spine + coverage policy"]

@@ -5,6 +5,10 @@ PostgreSQL có thể là OLTP source, đích dữ liệu nhỏ hoặc query serv
 ## 1. Query đi qua đâu?
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     C["Client / loader connection"] --> P["Parse + analyze + rewrite"]
     P --> O["Planner: scan / join / sort strategy"]

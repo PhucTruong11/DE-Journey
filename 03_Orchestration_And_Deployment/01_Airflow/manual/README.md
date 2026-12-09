@@ -41,6 +41,10 @@ Payload lớn nằm ở storage/target mà các task được phép truy cập.
 XCom phù hợp metadata nhỏ như batch ID, URI hoặc job ID; không mặc định dùng để chuyển cả dataset.
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     D["DAG + input scope"] --> A["Airflow control plane"]
     A -. "dispatch" .-> P["Python loader"]

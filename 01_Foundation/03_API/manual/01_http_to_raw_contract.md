@@ -24,6 +24,10 @@ Nguồn: [OpenAPI Specification](https://spec.openapis.org/oas/latest.html).
 ## 2. Request/response đi qua những boundary nào?
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     C["Contract + fixed request scope"] --> H["HTTP client: auth, params, time budget"]
     H --> R["Status + headers + response bytes"]

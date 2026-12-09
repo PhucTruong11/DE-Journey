@@ -60,6 +60,10 @@ Checksum giúp nhận diện payload đã nhận; phải rõ checksum raw bytes 
 ## 6. Load/commit protocol
 
 ```mermaid
+---
+config:
+  look: classic
+---
 sequenceDiagram
     participant P as Python worker
     participant S as Source

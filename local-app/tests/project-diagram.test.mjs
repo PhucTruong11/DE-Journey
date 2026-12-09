@@ -91,3 +91,12 @@ test('double-click opens one record without toggling the branch; Canvas and clos
   view.button('a').onkeydown({key:'Enter',preventDefault(){}});assert.deepEqual(view.state.records,['b','a']);assert.equal(view.state.activeRecord,'a');
   view.container.closeButtons.find(b=>b.dataset.recordClose==='a').onclick();assert.deepEqual(view.state.records,['b']);assert.equal(view.state.activeRecord,'');assert.deepEqual(view.project,before);
 });
+
+test('zoom controls update percentage and reset to 100% without mutating model',()=>{
+  const view=mount(),before=structuredClone(view.project);
+  view.container.querySelector('#diagram-plus').onclick();assert.equal(view.state.zoom,1.1);assert.equal(view.container.querySelector('#diagram-zoom-reset').textContent,'110%');
+  view.container.querySelector('#diagram-minus').onclick();assert.equal(view.state.zoom,1);
+  view.container.querySelector('#diagram-minus').onclick();assert.equal(view.state.zoom,0.9);
+  view.container.querySelector('#diagram-zoom-reset').onclick();assert.equal(view.state.zoom,1);assert.equal(view.container.querySelector('#diagram-zoom-reset').textContent,'100%');
+  assert.deepEqual(view.project,before);
+});

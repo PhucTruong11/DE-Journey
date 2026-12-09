@@ -73,6 +73,10 @@ Timezone cũng cần chốt: timestamp giao dịch, ngày business và thời đ
 ## 5. JOIN đúng grain trước khi tối ưu JOIN
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     R["Refund transactions"] --> RA["One row / line"]
     I["Order items"] --> LF["Line fact"]

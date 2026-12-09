@@ -16,6 +16,10 @@ Trino là distributed SQL query engine, truy cập dữ liệu qua connectors v�
 Tên relation thường có dạng `catalog.schema.table`, ví dụ `lakehouse.gold.daily_sales`. `lakehouse` là catalog name trong ví dụ, không phải tên mặc định. Trino catalog là cấu hình truy cập nguồn; Iceberg catalog quản table metadata là khái niệm khác, dù cùng dùng chữ catalog.
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart TB
     U["SQL / BI client"] --> C["Trino coordinator: plan + dispatch"]
     C -. "tasks / status" .-> W["Trino workers: scan / JOIN / aggregate"]
@@ -59,6 +63,10 @@ dbt là transformation project/framework, không phải một query engine cạn
 Question: net sales theo ngày/kênh tại input as-of đã chốt là bao nhiêu?
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     S["Orders API / CSV exports"] --> I["Ingestion + fixed batch scope"]
     I --> R["Raw payload + manifest"]

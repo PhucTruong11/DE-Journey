@@ -18,6 +18,10 @@
 [Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html) là ví dụ object storage; cloud khác có dịch vụ tương ứng. Chi phí tổng còn gồm compute, requests, transfer, retention và vận hành; không mặc định lake luôn rẻ hơn mọi warehouse.
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     S["DB / API / files"] --> L["Extract + loader"]
     L --> R["Raw objects + manifest"]

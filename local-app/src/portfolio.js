@@ -24,7 +24,7 @@ export function mountPortfolio(container,projects,{onCreate,onSeed,onImport}={})
   const snapshotted=projects.filter(project=>project.snapshot?.checkedAt).length;
   const action=(id,label,callback,primary=false)=>callback?`<button id="${id}"${primary?' class="primary-button"':''}>${label}</button>`:'';
   container.innerHTML=`<section class="atlas-overview" aria-label="Tổng quan project">
-    <header class="page-heading"><div><div class="eyebrow">PROJECT WORKSPACE</div><h1>Các project, một góc nhìn.</h1><p>Từ câu hỏi nghiệp vụ đến kiến trúc, công nghệ và những kết nối giữa các pipeline.</p></div><div class="project-header-actions"><a href="#studio">Chọn kiến trúc ↗</a>${action('portfolio-seed','Liên kết laplaptech',onSeed)}${action('portfolio-import','Nhập JSON',onImport)}${action('portfolio-create','Tạo project +',onCreate,true)}</div></header>
+    <header class="page-heading"><div><div class="eyebrow">PROJECT WORKSPACE</div><h1>Các project, một góc nhìn.</h1><p>Từ câu hỏi nghiệp vụ đến kiến trúc, công nghệ và những kết nối giữa các pipeline.</p></div><div class="project-header-actions">${action('portfolio-seed','Liên kết laplaptech',onSeed)}${action('portfolio-import','Nhập JSON',onImport)}${action('portfolio-create','Tạo project +',onCreate,true)}</div></header>
     <div class="overview-stats" aria-label="Thống kê mô hình đã lưu">
       <div class="overview-stat"><span>PROJECT ĐÃ LƯU</span><strong>${projects.length}</strong><p>${projects.filter(project=>project.status==='active').length} đang phát triển · trạng thái tự quản lý</p></div>
       <div class="overview-stat"><span>THÀNH PHẦN KIẾN TRÚC</span><strong>${sum('nodes')}</strong><p>${sum('edges')} kết nối trong project</p></div>
@@ -33,7 +33,7 @@ export function mountPortfolio(container,projects,{onCreate,onSeed,onImport}={})
     </div>
     <div class="overview-toolbar"><label class="sr-only" for="portfolio-search">Tìm project hoặc công nghệ</label><input id="portfolio-search" type="search" placeholder="Tìm tên project, câu hỏi, công nghệ…" autocomplete="off"><label class="sr-only" for="portfolio-status">Trạng thái mô hình</label><select id="portfolio-status"><option value="all">Mọi trạng thái</option>${Object.entries(statuses).map(([value,label])=>`<option value="${value}">${label}</option>`).join('')}</select><div class="segmented" role="group" aria-label="Cách xem project">${Object.entries(views).map(([view,label])=>`<button data-portfolio-view="${view}" aria-pressed="${view===state.view}">${label}</button>`).join('')}</div></div>
     <div class="portfolio-result-count" role="status" aria-live="polite"></div><div class="portfolio-content"></div>
-    <p class="portfolio-source-note">Trạng thái và checklist thuộc mô hình đã lưu. Snapshot chỉ phản ánh file trong repo tại thời điểm quét; mở từng project để xem bằng chứng vận hành trong Runtime.</p>
+    <p class="portfolio-source-note">Trạng thái và checklist thuộc mô hình đã lưu. Snapshot chỉ phản ánh file trong repo tại thời điểm quét.</p>
   </section>`;
   for(const [id,callback] of [['portfolio-create',onCreate],['portfolio-seed',onSeed],['portfolio-import',onImport]]){
     const button=container.querySelector(`#${id}`);if(button)button.onclick=()=>callback();

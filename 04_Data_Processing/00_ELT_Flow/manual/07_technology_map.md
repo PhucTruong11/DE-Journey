@@ -53,6 +53,10 @@ Nguồn: [dlt load strategy](https://dlthub.com/docs/general-usage/incremental-l
 ## Cách các công nghệ phối hợp trong batch ELT
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     S["PostgreSQL / API JSON / CSV"] --> P["Python hoặc dlt ingestion"]
     P --> R["Raw tables / raw files + metadata"]

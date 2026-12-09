@@ -36,6 +36,10 @@ Loader sở hữu raw fidelity/completion và extraction state; dbt không tự 
 ## 3. Model graph theo trách nhiệm
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     RO["source: raw_orders"] --> SO["stg_orders"]
     RI["source: raw_order_items"] --> SI["stg_order_items"]

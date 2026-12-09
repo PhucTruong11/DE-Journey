@@ -36,6 +36,10 @@ Mỗi phần nối concept với stage, input/output, failure policy và case c�
 ## Các trách nhiệm ghép thành hệ thống
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     Q["Question + metric/grain"] --> P["Python: ingest + load raw"]
     P --> R["Raw / source context"]

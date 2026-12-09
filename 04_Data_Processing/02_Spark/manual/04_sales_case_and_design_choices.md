@@ -17,6 +17,10 @@ Sales cần net sales theo ngày đặt đơn/channel tại as-of đã chốt. F
 ## 2. Flow và trách nhiệm
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     API["Orders API / source exports"] --> PY["Python: pages + raw load"]
     PY --> R["Raw files/tables + batch metadata"]

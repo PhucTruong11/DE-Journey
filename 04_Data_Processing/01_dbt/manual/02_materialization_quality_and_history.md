@@ -152,6 +152,10 @@ Chỉ lọc order_date gần hiện tại có thể bỏ sót change này.
 Chỉ tính aggregate từ những dòng vừa thay đổi cũng sai nếu target cần tổng đầy đủ của group.
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     C["Changed refund/order/item keys"] --> K["Affected lines + orders"]
     K --> D["Affected business dates/groups"]

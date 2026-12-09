@@ -2,25 +2,50 @@ import { marked } from 'marked';
 import DOMPurify from 'dompurify';
 import { escapeHtml as e, resolveLocal, persist, toast } from './state.js';
 
-let readerVersion = 0;
+let readerVersion = 0, cleanupReader = null;
 export async function mountReader(container, doc, data, state, fragment = '') {
+  cleanupReader?.();cleanupReader=null;
   const version = ++readerVersion;
   state.last = doc.id; persist(state);
   const topic = data.topics.find(t => t.id === doc.topicId);
   const siblings = data.documents.filter(d => d.topicId === doc.topicId).sort((a,b)=>(a.id.endsWith('README.md')?-1:0)-(b.id.endsWith('README.md')?-1:0)||a.id.localeCompare(b.id));
   const index = siblings.findIndex(d=>d.id===doc.id);
-  container.innerHTML = `<div class="reader-toolbar"><a href="#library">← Thư viện kiến thức${topic ? ` / ${e(topic.title)}` : ''}</a><button id="mark-read" class="${state.read.has(doc.id) ? '' : 'primary-button'}" aria-pressed="${state.read.has(doc.id)}">${state.read.has(doc.id) ? '✓ Đã đọc · Bỏ đánh dấu' : 'Đánh dấu đã đọc'}</button></div><div class="reader-grid"><div class="reader-surface"><div class="doc-meta">${e(doc.id)}</div><article class="markdown" id="article"></article><div class="reader-next">${index>0 ? `<a href="#doc=${encodeURIComponent(siblings[index-1].id)}">← ${e(siblings[index-1].title)}</a>` : '<span></span>'}${index>=0 && index<siblings.length-1 ? `<a href="#doc=${encodeURIComponent(siblings[index+1].id)}">${e(siblings[index+1].title)} →</a>` : ''}</div></div><aside class="toc" aria-label="Mục lục bài học"><h2>TRONG BÀI NÀY</h2><div id="toc-links"></div><p class="sources-note">Nguồn và ngày đối chiếu nằm trong bài. Đây là tài liệu học, không xác nhận services đã triển khai.</p></aside></div>`;
+  const wordCount = doc.content.trim().split(/\s+/).filter(Boolean).length;
+  const readMinutes = Math.max(1, Math.round(wordCount / 220));
+  container.innerHTML = `<div class="reader-toolbar"><a href="#library">← Thư viện kiến thức${topic ? ` / ${e(topic.title)}` : ''}</a><button id="mark-read" class="${state.read.has(doc.id) ? '' : 'primary-button'}" aria-pressed="${state.read.has(doc.id)}">${state.read.has(doc.id) ? '✓ Đã đọc · Bỏ đánh dấu' : 'Đánh dấu đã đọc'}</button></div><div class="reader-grid"><div class="reader-surface"><div class="doc-meta"><span>${e(doc.id)}</span><span class="doc-read-time">~${readMinutes} phút đọc</span></div><article class="markdown" id="article"></article><div class="reader-next">${index>0 ? `<a href="#doc=${encodeURIComponent(siblings[index-1].id)}">← ${e(siblings[index-1].title)}</a>` : '<span></span>'}${index>=0 && index<siblings.length-1 ? `<a href="#doc=${encodeURIComponent(siblings[index+1].id)}">${e(siblings[index+1].title)} →</a>` : ''}</div></div><aside class="toc" aria-label="Mục lục bài học"><h2>TRONG BÀI NÀY</h2><div id="toc-links"></div><p class="sources-note">Nguồn và ngày đối chiếu nằm trong bài. Đây là tài liệu học, không xác nhận services đã triển khai.</p></aside></div><button id="reader-top" class="back-to-top" type="button" hidden aria-label="Lên đầu bài">↑ Đầu trang</button>`;
   const article = container.querySelector('#article');
   article.innerHTML = DOMPurify.sanitize(marked.parse(doc.content, { gfm:true, async:false }), { FORBID_TAGS:['style','form','input','button','iframe','object'], FORBID_ATTR:['style'] });
   article.querySelectorAll('table').forEach(table=>{ const scroll=document.createElement('div');scroll.className='table-scroll';scroll.tabIndex=0;scroll.setAttribute('role','region');scroll.setAttribute('aria-label','Bảng dữ liệu, cuộn ngang khi cần');table.replaceWith(scroll);scroll.append(table); });
-  const ids = new Map();
+  const ids = new Map(), tocLinks = new Map(), headings = [];
   article.querySelectorAll('h1,h2,h3,h4').forEach(heading=>{
     const base=heading.textContent.trim().toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu,'').replace(/\s+/g,'-');
     const count=(ids.get(base)||0)+1;ids.set(base,count);heading.id=count===1?base:`${base}-${count}`;
     if(heading.tagName==='H2' || heading.tagName==='H3'){
-      const a=document.createElement('a');a.href=`#${heading.id}`;a.textContent=heading.textContent;a.onclick=event=>{event.preventDefault();heading.scrollIntoView({block:'start'});};container.querySelector('#toc-links').append(a);
+      const a=document.createElement('a');a.href=`#${heading.id}`;a.textContent=heading.textContent;if(heading.tagName==='H3')a.className='toc-sub';
+      a.onclick=event=>{event.preventDefault();heading.scrollIntoView({block:'start'});setActiveToc(heading.id);};
+      container.querySelector('#toc-links').append(a);tocLinks.set(heading.id,a);headings.push(heading);
     }
   });
+  function setActiveToc(id){
+    for(const [key,link] of tocLinks)link.classList.toggle('is-active',key===id);
+  }
+  let observer = null;
+  if(headings.length && typeof IntersectionObserver === 'function'){
+    setActiveToc(headings[0].id);
+    observer = new IntersectionObserver(entries=>{
+      const visible = entries.filter(item=>item.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
+      if(visible.length)setActiveToc(visible[0].target.id);
+    },{rootMargin:'-80px 0px -70% 0px',threshold:0});
+    headings.forEach(h=>observer.observe(h));
+  }
+  const topButton = container.querySelector('#reader-top');
+  const onScroll = ()=>{ if(!container.isConnected){cleanupReader?.();cleanupReader=null;return;} if(topButton)topButton.hidden = window.scrollY < 480; };
+  if(topButton && typeof window !== 'undefined'){
+    topButton.onclick = ()=>window.scrollTo({top:0,behavior:'smooth'});
+    window.addEventListener('scroll', onScroll, {passive:true});
+    onScroll();
+  }
+  cleanupReader = ()=>{ observer?.disconnect(); if(typeof window !== 'undefined')window.removeEventListener('scroll', onScroll); };
   article.querySelectorAll('a').forEach(link=>{
     const href=link.getAttribute('href')||'';
     if(/^https?:\/\//i.test(href)){ link.target='_blank';link.rel='noopener noreferrer';return; }
@@ -42,11 +67,23 @@ export async function mountReader(container, doc, data, state, fragment = '') {
     const button=container.querySelector('#mark-read');const done=state.read.has(doc.id);button.textContent=done?'✓ Đã đọc · Bỏ đánh dấu':'Đánh dấu đã đọc';button.className=done?'':'primary-button';button.setAttribute('aria-pressed',String(done));
   };
   container.querySelectorAll('.markdown pre > code').forEach(code=>{
-    if(!code.classList.contains('language-mermaid'))return;
-    const source=code.textContent;const wrap=document.createElement('div');wrap.className='mermaid-wrap';
-    const diagram=document.createElement('div');diagram.className='mermaid';diagram.textContent=source;
-    const details=document.createElement('details');details.className='diagram-code';details.innerHTML='<summary>Xem mã sơ đồ Mermaid</summary>';
-    const pre=document.createElement('pre');pre.textContent=source;details.append(pre);wrap.append(diagram,details);code.parentElement.replaceWith(wrap);
+    if(code.classList.contains('language-mermaid')){
+      const source=code.textContent;const wrap=document.createElement('div');wrap.className='mermaid-wrap';
+      const diagram=document.createElement('div');diagram.className='mermaid';diagram.textContent=source;
+      const details=document.createElement('details');details.className='diagram-code';details.innerHTML='<summary>Xem mã sơ đồ Mermaid</summary>';
+      const pre=document.createElement('pre');pre.textContent=source;details.append(pre);wrap.append(diagram,details);code.parentElement.replaceWith(wrap);
+      return;
+    }
+    const pre=code.parentElement,langMatch=[...code.classList].find(c=>c.startsWith('language-')),lang=langMatch?langMatch.slice(9):'';
+    const wrap=document.createElement('div');wrap.className='code-block';
+    const header=document.createElement('div');header.className='code-block-header';
+    const tag=document.createElement('span');tag.className='code-lang';tag.textContent=lang||'code';
+    const copy=document.createElement('button');copy.type='button';copy.className='code-copy';copy.textContent='Sao chép';
+    copy.onclick=async()=>{
+      try{await navigator.clipboard.writeText(code.textContent);copy.textContent='✓ Đã chép';copy.classList.add('copied');setTimeout(()=>{copy.textContent='Sao chép';copy.classList.remove('copied');},1800);}
+      catch{toast('Trình duyệt không cho phép sao chép tự động.');}
+    };
+    header.append(tag,copy);pre.replaceWith(wrap);wrap.append(header,pre);
   });
   if(fragment) [...article.querySelectorAll('[id]')].find(n=>n.id===fragment)?.scrollIntoView({block:'start'});
   const diagrams=[...article.querySelectorAll('.mermaid')];
@@ -54,11 +91,74 @@ export async function mountReader(container, doc, data, state, fragment = '') {
     try{
       const {default:mermaid}=await import('mermaid');
       if(version!==readerVersion || !article.isConnected)return;
-      mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:state.theme==='dark'?'dark':'default',fontFamily:'Segoe UI, sans-serif',flowchart:{htmlLabels:false},suppressErrorRendering:true});
+      const dark=state.theme==='dark';
+      mermaid.initialize({
+        startOnLoad:false,
+        securityLevel:'strict',
+        theme:'base',
+        look:'classic',
+        fontFamily:'Segoe UI, system-ui, -apple-system, sans-serif',
+        flowchart:{htmlLabels:false,curve:'basis',nodeSpacing:38,rankSpacing:48,padding:14,wrappingWidth:260},
+        themeVariables:dark?{
+          darkMode:true,
+          background:'#1c2025',
+          primaryColor:'#15191e',
+          primaryTextColor:'#edf1f5',
+          primaryBorderColor:'#465360',
+          secondaryColor:'#153b34',
+          secondaryTextColor:'#edf1f5',
+          secondaryBorderColor:'#6ee7cc',
+          tertiaryColor:'#222830',
+          tertiaryTextColor:'#edf1f5',
+          tertiaryBorderColor:'#3c4752',
+          lineColor:'#7b8fa3',
+          textColor:'#edf1f5',
+          edgeLabelBackground:'#1c2025',
+          clusterBkg:'#13161a',
+          clusterBorder:'#36404a',
+          titleColor:'#edf1f5',
+          fontSize:'13px',
+          dropShadow:'none',
+        }:{
+          darkMode:false,
+          background:'#f5f7f9',
+          primaryColor:'#ffffff',
+          primaryTextColor:'#17232d',
+          primaryBorderColor:'#b5c3d0',
+          secondaryColor:'#dff4ed',
+          secondaryTextColor:'#17232d',
+          secondaryBorderColor:'#086b57',
+          tertiaryColor:'#eaf0f5',
+          tertiaryTextColor:'#17232d',
+          tertiaryBorderColor:'#c5d0dc',
+          lineColor:'#66798b',
+          textColor:'#17232d',
+          edgeLabelBackground:'#f5f7f9',
+          clusterBkg:'#eef2f6',
+          clusterBorder:'#c8d3de',
+          titleColor:'#17232d',
+          fontSize:'13px',
+          dropShadow:'none',
+        },
+        themeCSS:`.node rect,.node polygon,.node circle,.node ellipse,.node path,.cluster rect{filter:none!important;stroke-width:1.3px!important}.flowchart-link,.edgePath .path{stroke-width:1.5px!important}.edgeLabel rect,.labelBkg{opacity:1!important;fill:${dark?'#1c2025':'#f5f7f9'}!important}`,
+        suppressErrorRendering:true,
+      });
       for(const node of diagrams){
         if(version!==readerVersion || !article.isConnected)break;
-        const source=node.textContent;
-        try{await mermaid.run({nodes:[node]});}
+        try{
+          await mermaid.run({nodes:[node]});
+          const svg=node.querySelector('svg');
+          if(svg){
+            svg.querySelectorAll('[filter],[style*="filter"]').forEach(el=>{el.removeAttribute('filter');el.style.filter='none';});
+            svg.querySelectorAll('.node rect').forEach(rect=>{if(!rect.getAttribute('rx')){rect.setAttribute('rx','8');rect.setAttribute('ry','8');}});
+            svg.querySelectorAll('.cluster rect').forEach(rect=>{rect.setAttribute('rx','10');rect.setAttribute('ry','10');});
+            svg.querySelectorAll('.edgeLabel rect, rect.labelBkg').forEach(rect=>{
+              const w=parseFloat(rect.getAttribute('width')||'0'),h=parseFloat(rect.getAttribute('height')||'0');
+              const x=parseFloat(rect.getAttribute('x')||'0'),y=parseFloat(rect.getAttribute('y')||'0');
+              if(w>0&&h>0){rect.setAttribute('x',String(x-5));rect.setAttribute('y',String(y-2));rect.setAttribute('width',String(w+10));rect.setAttribute('height',String(h+4));rect.setAttribute('rx','4');rect.setAttribute('ry','4');}
+            });
+          }
+        }
         catch{node.textContent='Không vẽ được sơ đồ này; mở mã Mermaid bên dưới để đọc flow.';node.classList.add('muted');node.dataset.diagramError='true';node.parentElement.querySelector('details').open=true;}
       }
     }catch{diagrams.forEach(node=>{node.textContent='Thư viện sơ đồ chưa tải được. Có thể đọc mã Mermaid bên dưới.';node.parentElement.querySelector('details').open=true;});}

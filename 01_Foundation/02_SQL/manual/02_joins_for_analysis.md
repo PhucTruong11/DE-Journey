@@ -27,6 +27,10 @@
 Với một key có `m` rows trái và `n` rows phải, equi-JOIN tạo `m × n` matched rows. Không match ở LEFT JOIN thì mỗi row trái được giữ với cột phải NULL. Khai báo grain phía phải trước JOIN; kiểm tra uniqueness trong **đúng tenant/shop và đúng thời điểm**, không chỉ trên một sample.
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     I["Items: một row / line"] --> A["Aggregate sales: một row / order"]
     P["Payments: một row / transaction"] --> B["Aggregate thành công: một row / order"]

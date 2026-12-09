@@ -21,6 +21,10 @@ Grain mô tả sự kiện/trạng thái một dòng ghi nhận; khóa nhận di
 - **Metric:** công thức, population, filters, unit, currency, time basis, as-of và owner. Tên `revenue` không thay metric contract.
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     I["Items: một line"] --> IL["Line fact"]
     R["Refunds: một giao dịch"] --> RL["Tổng refund / line"] --> IL

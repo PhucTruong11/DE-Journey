@@ -111,6 +111,10 @@ Ephemeral là ngoại lệ quan trọng của câu “ref luôn trỏ một bả
 ## 4. Parse → compile → execute
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     P["SQL/Jinja + source/properties/config"] --> G["Parse resources + dependencies"]
     G --> C["Resolve source/ref + render SQL"]
@@ -151,6 +155,10 @@ Một model có một trách nhiệm dễ diễn đạt; không có nghĩa mỗi
 View/table/incremental là cách hiện thực layer, không thay cho layer responsibilities.
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     RO["source: orders"] --> SO["stg_orders"]
     RI["source: items"] --> SI["stg_order_items"]

@@ -20,6 +20,10 @@ IDs/source versions xác định state; order date không thay cho extraction cu
 ## 2. Data plane và Airflow control plane
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     S["DB / API / files"] --> E["Python hoặc connector"]
     E --> R["Raw + source/batch metadata"]
@@ -40,6 +44,10 @@ Target engine lưu/biến đổi dữ liệu; metadata DB của Airflow không c
 ## 3. Task graph theo trách nhiệm
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     W["Wait for source readiness"] --> L["Load raw"]
     L --> C["Resolve state + clean"]
@@ -120,6 +128,10 @@ Ordinary AND giữa hai assets chỉ là scheduling signal, chưa bảo đảm c
 Đọc [assets và partition readiness](04_assets_and_event_scheduling.md) trước khi chọn event schedule thay lịch giờ.
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     O["Orders producer: commit M25-O"] --> OA["orders_raw asset event"]
     R["Refunds producer: commit M25-R"] --> RA["refunds_raw asset event"]

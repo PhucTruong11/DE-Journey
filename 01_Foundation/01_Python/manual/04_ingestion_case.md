@@ -36,6 +36,10 @@ Nếu nguồn không hỗ trợ những bảo đảm này, phải đổi thiết
 ## 3. System flow và nơi Python chạy
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     Q["Question + metric + grain"] --> C["Config + source contract"]
     C --> E["Python worker<br/>Auth + pages + envelope validation"]
