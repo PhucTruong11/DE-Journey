@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="DE Atlas — quy trình Data Engineering từ câu hỏi kinh doanh đến hệ thống dữ liệu.">
+  <title>DE Atlas · Học & thiết kế hệ thống dữ liệu</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/workspace.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Đến nội dung chính</a>
+  <aside class="sidebar" id="sidebar" aria-label="Điều hướng chính">
+    <a class="brand" href="#map"><span class="brand-symbol" aria-hidden="true">⌘</span><span>DE ATLAS<small>YOUR DATA JOURNEY</small></span></a>
+    <div class="workspace"><span class="workspace-dot"></span><span>Data Engineering workspace<small>Local · cá nhân</small></span></div>
+    <p class="nav-label">KHÁM PHÁ</p>
+    <nav>
+      <a href="#projects" data-nav="projects"><span aria-hidden="true">▧</span>Workspace project</a>
+      <a href="#studio" data-nav="studio"><span aria-hidden="true">⌘</span>Architecture Studio</a>
+      <a href="#operations" data-nav="operations"><span aria-hidden="true">◉</span>Vận hành</a>
+      <a href="#connections" data-nav="connections"><span aria-hidden="true">⇄</span>MCP & kết nối</a>
+      <a href="#map" data-nav="map"><span aria-hidden="true">◇</span>Flow DE<span class="nav-count" id="topic-count">—</span></a>
+      <a href="#library" data-nav="library"><span aria-hidden="true">▤</span>Thư viện kiến thức</a>
+      <a href="#progress" data-nav="progress"><span aria-hidden="true">◷</span>Tiến độ của bạn</a>
+      <a href="#sources" data-nav="sources"><span aria-hidden="true">↗</span>Nguồn chính thức</a>
+    </nav>
+    <p class="nav-label path-label">ĐI THEO LUỒNG</p>
+    <div id="stage-nav" class="stage-nav"></div>
+    <div class="sidebar-bottom"><div class="local-badge"><span class="workspace-dot"></span>Nội dung lưu trên máy</div><button id="theme" class="theme-button" type="button">◐ <span>Đổi giao diện</span></button><p>Học cơ chế. Hiểu quyết định.</p></div>
+  </aside>
+  <div class="app-shell">
+    <header class="topbar">
+      <button id="menu" class="icon-button menu" aria-label="Mở điều hướng" aria-expanded="false" aria-controls="sidebar">☰</button>
+      <div class="breadcrumb">DE Atlas <span>/</span> <strong id="page-label">Flow DE</strong></div>
+      <button id="search-open" class="search-trigger"><span aria-hidden="true">⌕</span> Tìm concept, công nghệ, bài học… <kbd>Ctrl K</kbd></button>
+      <span class="offline-indicator"><i></i> LOCAL</span>
+    </header>
+    <main id="main" tabindex="-1"><div class="loading" role="status">Đang mở quy trình DE…</div></main>
+    <footer class="app-footer"><span>DE Atlas <span class="muted">/</span> Từ câu hỏi đến dữ liệu đáng tin</span><span id="build-info">Markdown là nguồn nội dung gốc</span></footer>
+  </div>
+  <dialog id="search-dialog" aria-labelledby="search-title">
+    <div class="search-heading"><h2 id="search-title">Tìm trong kiến thức</h2><button class="icon-button" id="search-close" aria-label="Đóng tìm kiếm">×</button></div>
+    <label class="sr-only" for="search-input">Concept, công nghệ hoặc nội dung cần tìm</label><input type="search" id="search-input" placeholder="Ví dụ: lookback, Iceberg, ref(), raw…" autocomplete="off">
+    <div id="search-results" aria-live="polite"></div>
+  </dialog>
+  <script type="module" src="/assets/app.js"></script>
+</body>
+</html>
