@@ -88,7 +88,7 @@ test('built content covers authored learning docs and contains no private paths'
   for (const doc of built.documents) {
     assert.ok(doc.title && doc.content && Array.isArray(doc.headings) && Array.isArray(doc.sources));
     assert.doesNotMatch(doc.id, /(?:\.git|\.agents|\.cleanup-backup|node_modules)/);
-    if (doc.id.startsWith('local-app/')) assert.ok(['local-app/README.md','local-app/RUST_AND_MCP.md'].includes(doc.id));
+    if (doc.id.startsWith('local-app/')) assert.equal(doc.id, 'local-app/README.md');
     if (doc.topicId) assert.ok(topics.some(topic => topic.id === doc.topicId));
   }
   for (const [source, url] of Object.entries(built.assets)) {

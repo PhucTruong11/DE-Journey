@@ -24,7 +24,7 @@ export function mountPortfolio(container,projects,{onCreate,onSeed,onImport}={})
   const snapshotted=projects.filter(project=>project.snapshot?.checkedAt).length;
   const action=(id,label,callback,primary=false)=>callback?`<button id="${id}"${primary?' class="primary-button"':''}>${label}</button>`:'';
   container.innerHTML=`<section class="atlas-overview" aria-label="Tổng quan project">
-    <header class="page-heading"><div><div class="eyebrow">PROJECT WORKSPACE</div><h1>Các project, một góc nhìn.</h1><p>Từ câu hỏi nghiệp vụ đến kiến trúc, công nghệ và những kết nối giữa các pipeline.</p></div><div class="project-header-actions"><a href="#studio">Chọn kiến trúc ↗</a>${action('portfolio-seed','Liên kết laplaptech',onSeed)}${action('portfolio-import','Nhập JSON',onImport)}${action('portfolio-create','Tạo project +',onCreate,true)}</div></header>
+    <header class="page-heading"><div><div class="eyebrow">PROJECT WORKSPACE</div><h1>Các project, một góc nhìn.</h1><p>Từ câu hỏi nghiệp vụ đến kiến trúc, công nghệ và những kết nối giữa các pipeline.</p></div><div class="project-header-actions">${action('portfolio-seed','Liên kết laplaptech',onSeed)}${action('portfolio-import','Nhập JSON',onImport)}${action('portfolio-create','Tạo project +',onCreate,true)}</div></header>
     <div class="overview-stats" aria-label="Thống kê mô hình đã lưu">
       <div class="overview-stat"><span>PROJECT ĐÃ LƯU</span><strong>${projects.length}</strong><p>${projects.filter(project=>project.status==='active').length} đang phát triển · trạng thái tự quản lý</p></div>
       <div class="overview-stat"><span>THÀNH PHẦN KIẾN TRÚC</span><strong>${sum('nodes')}</strong><p>${sum('edges')} kết nối trong project</p></div>

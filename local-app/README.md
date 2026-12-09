@@ -28,10 +28,6 @@ Workspace local để thiết kế flow ETL/ELT, khám phá công nghệ theo t�
 
 Checklist do người dùng cập nhật. Seed có phần Gold publication tương lai được đánh dấu “Dự kiến”.
 
-[Hướng Tauri/Rust](RUST_AND_MCP.md) mô tả hướng desktop tương lai.
-
-[Kế hoạch triển khai Rust + Tauri](TAURI_MIGRATION_PLAN.md) là đầu vào cho đợt chuyển desktop sau khi chốt web UI; có các pha migration, tiêu chí tài nguyên, kiểm dữ liệu và rollback.
-
 Từ lần refresh thứ hai, Atlas so snapshot để liệt kê file mới, đổi kích thước/thời điểm sửa, hoặc không còn thấy. Đây là metadata diff, không phải kiểm nội dung/checksum. Nếu một trong hai lần quét chưa đầy đủ, “không còn thấy” không chứng minh file đã xóa. Snapshot không tự đánh dấu checklist hay sửa graph.
 
 ## Architecture Studio & vận hành
@@ -77,6 +73,4 @@ Sửa các manual Markdown trong thư mục học rồi chạy `npm run build`, 
 Nguồn dependencies: [Marked](https://marked.js.org/), [DOMPurify](https://github.com/cure53/DOMPurify), [Mermaid](https://mermaid.js.org/), [esbuild](https://esbuild.github.io/). Phiên bản cụ thể nằm trong package-lock; `npm ci` chỉ cần mạng khi dependencies chưa có.
 
 
-Flow project dùng mã kết nối ngắn trên canvas, có danh sách nội dung đầy đủ và chọn để tô sáng cạnh. Badge tránh node/mã khác; vùng quá dày giữ nội dung trong list thay vì chồng chữ. Tab Công việc xuyên project đã bỏ; checklist trong project được giữ.
-
-Bộ kế hoạch triển khai Rust/Tauri chi tiết: [chỉ mục](plans/rust-tauri/README.md), gồm core/IPC, storage/migration, connectors/evidence, UI/diagram, MCP/security, performance/release và backlog có gate/rollback. Đây là kế hoạch, chưa phải Rust backend đã chạy.
+Flow project dùng mã kết nối ngắn trên canvas, có danh sách nội dung đầy đủ và chọn để tô sáng cạnh. Badge tránh node/mã khác; vùng quá dày giữ nội dung trong list thay vì chồng chữ.
