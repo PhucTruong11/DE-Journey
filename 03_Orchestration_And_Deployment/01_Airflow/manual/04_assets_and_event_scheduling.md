@@ -40,6 +40,10 @@ Vì vậy đặt outlet ở bước “submit external job” sẽ phát signal 
 Nguồn: [Asset-aware scheduling](https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/asset-scheduling.html).
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     S["Read fixed source scope"] --> W["Write raw batch"] --> C["Commit + verify manifest"]
     C --> E["Producer success + asset event"]

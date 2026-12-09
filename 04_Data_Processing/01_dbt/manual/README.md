@@ -21,6 +21,10 @@ Nền tảng đọc trước: [SQL](../../../01_Foundation/02_SQL/manual/README.
 ## dbt nằm ở đâu trong ELT?
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     S["Source API / DB / files"] --> L["Python hoặc connector: E + L"]
     L --> R["Raw relations trong analytical target"]

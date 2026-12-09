@@ -18,6 +18,10 @@ Metadata phát sinh tại nhiều stage, không chỉ sau khi modeling xong.
 ## Data flow ELT tham chiếu
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     S["DB / API / JSON / CSV / events"] --> E["E: collector hoặc connector"]
     E --> L["L: raw tables hoặc raw files + batch context"]

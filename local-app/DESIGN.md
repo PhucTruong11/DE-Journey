@@ -28,6 +28,10 @@ CRM views: project mở ở Tổng quan quản lý; kiến trúc có Canvas và 
 Studio dùng `architecture-templates.js` sinh model đã qua cùng validator với project nhập tay. Preview không ghi store; thao tác Tạo dùng POST project hiện có, luôn tạo ID riêng. Các thành phần là planned, không có evidence dựng sẵn. Custom map dùng editor và revision guard hiện có, không tạo kiểu model thứ hai. Checklist chỉ còn trong hồ sơ project; Vận hành chỉ mount runtime cho project được chọn và dispose khi đổi/rời view.
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
   Flow[Flow DE / kiến thức] --> Studio[Studio / chọn recipe]
   Studio --> Preview[Preview / không ghi]

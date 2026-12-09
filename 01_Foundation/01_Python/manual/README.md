@@ -16,6 +16,10 @@ Python nối source với raw, kiểm soát I/O và trạng thái ingestion. Hư
 ## Python đứng ở đâu?
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     S["Source: API / file / DB"] --> P["Python: extract + bounded I/O"]
     P --> R["Raw + load manifest"]

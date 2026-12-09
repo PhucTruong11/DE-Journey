@@ -17,6 +17,10 @@ Crawling và scraping có thể là phần **extract/collection trong ingestion*
 ## 2. Data layers khác processing stages
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     W["Web pages"] --> C["Crawl scope + fetch"]
     A["API / file / database feed"] --> E["Extract theo source contract"]

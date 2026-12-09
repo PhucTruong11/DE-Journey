@@ -5,6 +5,10 @@
 ## Kiến trúc đích
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart TB
   subgraph App[DE Atlas Desktop]
     View[Frontend vanilla JS / SVG / Markdown]

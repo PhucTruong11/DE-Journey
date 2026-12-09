@@ -15,6 +15,10 @@
 | Lakekeeper | REST catalog, namespace/table operations và policy integration | Payload processing, BI hoặc toàn bộ business data catalog |
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart TB
     E["Spark / Trino / supported client"] -. "REST: load / commit metadata" .-> L["Lakekeeper"]
     L --> P["Catalog persistence backend"]

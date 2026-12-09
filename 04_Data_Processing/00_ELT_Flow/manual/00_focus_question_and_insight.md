@@ -38,6 +38,10 @@ Finance xác nhận metric; DE xác định nguồn, grain và khả năng tái 
 ## Từ question sang nhu cầu hệ thống
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart TD
     B["Business decision"] --> Q["Focus question + scope"]
     Q --> H["Thông tin cần có + giả thuyết"]

@@ -25,6 +25,10 @@ Một hệ thống có thể dùng cả hai cách nhìn mà không cần thêm s
 ## Sales architecture: tổng hợp trước khi ghép
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     R["Refund transactions"] --> RA["Refund total / line"]
     I["Typed order items"] --> F["Line fact"]

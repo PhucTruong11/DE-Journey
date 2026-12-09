@@ -38,6 +38,10 @@ Phiên bản provider, auth method và khả năng deferrable phải tương th�
 ## 3. State giúp phân biệt đang chờ ở đâu
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     N["Chưa đủ dependencies"] --> S["scheduled"] --> Q["queued"] --> R["running"]
     R --> OK["success"]
@@ -71,6 +75,10 @@ TaskGroup gom graph trong UI; các tasks vẫn thuộc DAG gốc, không tạo t
 Nguồn cho rules, branching và grouping: [DAG control flow](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html).
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     B{"Có changes?"} --> C["Build changed candidate"]
     B --> N["Record no-change decision"]
@@ -93,6 +101,10 @@ Empty input có thể khiến mapped task bị skip, nên downstream rule và ng
 Nguồn: [Dynamic task mapping](https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/dynamic-task-mapping.html).
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     M["Resolve complete manifest refs"] --> A["Load shop A"]
     M --> B["Load shop B"]

@@ -17,6 +17,10 @@ Học Databricks bằng các vai trò trong một pipeline: nơi nhận dữ li�
 Delta mở rộng Parquet bằng transaction log; một folder Parquet tự ghi không tự có Delta semantics. Table commit không đồng nghĩa một release gồm nhiều bảng đã hoàn tất. [Delta Lake](https://docs.databricks.com/aws/en/delta/). SQL warehouse là **compute resource**, không phải một bản sao riêng của toàn bộ data lake. [SQL warehouse](https://docs.databricks.com/aws/en/compute/sql-warehouse/).
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     S["API / DB / events"] --> I["Collector / connector"] --> R["Cloud files / source log"]
     R --> A["File ingestion / CDC flow"] --> B["Bronze Delta"]

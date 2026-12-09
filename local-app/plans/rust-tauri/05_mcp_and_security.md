@@ -27,6 +27,10 @@ Chọn Rust MCP SDK tại pha triển khai bằng docs chính thức, version lo
 ## Trust boundary desktop
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
   Imported[Model / Markdown import không tin cậy] --> Sanitize[Validate + sanitize]
   Sanitize --> WebView[Bundled frontend]

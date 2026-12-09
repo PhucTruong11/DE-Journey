@@ -60,6 +60,10 @@ Atomic visibility và crash durability là hai yêu cầu khác nhau. Cần fixt
 ## Quy trình migration lặp lại được
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
   Source[Backup nguồn + preferences export] --> Validate[Parse / schema / references]
   Validate --> Stage[Staging directory riêng]

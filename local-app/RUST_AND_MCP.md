@@ -17,6 +17,10 @@ Dùng **Tauri 2** để giữ HTML/CSS/JavaScript hiện tại, chuyển dần p
 Tối ưu theo kiến trúc: một cửa sổ/WebView, lazy-render scope đang xem, không quét toàn repo liên tục, polling có cache/backoff và dừng khi ẩn, logs/history có giới hạn lưu. Đo CPU idle/kéo graph/refresh, RAM toàn process tree, dung lượng cài đặt + WebView dependency + cache/data; tách dung lượng Rust/Go toolchain lúc phát triển khỏi dung lượng app phát hành. WebView2 có các process browser/renderer/GPU và chi phí riêng. [Microsoft WebView2 performance](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/performance).
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
   UI["UI hiện tại: học / project / runtime"] --> IPC["Tauri commands có phạm vi"]
   IPC --> C["Core: registry / models / connector policy"]

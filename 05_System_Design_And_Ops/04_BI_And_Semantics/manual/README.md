@@ -9,6 +9,10 @@ Looker là nền tảng BI: modeler định nghĩa semantic model, người dùn
 ## Architecture và input/output
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     R["Raw / source data"] --> T["SQL / dbt clean + model"]
     T --> Q["Tests + reconciliation"] --> M["Released marts"]

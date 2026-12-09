@@ -23,6 +23,10 @@ Landing là lựa chọn triển khai, không bắt buộc thêm một bản sao
 Modeling thường đọc **clean relations được dẫn xuất từ raw**, không đọc mọi payload text trực tiếp. Raw giúp sửa parser/logic rồi replay khi dữ liệu nhận vào vẫn còn. Nếu raw chỉ giữ latest snapshot đã overwrite và nguồn không giữ history, không thể tái tạo đầy đủ trạng thái cũ chỉ nhờ tên schema `raw`.
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     S["Source contract + scope"] --> I["Ingestion: extract + load + completion"]
     I --> R["Raw payload/source rows + committed manifest"]
@@ -97,6 +101,10 @@ Không gọi bản đã normalize là original bytes. Nếu giữ cả payload v
 ## Flow hoàn tất load
 
 ```mermaid
+---
+config:
+  look: classic
+---
 sequenceDiagram
     participant S as Source
     participant L as Loader

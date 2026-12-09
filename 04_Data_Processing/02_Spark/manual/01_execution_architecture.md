@@ -7,6 +7,10 @@
 Spark application có driver điều phối công việc và các executors chạy tasks. Cluster manager/runtime cấp tài nguyên. Driver cần schema/plan/task status; executors thường đọc partitions từ storage và ghi kết quả tới sink. `collect()` là ví dụ hành động chủ động gom kết quả về driver, có rủi ro memory khi dữ liệu lớn. [Cluster overview](https://spark.apache.org/docs/latest/cluster-overview.html).
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     O["Airflow / platform job"] -. "khởi chạy" .-> D["Driver: plan + schedule"]
     D -. "task / control" .-> E1["Executor 1"]

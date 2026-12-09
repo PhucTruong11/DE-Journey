@@ -32,6 +32,10 @@ Sơ đồ dependency tĩnh khác bằng chứng một run cụ thể đã đọc
 ## Metadata đi cùng data flow
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     S["Source context"] --> R["Raw + load ledger"]
     R --> C["Clean + source-state resolution"]

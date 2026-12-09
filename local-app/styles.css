@@ -36,3 +36,34 @@ a.project-card:hover{border-color:var(--accent);background:var(--surface);text-d
 @media(max-width:1300px){.project-map-layout{grid-template-columns:minmax(0,1fr)}.project-detail{border-left:0;border-top:1px solid var(--line);max-height:400px}.tracking-grid{grid-template-columns:minmax(0,1fr)}.project-summary>.muted{margin-left:0;width:100%}}
 @media(max-width:800px){.project-viewport{height:440px}.project-tabs{gap:4px}.project-tabs button{padding:7px 10px}.project-summary{gap:14px}.project-card{padding:20px}.project-danger{align-items:flex-start;flex-direction:column}}
 @media(max-width:480px){.page-heading .project-actions{margin-top:16px}.project-tabs .toolbar-spacer{display:none}.project-tabs{margin-bottom:16px}.project-actions button{font-size:12px}.project-two{grid-template-columns:minmax(0,1fr)}.project-dialog{padding:18px}.project-viewport{height:380px}.project-summary{padding:14px}.project-summary span{font-size:11px}}
+
+/* UI/UX polish: sticky topbar, code copy header, active TOC, search keyboard highlight, back-to-top */
+.topbar{position:sticky;top:0;z-index:15;backdrop-filter:blur(8px);background:color-mix(in srgb,var(--bg) 90%,transparent)}
+button,.sidebar nav a,.stage-nav a,.doc-row{transition:background-color .14s,border-color .14s,color .14s}
+.stage-nav a{border-radius:6px}.stage-nav a:hover{background:var(--hover);color:var(--text);text-decoration:none}
+.search-trigger{display:inline-flex;align-items:center;gap:4px}.search-trigger:hover{border-color:var(--accent);color:var(--text)}
+.doc-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.doc-read-time{padding:2px 8px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-family:inherit;font-size:11px;color:var(--muted)}
+.code-block{margin:20px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--code)}
+.code-block-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 12px;background:var(--surface);border-bottom:1px solid var(--line)}
+.code-lang{font:600 10px Cascadia Code,Consolas,monospace;text-transform:uppercase;letter-spacing:.8px;color:var(--muted)}
+.code-copy{min-height:28px;padding:3px 10px;font-size:11px;border-radius:6px;background:var(--panel);color:var(--muted)}
+.code-copy:hover{color:var(--text);border-color:var(--accent)}.code-copy.copied{color:var(--accent);border-color:var(--accent);background:var(--accent-bg)}
+.code-block pre{margin:0;border:0;border-radius:0}
+.toc{top:92px}.toc a{padding:7px 10px;border-left:2px solid transparent;border-radius:0 6px 6px 0;transition:color .14s,border-color .14s,background-color .14s}
+.toc a.toc-sub{padding-left:20px;font-size:10.5px}
+.toc a:hover{color:var(--text);background:var(--surface);text-decoration:none}
+.toc a.is-active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-bg);font-weight:500}
+.back-to-top{position:fixed;bottom:24px;right:24px;z-index:25;min-height:38px;padding:7px 14px;font-size:12px;background:var(--panel);border:1px solid var(--line);border-radius:999px;box-shadow:0 8px 24px #0004}
+.back-to-top:hover{border-color:var(--accent);color:var(--accent)}
+.search-meta{font-size:11px;color:var(--muted);padding:0 8px 8px;border-bottom:1px solid var(--line)}
+#search-results a{border-radius:7px;padding:12px 10px;transition:background-color .12s,border-color .12s}
+#search-results a:hover,#search-results a.search-active{background:var(--accent-bg);text-decoration:none}
+#search-results a.search-active strong{color:var(--accent)}
+.markdown h1,.markdown h2,.markdown h3,.markdown h4{scroll-margin-top:92px}
+.mermaid-wrap{border-radius:10px}
+.mermaid{padding:24px 20px;overflow:auto}
+.mermaid svg{display:block;margin:0 auto;max-width:100%;width:auto;min-width:0;height:auto}
+.mermaid svg *{filter:none!important}
+.mermaid .edgeLabel text,.mermaid .edgeLabel tspan{fill:var(--muted)!important;font-size:12px!important}
+.mermaid .nodeLabel,.mermaid .node text,.mermaid .node tspan{fill:var(--text)!important}

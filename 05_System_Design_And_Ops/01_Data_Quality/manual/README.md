@@ -30,6 +30,10 @@ Checkpoint chạy các validation definitions và actions được khai báo.
 Data Docs là tài liệu/report đọc được về expectations và results khi workflow có cấu hình tạo chúng.
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     D["Fixed candidate + input scope"] --> B["GX Batch"]
     E["Versioned Expectation Suite"] --> V["Validation Definition"]

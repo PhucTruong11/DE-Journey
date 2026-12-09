@@ -15,6 +15,10 @@
 Fact không chỉ là “bảng nhiều số”; dimension không mặc định chỉ text hoặc luôn nhỏ. Star schema tổ chức facts/dimensions; raw/staging/core/mart hay Bronze/Silver/Gold là phân lớp trách nhiệm, không thay grain và không bắt buộc nhiều engines.
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     R["Raw + source key/version"] --> S["Typed records + resolve state"]
     S --> F["Facts + dimensions/history"] --> M["Marts + metric components"]

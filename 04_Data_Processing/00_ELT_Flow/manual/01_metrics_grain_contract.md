@@ -53,6 +53,10 @@ Một inventory balance cuối ngày không phải một dòng doanh thu phát s
 ## JOIN cardinality
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     I["Items: nhiều dòng / order"] --> IA["Aggregate / order"]
     P["Payments: nhiều dòng / order"] --> PA["Aggregate / order"]

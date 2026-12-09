@@ -9,6 +9,10 @@
 ## 1. Broker, processor và sink
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     P["Producers / CDC"] --> K["Kafka / compatible broker"]
     K --> F["Flink operators: parse / key / state / windows"]

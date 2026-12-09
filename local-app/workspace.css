@@ -266,3 +266,8 @@ a.workflow-link:hover{border-color:var(--accent);text-decoration:none;background
 @media(max-width:1100px){.studio-layout{grid-template-columns:minmax(0,1fr)}.template-list{grid-template-columns:repeat(3,minmax(0,1fr))}.template-choice{padding:14px}.studio-preview .tracking-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:650px){.template-list{grid-template-columns:repeat(2,minmax(0,1fr))}.template-choice{min-width:0}.studio-fields{grid-template-columns:minmax(0,1fr)}.studio-facts{grid-template-columns:minmax(0,1fr);gap:4px}.studio-facts dd{margin-bottom:12px}.workspace-tools .page-heading{align-items:start}}
 @media(max-width:600px){#node-record-panel{padding:16px}.node-record-header{flex-wrap:wrap}.node-record-header h2{font-size:21px}.node-record-body .overview-stats{grid-template-columns:minmax(0,1fr)}.record-tab button{max-width:190px}.node-record-body .reader-surface{padding:16px 12px}}
+.zoom-readout{min-width:54px;font-variant-numeric:tabular-nums;color:var(--muted);font-size:11px}
+.zoom-readout:hover{color:var(--accent);border-color:var(--accent)}
+.diagram-node{box-shadow:0 2px 8px #0000001a}
+.diagram-node:hover{box-shadow:0 4px 14px #00000028}
+.diagram-node.selected,.diagram-node[aria-pressed=true]{box-shadow:0 0 0 1px var(--accent),0 6px 18px #0000002e}

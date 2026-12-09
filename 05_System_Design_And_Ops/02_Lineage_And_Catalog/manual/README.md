@@ -38,6 +38,10 @@ Các data quality assertions/results cần metadata/integration tương ứng; k
 Nguồn: [OpenLineage run cycle](https://openlineage.io/docs/spec/run-cycle/).
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart TB
     P["Payload: raw -> clean -> models -> serving"]
     J["Instrumented Airflow / Spark / other jobs"] -. "run / inputs / outputs / facets" .-> O["OpenLineage events"]

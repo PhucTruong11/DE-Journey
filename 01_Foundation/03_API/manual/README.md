@@ -15,6 +15,10 @@ Học API/networking để biết dữ liệu đi từ hệ thống nguồn về
 ## Công đoạn, input và output
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     Q["Source contract + interval"] --> H["HTTP request: auth + params"]
     H --> V["Validate status + envelope + schema"]

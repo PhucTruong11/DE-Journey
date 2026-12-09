@@ -66,6 +66,10 @@ Parse format đã chốt; ngày như `03/04/2026` không được tự đoán DD
 ## 6. Dedup và state: parse đúng chưa chắc chọn đúng version
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     R["Complete raw + schema/version"] --> P["Parse / normalize / domain checks"]
     P --> V["Identity + exact retry / conflict / source ordering"]

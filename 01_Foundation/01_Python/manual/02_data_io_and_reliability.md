@@ -67,6 +67,10 @@ Parquet không tự cung cấp table transactions, source history hoặc catalog
 ## 5. Memory phải được giới hạn xuyên luồng
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     P["One API page / file chunk"] --> D["Decode buffer"]
     D --> R["Python records / Arrow batch"]

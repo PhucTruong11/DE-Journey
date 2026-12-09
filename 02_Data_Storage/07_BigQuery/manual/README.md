@@ -14,6 +14,10 @@ BigQuery là warehouse phân tích của Google Cloud, tách storage khỏi comp
 | Orchestrator | Điều phối dependencies, retries và publication; không phải nơi mọi row phải đi qua |
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     S["API / DB / files"] --> I["Ingestion + source contract"]
     I --> R["Cloud Storage raw + manifest"]

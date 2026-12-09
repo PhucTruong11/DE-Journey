@@ -22,6 +22,10 @@ Vì vậy đọc code theo ba câu: phần nào khai báo, phần nào thực hi
 `if __name__ == "__main__"` tách entry point khi chạy trực tiếp khỏi lúc module được import. Đây là ranh giới execution, không phải cơ chế orchestration hoặc đảm bảo retry an toàn.
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     I["Import / load module"] --> D["Định nghĩa functions"]
     D --> C["Call extractor"]

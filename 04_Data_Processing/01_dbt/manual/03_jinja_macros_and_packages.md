@@ -11,6 +11,10 @@ Macro cũng có thể dùng API context để introspect/query target, nên cầ
 Nguồn: [Jinja và macros](https://docs.getdbt.com/docs/build/jinja-macros).
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     M["Model SQL/Jinja"] --> J["dbt render context"]
     C["Macro definitions + config + target"] --> J

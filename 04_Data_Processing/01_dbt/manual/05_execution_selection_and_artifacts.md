@@ -32,6 +32,10 @@ Nguồn: [Seeds](https://docs.getdbt.com/docs/build/seeds), [Exposures](https://
 ## 3. Một invocation đi qua các lớp nào?
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart TD
     P["Project + packages + target config"] --> G["Parse resource graph"]
     G --> S["Selection + dependencies + execution policy"]
@@ -73,6 +77,10 @@ Nguồn: [Build](https://docs.getdbt.com/reference/commands/build), [Test](https
 ### Chuỗi ingest → freshness → build → reconcile → publish
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     I["Ingest + commit fixed raw manifest"] --> C["Coverage/readiness checks"]
     C --> F["Explicit source freshness invocation"]

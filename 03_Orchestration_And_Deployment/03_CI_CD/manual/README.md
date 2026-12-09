@@ -7,6 +7,10 @@
 | Commit/change set + contracts + build inputs + deployment policy | Validate, build artifact, kiểm tra compatibility, promote và theo dõi kết quả | Versioned artifact/config, test evidence, deployment record và recovery plan |
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     C["Commit: code / SQL / contract"] --> V["Validate syntax + dependencies"]
     V --> T["Behavior + schema / metric checks"]
@@ -67,6 +71,10 @@ Jenkins không phải bước nâng cấp bắt buộc khi project lớn: chọn
 Nguồn: [GitHub self-hosted runners](https://docs.github.com/en/actions/concepts/runners/self-hosted-runners).
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     C["Reviewed commit"] --> CI["Actions workflow hoặc Jenkins Pipeline"]
     CI --> R["Runner / agent: bounded checks"]

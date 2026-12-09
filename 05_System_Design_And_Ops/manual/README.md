@@ -11,6 +11,10 @@ Mục tiêu là ghép đúng trách nhiệm từ focus question đến dữ li�
 | Metadata/governance | Ý nghĩa, lineage, quyền, ownership và trạng thái dữ liệu | Metric spec, schema, batch/run ledger, catalog |
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     Q["Question + metric/grain"] --> A["Architecture + contracts"]
     A --> E["Extract / load raw"] --> C["Clean"] --> M["Model"]

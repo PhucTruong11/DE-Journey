@@ -17,6 +17,10 @@
 | Compute engine | Read/write, clean, model và query với capabilities được hỗ trợ |
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     S["Raw/source data"] --> W["Writer engine"]
     W --> F["Data files + table metadata"]

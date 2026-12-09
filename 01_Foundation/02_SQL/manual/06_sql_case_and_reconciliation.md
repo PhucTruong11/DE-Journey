@@ -20,6 +20,10 @@ Dates được giữ dạng TEXT cùng ISO format để ví dụ SELECT chạy t
 ## 2. Bảo vệ grain ở mỗi ranh giới
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     R["Refund transactions"] --> RL["Refund totals / line"]
     I["Items: một line"] --> LF["Line facts: sales / refund / net"]

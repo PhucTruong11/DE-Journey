@@ -45,6 +45,10 @@ Không đặt giới hạn 100 DOM node rồi mất các node còn lại mà kh�
 ## Studio và project workflow
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
   Pick[Chọn mẫu / canvas trống] --> Preview[Preview, source docs, tradeoffs]
   Preview --> Create[Tạo project ID riêng]

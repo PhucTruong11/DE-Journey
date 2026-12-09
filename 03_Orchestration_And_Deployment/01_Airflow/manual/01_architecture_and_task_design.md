@@ -37,6 +37,10 @@ Executor không phải một storage hoặc transformation engine.
 Workers có thể gọi warehouse/Spark/platform job; Airflow chỉ giữ control/job references cần thiết.
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     B["DAG bundle/version"] --> DP["DAG processor"]
     DP --> DB["Airflow metadata database"]

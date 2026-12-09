@@ -13,6 +13,10 @@ Kafka là nền tảng event streaming. Trong sơ đồ này, **Kafka broker** g
 | Contract | Key/ordering scope, schema, retention, delivery, lag, sink policy |
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     DB["Source DB"] --> CDC["CDC connector nếu cần"]
     APP["Application events"] --> P["Producer"]

@@ -15,6 +15,10 @@ Chúng mô tả architecture tham chiếu; không đại diện một deployment
 | Concepts | Source versions, fan-out, late updates, reconciliation, publish boundary |
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     S["PostgreSQL / API JSON / CSV"] --> E["Python hoặc dlt: E + L"]
     E --> R["Raw + batch/source context"]
@@ -49,6 +53,10 @@ Refund đến muộn có thể làm mart ngày đơn cũ đổi; payment là mea
 | Concepts | Partition ordering, duplicate, event time, state, late arrival, promise version |
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     P["OMS / carrier producers"] --> K["Kafka partitioned event log"]
     K --> I["Consumer / ingestion query"]
@@ -82,6 +90,10 @@ Broker không phải processing engine; checkpoint tại một phía không bả
 | Concepts | Periodic snapshot, semi-additive balance, unit conversion, date spine, late corrections |
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     S["WMS API / CSV / JSON / Parquet"] --> L["Ingestion + raw context"]
     L --> R["Object storage / raw tables"]

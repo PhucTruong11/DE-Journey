@@ -15,6 +15,10 @@ Input/output đúng và reproducibility phải được giải quyết cùng exe
 Không mặc định một action write tương đương một release atomic gồm nhiều bảng. Table format/connector/runtime quyết định commit ở table boundary; release cross-table cần thiết kế thêm.
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     R["Bounded raw / table version"] --> C["Compute candidate"]
     C --> W["Sink commit theo connector"] --> Q{"Quality + coverage"}
@@ -47,6 +51,10 @@ Cache không thay raw archive hoặc checkpoint recovery. Một intermediate ch�
 Batch xử lý một phạm vi hữu hạn; streaming biểu đạt computation trên input tiếp tục tới. Structured Streaming dùng DataFrame/SQL abstractions với source/state/sink semantics phù hợp. Mode/runtime quyết định latency và recovery behavior, không suy từ tên “real-time”. [Structured Streaming overview](https://spark.apache.org/docs/latest/streaming/index.html).
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     K["Kafka records hoặc file arrival"] --> R["Raw ingestion nếu architecture yêu cầu"]
     R --> P["Streaming query"]

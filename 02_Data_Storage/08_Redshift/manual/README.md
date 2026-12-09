@@ -13,6 +13,10 @@ Redshift là warehouse SQL phân tích. Ở mô hình provisioned, leader lập 
 | Operate | Runs/query history → bằng chứng vận hành | Queue time, runtime, cost, source completeness |
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     S["API / operational DB"] --> I["Extract / CDC collector"] --> R["S3 raw + batch manifest"]
     R --> C["COPY to Redshift staging"] --> D["SQL / dbt transforms"]

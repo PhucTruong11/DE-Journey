@@ -7,6 +7,10 @@ Chọn format phải trả lời được giữ nguyên thông tin gì, chuyển
 ## 1. Các lớp biểu diễn dữ liệu không giống nhau
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     B["Bytes + encoding/compression"] --> P["Parse theo JSON/CSV/Parquet contract"]
     P --> R["Source records + raw lineage"]
@@ -157,6 +161,10 @@ Data type hợp lệ và business domain hợp lệ đều cần checks trước
 ## 7. Khi input files/types không đồng nhất thì flow xử lý ra sao?
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     F["Enumerate committed batch files"] --> I["Inspect schema + source/contract version"]
     I --> C{"Có mapping hợp lệ tới target schema?"}

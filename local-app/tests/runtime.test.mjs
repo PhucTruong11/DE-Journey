@@ -5,6 +5,7 @@ import path from 'node:path';
 import {tmpdir} from 'node:os';
 import {createHash} from 'node:crypto';
 import {createRuntimeMonitor,summarizeArtifact,summarizeDbtLog} from '../runtime.mjs';
+import {nextPollDelayMs} from '../src/runtime.js';
 import {createProjectStore} from '../projects.mjs';
 import {startServer} from '../server.mjs';
 
@@ -125,4 +126,19 @@ test('reader session renews only through the auth endpoint; pipeline operations 
   assert.doesNotMatch(JSON.stringify(first),/fixture-private-password|signature|access_token/);
   await writeFile(path.join(f.directory,'airflow-reader.json'),JSON.stringify({username:'admin',password:'must-not-be-used'}));clock+=121000;
   assert.equal((await monitor.read(f.project)).connection,'configuration-error');assert.equal(logins,2);
+});
+
+test('runtime polling applies exponential backoff when offline and pauses on auth/config errors',()=>{
+  assert.equal(nextPollDelayMs('connected',0),30000);
+  assert.equal(nextPollDelayMs('no-runs',0),30000);
+  assert.equal(nextPollDelayMs('offline',1),30000);
+  assert.equal(nextPollDelayMs('offline',2),60000);
+  assert.equal(nextPollDelayMs('offline',3),120000);
+  assert.equal(nextPollDelayMs('offline',4),240000);
+  assert.equal(nextPollDelayMs('offline',5),300000);
+  assert.equal(nextPollDelayMs('offline',10),300000);
+  assert.equal(nextPollDelayMs('authentication-required',1),null);
+  assert.equal(nextPollDelayMs('permission-denied',1),null);
+  assert.equal(nextPollDelayMs('not-configured',1),null);
+  assert.equal(nextPollDelayMs('configuration-error',1),null);
 });

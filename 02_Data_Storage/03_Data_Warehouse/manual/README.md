@@ -7,6 +7,10 @@
 | Source data đã load + metric/grain/source contracts | Compute chạy clean, JOIN, business rules, models và checks | Facts/dimensions/marts hoặc views được publish, kèm metric version và as-of |
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     S["Sources"] --> L["Loader"] --> R["Raw schema"]
     subgraph W["Warehouse storage + compute"]

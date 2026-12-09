@@ -20,6 +20,10 @@ Iceberg không sửa một ô trực tiếp trong Parquet như spreadsheet; engi
 ## 2. Các thành phần nằm ở đâu?
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     W["Spark / Flink / engine writer"] --> D["Data files + delete files khi cần"]
     W --> M["Snapshot metadata / manifests"]
@@ -62,6 +66,10 @@ Source đổi `amount` từ VND sang nghìn VND nhưng giữ tên/type vẫn c�
 Question: net sales theo ngày đặt đơn tại as-of đã chốt là bao nhiêu? Grain fact là shop × line; mart là shop × ngày × channel × currency. Raw/source version ordering phải được resolve trước ghi fact.
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     R["Committed raw + source versions"] --> C["Clean + deterministic current state"]
     C --> F["Candidate Iceberg fact snapshot"]

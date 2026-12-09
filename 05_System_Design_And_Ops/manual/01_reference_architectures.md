@@ -5,6 +5,10 @@ Hai flow dưới đây là lựa chọn để hiểu vai trò công nghệ. Chú
 ## A · API/file → warehouse ELT
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     A["REST API: JSON / files: CSV"] --> P["Python / ingestion connector"]
     P --> R["Warehouse raw schema"]
@@ -35,6 +39,10 @@ flowchart LR
 ## B · Events/files → Databricks lakehouse
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     F["Cloud files: JSON / CSV / Parquet"] --> L["File ingestion"]
     E["App events / CDC"] --> K["Kafka nếu cần log / nhiều consumers"]
@@ -80,6 +88,10 @@ Một hệ thống có nhiều graph với node khác nhau. Chọn một Airflow
 dbt project tổ chức transformation; Airflow điều phối workflow; Spark thực thi distributed compute. Xem [dbt models](https://docs.getdbt.com/docs/build/models), [Airflow DAGs](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html), [Spark execution](https://spark.apache.org/docs/latest/cluster-overview.html).
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart TB
     A["Airflow: load raw task"] --> B["Airflow: build candidate task"]
     B --> C["Airflow: validate + publish task"]

@@ -21,6 +21,10 @@
 [Docker concepts](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/) giải thích container như process được cô lập và quan hệ với host kernel. Mức cô lập không loại bỏ nhu cầu bảo vệ host, image và credentials.
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     C["Code + pinned dependencies"] --> I["Versioned image"]
     I --> R["Runtime process"]

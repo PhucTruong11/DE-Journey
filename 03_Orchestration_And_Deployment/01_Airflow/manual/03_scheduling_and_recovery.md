@@ -45,6 +45,10 @@ Một attempt retry không nhất thiết tạo batch nghiệp vụ mới hoặc
 ## 3. Readiness và sensors
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     O["Orders completeness signal"] --> R{"Readiness contract"}
     F["Refund source cutoff/coverage"] --> R

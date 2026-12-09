@@ -28,6 +28,10 @@ PySpark DataFrame expressions mô tả computation để Spark thực thi; Pytho
 ## Spark trong hệ thống
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     R["Raw files / tables"] --> E["Spark executors đọc / transform / ghi"]
     D["Driver lập kế hoạch"] -. "tasks / control" .-> E

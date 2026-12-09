@@ -5,6 +5,10 @@ Git ghi lịch sử logic, schemas và tài liệu để hiểu một số liệ
 ## Công đoạn, input và output
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     C["Metric / schema / SQL change"] --> B["Branch + reviewable diff"]
     B --> P["PR: impact + checks + owner"]

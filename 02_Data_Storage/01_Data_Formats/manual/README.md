@@ -25,6 +25,10 @@
 [Parquet](https://parquet.apache.org/docs/overview/) là **file format dạng cột**. Một thư mục Parquet chưa tự là transactional table, lakehouse hay business model.
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     S["Orders API JSON / CSV export"] --> P["Parse theo source contract"]
     P --> R["Raw representation + batch/schema"]

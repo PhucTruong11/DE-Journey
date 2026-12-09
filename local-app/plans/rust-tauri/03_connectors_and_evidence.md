@@ -50,6 +50,10 @@ Data quality phải giữ invocation/check scope. Không đổi số tổng tron
 ## Polling, cache và lifecycle
 
 ```mermaid
+---
+config:
+  look: classic
+---
 stateDiagram-v2
   [*] --> Idle
   Idle --> Reading: view runtime đang hiển thị

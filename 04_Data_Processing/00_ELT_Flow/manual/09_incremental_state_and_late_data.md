@@ -69,6 +69,10 @@ Tuple giải quyết ties giữa entities, không tự phát hiện hai updates 
 High-water mark quan sát được khác coverage upper bound đã chứng minh. `MAX(updated_at)=U` trên vài rows không chứng minh mọi page/shop trước U đã nhận đủ. Chỉ advance state theo protocol khi scope tương ứng đã commit; semantics empty batch/upper bound cần do nguồn và loader xác định.
 
 ```mermaid
+---
+config:
+  look: classic
+---
 sequenceDiagram
     participant S as Source
     participant L as Loader
@@ -116,6 +120,10 @@ MERGE không tự bảo đảm idempotency: source key trùng, winner nondetermi
 Giả sử O1 có L1=100000, L2=50000. Refund mới của L1=20000 làm O1 net=130000. Nếu chỉ aggregate row L1 vừa thay đổi, output O1 thành 80000 và mất L2. Bắt change và tính lại group là hai bước khác nhau.
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     C["Changed source keys / new raw batches"] --> K["Affected lines / orders"]
     K --> G["Old + new business groups"]

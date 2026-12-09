@@ -48,6 +48,10 @@ Nếu dùng viewport culling/virtualization: cây logic vẫn bung hết trong c
 ## 4. Kiến trúc đích
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart TB
   subgraph Desktop["App desktop — một cửa sổ chính"]
     UI["UI web hiện tại\nFlow / Projects / Knowledge / Runtime"]

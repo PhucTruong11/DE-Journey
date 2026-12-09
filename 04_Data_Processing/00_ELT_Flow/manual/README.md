@@ -35,6 +35,10 @@ Metric và grain chốt ý nghĩa; source contract xác định nguồn có đá
 Architecture sau đó phân công trách nhiệm cho từng thành phần.
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     B["Business context"] --> Q["Focus question"]
     Q --> C["Metric + grain + source contract"]
@@ -51,6 +55,10 @@ DE bảo đảm dữ liệu phục vụ đúng câu hỏi; không tự suy ra ng
 ## Luồng dữ liệu ELT
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     S["Source DB / API / files"] --> E["Extract"]
     E --> L["Load raw vào nền tảng phân tích"]
