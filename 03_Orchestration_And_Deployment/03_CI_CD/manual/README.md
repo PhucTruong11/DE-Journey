@@ -48,7 +48,45 @@ Change sửa cách gắn refund về ngày đơn. CI xác nhận SQL/dependencie
 
 Workflow có lịch không tự thay toàn bộ orchestration khi dependencies/data intervals/recovery phức tạp. Đặc biệt, không tự cấp production credentials cho mọi code trong pull request chỉ để tiện chạy checks.
 
-## Khi nào đã hiểu?
+## Jenkins và GitHub Actions: cùng trách nhiệm, khác cách vận hành
+
+Jenkins là automation server có Pipeline-as-code, thường được định nghĩa trong `Jenkinsfile` và thực thi công việc trên agents/nodes theo cấu hình.
+Controller điều phối; agents thực hiện steps với quyền/runtime được cấp. Một Jenkins stage là bước của CI/CD, khác data layer Bronze/Silver/Gold hoặc Spark execution stage.
+Nguồn: [Jenkins Pipeline](https://www.jenkins.io/doc/book/pipeline/).
+
+| Trách nhiệm | GitHub Actions | Jenkins |
+| --- | --- | --- |
+| Định nghĩa workflow | Workflow YAML trong repository | Jenkinsfile/Pipeline definition |
+| Trigger | Events, manual hoặc schedule theo workflow | SCM/webhook/manual/schedule theo job/config |
+| Nơi chạy build/test | GitHub-hosted hoặc self-hosted runners | Agents/nodes do deployment quản lý |
+| Artifact và promotion | Theo actions/scripts và workflow policy | Theo Pipeline steps/plugins và promotion policy |
+| Vận hành nền tảng | Hosted control plane theo dịch vụ; tự quản runners nếu dùng | Team quản controller/agents/plugins, upgrades, backups và security |
+
+GitHub Actions cũng hỗ trợ self-hosted runners trên hạ tầng riêng; không đồng nhất Actions với chỉ chạy trên cloud-hosted machines.
+Jenkins không phải bước nâng cấp bắt buộc khi project lớn: chọn theo môi trường sẵn có, quyền truy cập, maintenance và release requirements.
+Nguồn: [GitHub self-hosted runners](https://docs.github.com/en/actions/concepts/runners/self-hosted-runners).
+
+```mermaid
+flowchart LR
+    C["Reviewed commit"] --> CI["Actions workflow hoặc Jenkins Pipeline"]
+    CI --> R["Runner / agent: bounded checks"]
+    R --> A["Versioned artifact + evidence"]
+    A --> P["Promotion policy"] --> D["Deploy logic/config"]
+    D --> O["Data orchestration theo scope đã cho phép"]
+    O --> G["Reconcile + publish data release"]
+```
+
+Case đổi parser amount: checks chạy fixtures/contract; artifact giữ code/dependency versions; staging replay fixed raw input rồi so rejects/keys/totals.
+Deployment code mới và backfill dữ liệu là hai tác động riêng. CI không tự được quyền trigger production backfill hoặc clear DAG chỉ vì code đã merge.
+Rerun build phải biết artifact nào đã được publish; deploy/retry không tạo dữ liệu mới ngoài scope vô tình.
+
+Credentials của controller/agent/runner cần quyền tối thiểu; không cho code không tin cậy từ pull request đọc warehouse writer secrets.
+Agent isolation, plugin/dependency updates, controller backup và artifact retention là chi phí vận hành của Jenkins; self-hosted Actions runners cũng cần lifecycle/security phù hợp.
+Không có Jenkinsfile/workflow deployment được tạo ở đây; các tên và flows là reference architecture.
+
+Đối chiếu phần Jenkins/runner **08/12/2026**. Đọc tiếp [observability](../../../05_System_Design_And_Ops/03_Observability/manual/README.md) để theo dõi deployment và data-release outcomes.
+
+## Dấu hiệu đã hiểu CI/CD
 
 Bạn giải thích được một thay đổi metric đi từ review tới deployment và data publication ra sao; xác định artifact/version nào đã được kiểm tra, consumers nào bị ảnh hưởng và khôi phục code/dữ liệu bằng cách nào.
 
