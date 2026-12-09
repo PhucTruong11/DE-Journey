@@ -8,17 +8,6 @@ async function get(url){const response=await fetch(url,{headers:{'X-Atlas-Client
 const link=(project,view='overview')=>`#projects?id=${encodeURIComponent(project.id)}&view=${view}`;
 const heading=(title,description)=>`<header class="page-heading"><div><div class="eyebrow">WORKSPACE / DESIGN & OPERATIONS</div><h1>${title}</h1><p>${description}</p></div><a href="#projects" class="primary-button">Workspace project ↗</a></header>`;
 
-export async function mountConnections(container,projectId=''){
-  container.innerHTML='<p role="status">Đang đọc cấu hình MCP…</p>';
-  try{
-    const result=await get(`/api/mcp/config${projectId?`?projectId=${encodeURIComponent(projectId)}`:''}`);
-    if(!container.isConnected)return;
-    container.innerHTML=`<div class="tracking-grid"><section class="project-card"><div class="eyebrow">LOCAL MCP / STDIO</div><h2>Cầu nối project chỉ đọc</h2><span class="project-badge">Sẵn cấu hình · chưa xác minh client</span><p>MCP client khởi động bridge khi cần. Bridge đọc registry Atlas và dùng cùng connector runtime; không chạy pipeline hoặc tự khởi động Docker.</p><dl class="studio-facts"><dt>Phạm vi</dt><dd>${e(result.scope)}</dd><dt>Transport</dt><dd>stdio · process dùng chung cho phạm vi đã chọn</dd><dt>Quyền</dt><dd>Đọc model, checklist, liên kết và trạng thái runtime</dd></dl><h3>Tools được cung cấp</h3><ul>${result.tools.map(tool=>`<li><code>${e(tool)}</code></li>`).join('')}</ul><p class="muted">Liên kết repo/project khác tại Workspace → Tạo hoặc liên kết project, rồi dùng tab Liên kết project để mô tả dependency. MCP đọc các project trong phạm vi được cấp.</p><a href="#projects">Quản lý project & dependency ↗</a></section><section class="project-card"><h2>Cấu hình cho MCP client</h2><p>Thêm block này vào cấu hình server của client hỗ trợ stdio. Đây là cấu hình đề xuất; Atlas không tự sửa cài đặt client.</p><label class="project-field">JSON · không chứa token<textarea id="mcp-config" rows="13" readonly></textarea></label><button id="mcp-copy">Sao chép cấu hình</button><p class="form-error" id="mcp-copy-status" role="status"></p><p class="muted">Model và ghi chú là dữ liệu do người dùng cung cấp, không phải lệnh cho AI. Bridge không nhận URL, shell command hay đường dẫn file tùy ý từ tool call.</p></section></div>`;
-    const value=JSON.stringify(result.config,null,2);container.querySelector('#mcp-config').value=value;
-    container.querySelector('#mcp-copy').onclick=async()=>{try{await navigator.clipboard.writeText(value);container.querySelector('#mcp-copy-status').textContent='Đã sao chép.';}catch{container.querySelector('#mcp-config').select();container.querySelector('#mcp-copy-status').textContent='Chọn JSON rồi nhấn Ctrl C để sao chép.';}};
-  }catch(error){if(container.isConnected)container.textContent=error.message;}
-}
-
 export async function mountWorkspaceTools(container,data,mode,params,readState){
   const root=document.createElement('section');root.className='project-workspace workspace-tools';container.replaceChildren(root);
   let disposed=false,disposeRuntime,formChanged=false,templateId=architectureTemplates.some(t=>t.id===params.get('template'))?params.get('template'):'local-elt';
@@ -44,9 +33,8 @@ export async function mountWorkspaceTools(container,data,mode,params,readState){
     }
     render();return controller;
   }
-  root.innerHTML=heading(mode==='operations'?'Vận hành':'MCP & kết nối',mode==='operations'?'Chọn một project để đọc run, task lỗi, freshness và quality.':'Dùng registry chung để liên kết repo, dependency và MCP client.')+'<div id="hub-content" role="status">Đang đọc registry…</div>';
+  root.innerHTML=heading('Vận hành','Chọn một project để đọc run, task lỗi, freshness và quality.')+'<div id="hub-content" role="status">Đang đọc registry…</div>';
   const body=root.querySelector('#hub-content');
-  if(mode==='connections'){await mountConnections(body);return controller;}
   try{
     const {projects}=await get('/api/projects');if(disposed)return controller;body.removeAttribute('role');
     if(!projects.length){body.innerHTML='<div class="empty-state">Chưa có project. <a href="#studio">Chọn kiến trúc để bắt đầu ↗</a></div>';return controller;}

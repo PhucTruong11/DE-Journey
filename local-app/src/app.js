@@ -7,7 +7,7 @@ import { mountWorkspaceTools } from './workspace-tools.js';
 const main=document.querySelector('main'),state=loadState();let data,workspaceController,currentHash='',routeSequence=0;
 document.documentElement.dataset.theme=state.theme;
 const dialog=document.querySelector('#search-dialog');
-const labels={projects:'Workspace project',studio:'Architecture Studio',operations:'Vận hành',connections:'MCP & kết nối',map:'Flow DE',library:'Thư viện kiến thức',progress:'Tiến độ của bạn',sources:'Nguồn chính thức',doc:'Bài học'};
+const labels={projects:'Workspace project',studio:'Architecture Studio',operations:'Vận hành',map:'Flow DE',library:'Thư viện kiến thức',progress:'Tiến độ của bạn',sources:'Nguồn chính thức',doc:'Bài học'};
 function openDoc(doc){if(doc)location.hash=`doc=${encodeURIComponent(doc.id)}`;}
 const validRead=()=>data.documents.filter(d=>state.read.has(d.id));
 function heading(kicker,title,description,action=''){return `<div class="page-heading"><div><div class="eyebrow">${e(kicker)}</div><h1>${e(title)}</h1><p>${e(description)}</p></div>${action}</div>`;}
@@ -28,7 +28,7 @@ function route(){
   if(workspaceController){if(location.hash===currentHash)return;if(!workspaceController.canLeave()){history.replaceState(null,'',currentHash);return;}workspaceController.destroy();workspaceController=null;}
   currentHash=location.hash;const sequence=++routeSequence;
   const hash=location.hash.slice(1);const params=new URLSearchParams(hash.startsWith('doc=')?hash:hash.split('?')[1]||'');const docId=params.get('doc');const key=docId?'doc':hash.split('?')[0]||'map';
-  if(key==='tasks'){location.replace('#projects');return;}
+  if(key==='tasks'||key==='connections'){location.replace('#projects');return;}
   document.querySelector('#page-label').textContent=labels[key]||labels.map;
   document.querySelectorAll('[data-nav]').forEach(a=>{a.classList.toggle('active',a.dataset.nav===key);if(a.dataset.nav===key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   document.querySelector('#sidebar').classList.remove('open');document.querySelector('#menu').setAttribute('aria-expanded','false');
@@ -37,7 +37,7 @@ function route(){
   else if(key==='library'||key==='progress'){document.title=`${labels[key]} · DE Atlas`;library(key==='progress');}
   else if(key==='sources'){document.title='Nguồn chính thức · DE Atlas';sources();}
   else if(key==='projects'){document.title='Workspace project · DE Atlas';mountProjects(main,data,params.get('id')||'',params.get('view')||'',state).then(controller=>{if(sequence===routeSequence)workspaceController=controller;else controller.destroy();});}
-  else if(['studio','operations','connections'].includes(key)){document.title=`${labels[key]} · DE Atlas`;mountWorkspaceTools(main,data,key,params,state).then(controller=>{if(sequence===routeSequence)workspaceController=controller;else controller.destroy();});}
+  else if(['studio','operations'].includes(key)){document.title=`${labels[key]} · DE Atlas`;mountWorkspaceTools(main,data,key,params,state).then(controller=>{if(sequence===routeSequence)workspaceController=controller;else controller.destroy();});}
 else {document.title='Flow DE · DE Atlas';main.innerHTML=heading('DE PROCESS / PROJECT OPERATIONS','Từ quy trình đến hệ thống.','Thiết kế flow ETL/ELT, đi sâu vào tech stack và đối chiếu với project của bạn.','<a class="primary-button" href="#projects">Quản lý project ↗</a>')+'<div id="map-container"></div>';mountMap(main.querySelector('#map-container'),data,state,openDoc,params.get('step')||params.get('stage')||'');}
 }
 function syncThemeLabel(){

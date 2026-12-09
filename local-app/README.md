@@ -28,7 +28,7 @@ Workspace local để thiết kế flow ETL/ELT, khám phá công nghệ theo t�
 
 Tab **Runtime · chỉ đọc** bổ sung connector Airflow API, run/tasks và bằng chứng dbt. [Cấu hình, quyền đọc và giới hạn](RUNTIME.md). API/service/token phải sẵn sàng; file snapshot không chứng minh DAG xanh. Checklist vẫn là người dùng cập nhật. Seed có phần Gold publication tương lai được đánh dấu “Dự kiến”.
 
-[Hướng Tauri/Rust + MCP](RUST_AND_MCP.md) phân biệt desktop tương lai và MCP Node stdio chỉ đọc đã có; cách cấu hình client nằm trong [MCP.md](MCP.md).
+[Hướng Tauri/Rust](RUST_AND_MCP.md) mô tả hướng desktop tương lai.
 
 [Kế hoạch triển khai Rust + Tauri](TAURI_MIGRATION_PLAN.md) là đầu vào cho đợt chuyển desktop sau khi chốt web UI; có các pha migration, tiêu chí tài nguyên, kiểm dữ liệu và rollback.
 
@@ -38,7 +38,7 @@ Từ lần refresh thứ hai, Atlas so snapshot để liệt kê file mới, đ�
 
 Architecture Studio cung cấp canvas trống và 5 mẫu local ELT, warehouse ELT, ETL, lakehouse và streaming. Xem trước/bung node rồi tạo **project riêng**; chỉnh node, hierarchy, contract, cạnh data/control/metadata và vị trí trong Kiến trúc & flow. Mẫu luôn là `planned`.
 
-Các tab Khám phá mới: **Vận hành** chọn một project để dùng monitor chỉ đọc, **MCP & kết nối** xuất cấu hình stdio. Mỗi project có tab MCP giới hạn quyền riêng. Xem [MCP.md](MCP.md) để cấu hình client và hiểu phạm vi quyền. Model được lưu xuống registry, không sửa repo pipeline.
+Tab **Vận hành** chọn một project để dùng monitor chỉ đọc. Model được lưu xuống registry, không sửa repo pipeline.
 
 ## Chạy trên Windows
 

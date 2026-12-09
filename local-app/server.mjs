@@ -42,15 +42,6 @@ export function createAppServer({ directory = path.join(appRoot, 'dist'), projec
       const json = (status, body) => { response.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' }); response.end(JSON.stringify(body)); };
       const origin = request.headers.origin;
       if (request.headers['x-atlas-client'] !== '1' || (origin && origin !== `http://${request.headers.host}`) || (request.headers['sec-fetch-site'] && !['same-origin', 'none'].includes(request.headers['sec-fetch-site']))) return json(403, { error: 'Same-origin Atlas access only' });
-      if((request.url??'').split('?')[0]==='/api/mcp/config'){
-        if(request.method!=='GET')return json(405,{error:'MCP configuration accepts GET only'});
-        const projectId=new URL(request.url,'http://localhost').searchParams.get('projectId')||'';
-        try{
-          if(projectId&&!(await projects.list()).some(p=>p.id===projectId))return json(404,{error:'Project not found'});
-          const {mcpConfiguration}=await import('./mcp-config.mjs');
-          return json(200,mcpConfiguration(projectId,projectDirectory));
-        }catch{return json(500,{error:'MCP configuration unavailable'});}
-      }
       const match = /^\/api\/projects(?:\/([a-zA-Z0-9_-]{1,80})(\/(?:refresh|runtime|discovery))?)?$/.exec((request.url ?? '').split('?')[0]);
       if (!match) return json(404, { error: 'Unknown API route' });
       const [, id, action] = match;

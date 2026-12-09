@@ -1,6 +1,6 @@
 # Hướng phát triển · Tauri/Rust và MCP
 
-**Rust/Tauri: đề xuất**, chưa cài toolchain hay chuyển backend. **MCP Node stdio: đã triển khai** với reader scope project hoặc registry; xem [MCP.md](MCP.md). Mục tiêu là một app cá nhân quản lý kiến thức, mô hình và bằng chứng vận hành của nhiều project.
+**Rust/Tauri: đề xuất**, chưa cài toolchain hay chuyển backend. Mục tiêu là một app cá nhân quản lý kiến thức, mô hình và bằng chứng vận hành của nhiều project.
 
 Kế hoạch thực hiện sau khi hoàn thiện UI: [TAURI_MIGRATION_PLAN.md](TAURI_MIGRATION_PLAN.md), gồm các pha, bảo toàn dữ liệu, resource budgets, benchmark, cutover và rollback.
 
