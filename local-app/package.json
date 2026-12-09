@@ -1,0 +1,19 @@
+{
+  "name": "de-atlas-local",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "dompurify": "3.5.1",
+    "esbuild": "0.28.2",
+    "marked": "18.4.1",
+    "mermaid": "12.4.1",
+    "zod": "4.6.7"
+  }
+}

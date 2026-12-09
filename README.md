@@ -2,6 +2,10 @@
 
 Mục tiêu: hiểu **dữ liệu phục vụ câu hỏi nào, đi qua stage nào, mỗi tech nhận/trả gì và hệ thống làm gì khi lỗi**. Python, SQL, dbt, Airflow và Spark là trục học chính; mỗi mảng có các chương đánh số và một case xuyên suốt.
 
+**Web học local:** [DE Atlas tại 127.0.0.1:4173](http://127.0.0.1:4173) · [Cách build/chạy](local-app/README.md). Bản đồ tương tác dùng chính Markdown trong repo; server cần được khởi động theo hướng dẫn trước khi mở URL.
+
+**Workspace project:** [Mô hình hóa và theo dõi pipeline](http://127.0.0.1:4173/#projects). Tạo node/edge, ghi contract, xem tech stack, quản lý checklist và liên kết repo local để lấy snapshot file. Có mô hình LapLapTech đối chiếu source; model thiết kế tách khỏi runtime health. Nhánh platform gồm [BigQuery](02_Data_Storage/07_BigQuery/manual/README.md), [Redshift](02_Data_Storage/08_Redshift/manual/README.md), [ClickHouse](02_Data_Storage/09_ClickHouse/manual/README.md), [Databricks](04_Data_Processing/04_Databricks/manual/01_platform_flow_and_publication.md) và [Looker](05_System_Design_And_Ops/04_BI_And_Semantics/manual/README.md).
+
 ## Thứ tự đọc chính
 
 | Bước | Nội dung | Điểm bắt đầu |
@@ -13,6 +17,7 @@ Mục tiêu: hiểu **dữ liệu phục vụ câu hỏi nào, đi qua stage nà
 | 04 | Airflow architecture → DAG/tasks → scheduling/recovery → assets → ELT case | [Airflow · 01 → 05](03_Orchestration_And_Deployment/01_Airflow/manual/README.md) |
 | 05 | Spark execution → DataFrame/SQL/layout → reliability/streaming → case | [Spark · 01 → 04](04_Data_Processing/02_Spark/manual/README.md) |
 | 06 | Ghép kiến trúc, metadata, quality, publish và serving | [System architecture](05_System_Design_And_Ops/manual/README.md) |
+| Nhánh | Lake tables/catalog; streaming; ML features; quality/lineage/ops | [Prerequisites và lựa chọn mở rộng](05_System_Design_And_Ops/manual/02_extensions_and_learning_order.md) |
 
 [Hướng dẫn đọc từng chương](DE_Hub/README.md) liên kết đầy đủ các bước và điều kiện cần hiểu. Bắt đầu bằng question/flow để có ngữ cảnh; sau đó đi theo năm mảng cốt lõi ở trên.
 
@@ -60,6 +65,8 @@ DE_Hub/README.md                    # Một lộ trình đọc duy nhất
   02_Data_Lake/                     # Raw/object storage
   03_Data_Warehouse/                # Facts, dimensions, marts
   04_Data_Lakehouse/                # Table format, catalog, commit
+  05_Iceberg/                      # Open table format và snapshot semantics
+  06_Lakekeeper/                   # Iceberg REST catalog
 03_Orchestration_And_Deployment/
   01_Airflow/                      # DAG/tasks, assets, scheduling, recovery
   02_Docker/
@@ -70,17 +77,28 @@ DE_Hub/README.md                    # Một lộ trình đọc duy nhất
   02_Spark/                        # Bốn chương compute phân tán
   03_Kafka/                        # Event log/transport/replay
   04_Databricks/                   # Platform và governance
-05_System_Design_And_Ops/           # Ghép flow và đánh giá trade-offs
+  05_Trino/                        # SQL engine, connectors, query/federation
+  06_Flink/                        # Stateful stream processing
+  07_Feast/                        # Offline/online feature serving
+05_System_Design_And_Ops/
+  01_Data_Quality/                 # Great Expectations và quality gates
+  02_Lineage_And_Catalog/           # OpenLineage, DataHub
+  03_Observability/                # Loki, Grafana, metrics/logs
+local-app/                         # Web đọc roadmap local; progress trong browser
 ```
 
 Mỗi topic giữ `manual/` cho tài liệu. Các lớp thư mục `elt/`, `roadmap/`, thư mục project rỗng và bản Git cũ đã được đưa ra khỏi cây học.
 
 Chỉ mục nhóm: [Foundation](01_Foundation/README.md) · [Storage](02_Data_Storage/README.md) · [Orchestration/deployment](03_Orchestration_And_Deployment/README.md) · [Processing](04_Data_Processing/README.md) · [System design/ops](05_System_Design_And_Ops/README.md).
 
+Đọc theo vai trò: [Spark/PySpark](04_Data_Processing/02_Spark/manual/README.md) cho compute/API; [Trino](04_Data_Processing/05_Trino/manual/README.md) cho SQL query/federation; [crawling](01_Foundation/03_API/manual/02_crawling_and_source_collection.md) cho web collection trong ingestion. [Stage/layer map](04_Data_Processing/00_ELT_Flow/manual/02_elt_architecture_and_stage_io.md) phân biệt công việc ingest/clean/model với data layers raw/silver/gold.
+
 ## Tài liệu bổ trợ theo lúc cần
 
 [API](01_Foundation/03_API/manual/README.md) và [formats](02_Data_Storage/01_Data_Formats/manual/README.md) đọc cùng Python. [Warehouse modeling](02_Data_Storage/03_Data_Warehouse/manual/README.md) đọc cùng SQL. [Docker](03_Orchestration_And_Deployment/02_Docker/manual/README.md) và [CI/CD](03_Orchestration_And_Deployment/03_CI_CD/manual/README.md) hỗ trợ phần runtime/release. [Kafka](04_Data_Processing/03_Kafka/manual/README.md) và [Databricks](04_Data_Processing/04_Databricks/manual/README.md) nối vào phần Spark và kiến trúc khi case cần.
 
 ELT là flow phân tích chính; batch/stream là trục riêng. Metadata, ownership, security và quality đi cùng từ đầu. Nguồn official và ngày đối chiếu được ghi trong từng bài; các chương bổ sung được rà ngày **27/10/2026**. Pin runtime/adapter versions tương thích khi triển khai.
+
+Các nhóm bổ sung **08/12/2026** gồm Iceberg/Lakekeeper, Flink/Feast, GX/OpenLineage/DataHub và Jenkins/Loki/Grafana. [Bảng lựa chọn và thứ tự học](05_System_Design_And_Ops/manual/02_extensions_and_learning_order.md) giải thích khi nào cần từng nhóm. Các mô tả “project hiện tại” về RAM, số tests, Redpanda/detector hoặc bảng serving trong tài liệu tham khảo chưa được repo này xác nhận; case trong roadmap được ghi là thiết kế minh họa. Ngày build web và ngày đối chiếu nguồn của một bài là hai mốc khác nhau.
 
 [SVG tổng quan](04_Data_Processing/00_ELT_Flow/manual/assets/elt_architecture.svg) dùng khi trình đọc không render Mermaid.

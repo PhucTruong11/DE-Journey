@@ -25,6 +25,8 @@ Khi chuyển sang ingestion/modeling, đọc tiếp [03 · Ingestion và raw](..
 
 Đi sâu theo nhu cầu: [HTTP → raw contract](../01_Foundation/03_API/manual/01_http_to_raw_contract.md), [bytes/types/formats/schema drift](../02_Data_Storage/01_Data_Formats/manual/01_representation_schema_and_drift.md), [lookback/incremental/dedup/watermark](../04_Data_Processing/00_ELT_Flow/manual/09_incremental_state_and_late_data.md).
 
+Nếu nguồn là website, đọc [02 · Crawling/source collection](../01_Foundation/03_API/manual/02_crawling_and_source_collection.md): crawl tìm/duyệt pages, scrape lấy fields; ingestion chịu trách nhiệm raw commit/state/coverage. Không cần tạo một nhánh học riêng trùng Python/API.
+
 ## 02 · SQL: làm cho dữ liệu có nghĩa và tính đúng
 
 | Chương | Nội dung | Mốc hiểu |
@@ -67,6 +69,8 @@ Trước modeling, đọc [cleaning/schema evolution case](../04_Data_Processing
 
 ## 05 · Spark: hiểu execution rồi mới scale
 
+Đọc phần mở đầu [Spark/PySpark](../04_Data_Processing/02_Spark/manual/README.md): Spark là engine, PySpark là Python API, Spark SQL xử lý structured data trong Spark.
+
 | Chương | Nội dung | Mốc hiểu |
 | --- | --- | --- |
 | [01 · Execution architecture](../04_Data_Processing/02_Spark/manual/01_execution_architecture.md) | Driver/executors, action/job/stage/task và evidence | Phân biệt control/data arrows và nơi làm việc thật |
@@ -78,6 +82,8 @@ Trước modeling, đọc [cleaning/schema evolution case](../04_Data_Processing
 
 ## 06 · Ghép thành system architecture
 
+Sau SQL/storage và phần compute cốt lõi, đọc [Trino](../04_Data_Processing/05_Trino/manual/README.md) khi case cần SQL query/federation trên nguồn hoặc lakehouse. Manual gồm coordinator/workers, connectors/catalogs, Spark/PySpark comparison, published-table case và giới hạn cross-source consistency; không bắt buộc thêm engine cho mọi case.
+
 - [System concepts](../05_System_Design_And_Ops/manual/README.md): data/control plane, contracts, state, recovery, security và cost.
 - [Flow và các graph phối hợp](../05_System_Design_And_Ops/manual/01_reference_architectures.md): warehouse ELT, lakehouse/events, dbt graph → Airflow workflow → engine execution và evidence.
 - [Case architecture](../04_Data_Processing/00_ELT_Flow/manual/08_case_architectures.md): question → grain → stage I/O → trade-offs.
@@ -86,10 +92,31 @@ Trước modeling, đọc [cleaning/schema evolution case](../04_Data_Processing
 
 Mốc hiểu: lần theo một record tới metric cuối, chỉ ra nguyên nhân có thể thiếu/nhân data tại mỗi boundary và biết metadata nào dùng để điều tra. Phân biệt evidence đã biết, hypothesis và hành động cần đo tiếp.
 
+## Nhánh mở rộng · chọn theo requirement
+
+| Nhánh | Prerequisites | Thứ tự đọc |
+| --- | --- | --- |
+| Lake tables/catalog | Formats, raw, lakehouse, commit/concurrency | [Iceberg](../02_Data_Storage/05_Iceberg/manual/README.md) → [Lakekeeper](../02_Data_Storage/06_Lakekeeper/manual/README.md), rồi writer/reader Spark/Trino theo case |
+| Stream có state | Event key/time, source replay, checkpoint và sink semantics | [Kafka](../04_Data_Processing/03_Kafka/manual/README.md) → [Flink](../04_Data_Processing/06_Flink/manual/README.md) |
+| ML feature serving | Canonical models/history, availability time, consumer feature contract | [Feast](../04_Data_Processing/07_Feast/manual/README.md): offline/online và point-in-time retrieval |
+| Data quality | Types/keys/grain, coverage và reconciliation | [Great Expectations](../05_System_Design_And_Ops/01_Data_Quality/manual/README.md), đặt cạnh Python/dbt checks theo stage |
+| Lineage/catalog | Dataset identity, model graph, runtime IDs/artifacts | [OpenLineage + DataHub](../05_System_Design_And_Ops/02_Lineage_And_Catalog/manual/README.md) |
+| Change delivery và operations | Git/runtime, versioned artifacts, run/release evidence | [CI/CD + Jenkins](../03_Orchestration_And_Deployment/03_CI_CD/manual/README.md), [Loki + Grafana](../05_System_Design_And_Ops/03_Observability/manual/README.md) |
+
+Đọc [nhánh, trade-offs và case tích hợp](../05_System_Design_And_Ops/manual/02_extensions_and_learning_order.md) trước khi ghép tools. Learning graph trên [web local](http://127.0.0.1:4173) hiển thị main path và nhánh; [hướng dẫn chạy](../local-app/README.md). Publish/serving là trách nhiệm phải hiểu kể cả khi chưa dùng dbt, Airflow hoặc Spark. Không cần hoàn thành mọi nhánh để có pipeline đúng.
+
+Các additions được rà theo nguồn chính thức **08/12/2026**; source dates của bài cũ giữ theo lần đối chiếu được ghi trong bài. Quality, lineage và observability hỗ trợ nhiều stages, không chỉ stage cuối.
+
 ## Tra nhanh khi gặp một concept
+
+Mở [Workspace project](http://127.0.0.1:4173/#projects) để mô hình hóa project thật: node/edge, tech stack, contract từng stage, checklist và snapshot file repo. [Hướng dẫn local](../local-app/README.md) giải thích nơi lưu model và giới hạn theo dõi. Model thiết kế không tự chứng minh trạng thái chạy.
+
+Nhánh nền tảng phân tích: [BigQuery](../02_Data_Storage/07_BigQuery/manual/README.md), [Redshift](../02_Data_Storage/08_Redshift/manual/README.md), [ClickHouse](../02_Data_Storage/09_ClickHouse/manual/README.md), [Databricks platform flow](../04_Data_Processing/04_Databricks/manual/01_platform_flow_and_publication.md) và [Looker/semantic layer](../05_System_Design_And_Ops/04_BI_And_Semantics/manual/README.md). Chọn theo workload và consumer, không cần học/cài cả stack cùng lúc.
 
 | Muốn hiểu | Đọc ở đâu? |
 | --- | --- |
+| Ingestion/crawling/clean là stage hay data layer? | [Stage/layer map](../04_Data_Processing/00_ELT_Flow/manual/02_elt_architecture_and_stage_io.md), [crawling case](../01_Foundation/03_API/manual/02_crawling_and_source_collection.md) |
+| Spark, PySpark và Trino khác nhau và phối hợp ra sao? | [Spark/PySpark](../04_Data_Processing/02_Spark/manual/README.md), [Trino architecture/case](../04_Data_Processing/05_Trino/manual/README.md) |
 | Ingestion khác raw; modeling nhận input gì? | [Raw và stage handoff](../04_Data_Processing/00_ELT_Flow/manual/03_extract_load_raw.md) |
 | Clean string/text/date/money, source đổi kiểu hoặc swap cột thì làm gì? | [Clean rules](../04_Data_Processing/00_ELT_Flow/manual/04_clean_standardize.md), [schema evolution case](../04_Data_Processing/00_ELT_Flow/manual/11_cleaning_and_schema_evolution_case.md) |
 | API pages, nested JSON, CSV headers, Parquet schema chuyển thành records ra sao? | [API → raw](../01_Foundation/03_API/manual/01_http_to_raw_contract.md), [formats/schema](../02_Data_Storage/01_Data_Formats/manual/01_representation_schema_and_drift.md) |

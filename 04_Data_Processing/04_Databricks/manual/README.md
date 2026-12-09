@@ -58,6 +58,8 @@ Khi đổi metric refund attribution, cần sửa model/mart/tests và business 
 
 Đủ hiểu một flow ingestion → tables → compute → model → serving và governance của nó. ML notebooks, model serving, mọi cloud product, platform administration nâng cao không thuộc trục DE hiện tại.
 
+Đọc tiếp: [Lakeflow, Unity Catalog, Delta và publication trong một project](01_platform_flow_and_publication.md). Phần này bổ sung cách phân biệt job với pipeline, file ingestion với CDC và bằng chứng thiết kế với trạng thái chạy.
+
 Đọc kèm: [Spark](../../02_Spark/manual/README.md), [dbt](../../01_dbt/manual/README.md), [file formats](../../../02_Data_Storage/01_Data_Formats/manual/README.md), [lakehouse](../../../02_Data_Storage/04_Data_Lakehouse/manual/README.md).
 
 Nguồn đối chiếu **26/10/2026**: các link chính thức trong bài. Tên sản phẩm, compute modes và integrations có thể thay đổi theo cloud/workspace/runtime; không suy ra một bộ version tương thích từ sơ đồ.

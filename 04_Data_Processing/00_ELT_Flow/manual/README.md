@@ -99,6 +99,8 @@ Nguồn chính thức ở bài 07 được đối chiếu ngày **26/10/2026**.
 Các manual này giải thích input/output, system flow, cách sử dụng trong kiến trúc và case tiêu biểu.
 SQL modeling, Python ingestion và API/JSON/CSV/Parquet là nền tảng để hiểu các stack đó.
 
+[Trino](../../05_Trino/manual/README.md) bổ sung SQL query/federation và case đọc published lakehouse tables. [Spark/PySpark](../../02_Spark/manual/README.md) phân biệt engine với Python API; [crawling/source collection](../../../01_Foundation/03_API/manual/02_crawling_and_source_collection.md) đặt crawl/scrape vào ingestion. Bảng [stage/layer/compute](02_elt_architecture_and_stage_io.md) nối các khái niệm này.
+
 ## Ranh giới hiểu đúng
 
 Input/output phải chỉ ra dataset, grain, key, thời gian và phiên bản cần thiết.

@@ -2,6 +2,18 @@
 
 Spark là compute engine để xử lý datasets bằng SQL/DataFrame và các APIs phù hợp. Học cách thực thi, schema/grain, data movement, recovery và case; không học toàn bộ RDD/MLlib/GraphX hoặc mọi tuning option.
 
+## Spark, Spark SQL và PySpark
+
+| Tên | Vai trò | Học ở đâu? |
+| --- | --- | --- |
+| Apache Spark | Engine thực thi workloads trên tài nguyên được cấp | [01 · Execution](01_execution_architecture.md) |
+| Spark SQL | Thành phần cho SQL và structured data | [02 · DataFrame/SQL](02_dataframe_sql_and_layout.md) |
+| PySpark | Python API của Spark, có DataFrame/SQL và APIs theo workload | Các snippets Python trong 01/02; PySpark không phải một engine riêng |
+
+PySpark DataFrame expressions mô tả computation để Spark thực thi; Python UDF có boundary Python riêng như chương02. Spark Connect có client/server tách biệt nên không mặc định Python client nằm cùng process với driver. Nguồn: [PySpark overview](https://spark.apache.org/docs/latest/api/python/index.html), [Spark Connect](https://spark.apache.org/docs/latest/spark-connect-overview.html), đối chiếu **08/12/2026**.
+
+[Trino](../../05_Trino/manual/README.md) là SQL engine riêng có thể query tables qua connectors; đọc cùng để biết lúc nào hai engines phối hợp hoặc chỉ cần một engine phù hợp.
+
 ## Đọc 01 → 04
 
 | Thứ tự | Bài | Hiểu xong phải giải thích được |

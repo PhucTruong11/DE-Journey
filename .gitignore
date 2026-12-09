@@ -32,5 +32,13 @@ __pycache__/
 # Ngoại trừ các file data nhỏ dùng làm ví dụ học tập thì bỏ qua (dùng !)
 !data_example.csv
 
+# Local learning app: dependency inputs are tracked; generated site is rebuildable
+!local-app/package.json
+!local-app/package-lock.json
+local-app/node_modules/
+local-app/.npm-cache/
+local-app/dist/
+local-app/.data/
+
 # Jupyter Notebook checkpoints
 .ipynb_checkpoints
