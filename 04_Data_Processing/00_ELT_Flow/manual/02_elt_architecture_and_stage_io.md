@@ -39,6 +39,20 @@ Raw, staging, core và marts là trách nhiệm logic; có thể là schema/view
 Bronze/Silver/Gold mô tả mức hoàn thiện dữ liệu; fact/dimension mô tả mô hình nghiệp vụ bên trong các lớp.
 Không bắt buộc mọi layer là một service hoặc một bản sao vật lý riêng.
 
+## Ingestion, crawling, clean và serving thuộc trục nào?
+
+| Trục | Ví dụ | Cách hiểu |
+| --- | --- | --- |
+| Source/collection method | API extraction, file pickup, DB/CDC, crawl/scrape web | Cách nhận input; crawling nằm trong phần collection/extract của ingestion |
+| Processing stage | Ingest, parse/clean, resolve state, model, reconcile, publish | Công việc thực hiện lên input và điều kiện đi tiếp |
+| Data layer | Landing nếu cần, raw/bronze, clean/silver, core/marts/gold | Dataset ở mức xử lý/contract nào |
+| Compute/interface | Spark engine, PySpark API, Trino SQL engine | Thành phần thực thi hoặc cách diễn đạt công việc |
+| Control/metadata | Airflow, manifests, schema/lineage/release registry | Lịch chạy, state, ownership và evidence |
+
+Một record từ web có thể đi qua `crawl/fetch → ingestion raw commit → parse/clean → model → gate/publish → serving`. Capture HTML có grain là page/observation; clean có thể tách thành nhiều product rows. Không suy một request bằng một fact row. [Crawling case](../../../01_Foundation/03_API/manual/02_crawling_and_source_collection.md) giải thích coverage, parser drift và observation time.
+
+Trong lakehouse tham chiếu, Spark viết qua PySpark hoặc SQL có thể build clean/marts; Trino query published tables cho BI. Trino cũng có SQL transforms/writes theo connector support, còn Spark cũng có SQL query workloads; chia vai trò theo workload thay vì buộc hai engines thành hai stages cố định. Xem [Spark/PySpark](../../02_Spark/manual/README.md) và [Trino](../../05_Trino/manual/README.md).
+
 ## Stage I/O matrix
 
 | Stage | Input | Công việc | Output | Failure boundary |
@@ -87,6 +101,8 @@ Kafka giữ/phân phối event log; processor mới thực hiện phép tính c�
 | Iceberg/Delta | Table metadata và cơ chế quản lý snapshots/transactions theo hỗ trợ |
 | Catalog | Tìm bảng/metadata và phối hợp thao tác theo implementation |
 | Spark | Engine xử lý phân tán |
+| PySpark | Python API để biểu đạt workloads chạy trên Spark |
+| Trino | Distributed SQL engine query/transform qua connectors; storage và commit semantics theo nguồn/target |
 | Databricks | Platform tích hợp compute, workflows, table/governance và serving |
 
 Nguồn: [dbt models](https://docs.getdbt.com/docs/build/models), [Iceberg specification](https://iceberg.apache.org/spec/), [Medallion architecture](https://docs.databricks.com/aws/en/lakehouse/medallion).

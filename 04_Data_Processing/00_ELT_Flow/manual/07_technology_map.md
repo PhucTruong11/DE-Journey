@@ -4,6 +4,18 @@ Công nghệ được chọn theo trách nhiệm, input/output, workload và đi
 Danh sách dưới đây không phải yêu cầu ghép mọi công cụ vào một hệ thống.
 Nguồn chính thức được đối chiếu ngày **26/10/2026**; adapter và khả năng đọc/ghi cần kiểm tra theo phiên bản triển khai.
 
+## Nhánh warehouse, analytics và BI · bổ sung 08/12/2026
+
+| Công nghệ | Trách nhiệm trong flow | Case / input → output |
+| --- | --- | --- |
+| [BigQuery](../../../02_Data_Storage/07_BigQuery/manual/README.md) | Managed analytical warehouse | Load raw → SQL/dbt models → marts; cần partition/cost và publication contract |
+| [Redshift](../../../02_Data_Storage/08_Redshift/manual/README.md) | MPP warehouse trên AWS | S3 batch/COPY → staging/MERGE → marts; chọn Serverless/provisioned theo workload |
+| [ClickHouse](../../../02_Data_Storage/09_ClickHouse/manual/README.md) | Columnar analytical database | Events/batches → MergeTree tables → query aggregates; hiểu versions, merges và retry semantics |
+| [Databricks platform flow](../../04_Databricks/manual/01_platform_flow_and_publication.md) | Lakehouse platform + compute/governance/orchestration | Governed tables → transform/quality → released serving relations |
+| [Looker](../../../05_System_Design_And_Ops/04_BI_And_Semantics/manual/README.md) | Semantic layer và BI consumer | Released marts + LookML → generated SQL/Explore/dashboard; giữ grain và metric contract |
+
+Đây là các lựa chọn theo workload, không phải các stage phải xếp tuần tự. Databricks đã có trong phần dưới; link này đi sâu platform flow. Nguồn đối chiếu của nhóm mới nằm trong từng manual.
+
 ## Nền tảng và input formats
 
 | Thành phần | Vai trò | Input → output | Tài liệu |
@@ -27,6 +39,8 @@ Python ingestion cần xử lý pages/files completeness, retry và source/load 
 | Compute phân tích gọn | DuckDB | Tables/CSV/JSON/Parquet → SQL relations | Engine trong process, không phải scheduler |
 | Tổ chức SQL transform | dbt | Sources + SQL models → target relations/tests/docs | Target engine chạy phép tính qua adapter |
 | Distributed processing | Spark / Spark SQL | Files/tables/events → transformed datasets | Engine; cần storage/state/commit protocol |
+| Python interface cho Spark | PySpark | Python DataFrame/SQL expressions → Spark plans/results | API của Spark, không phải engine độc lập |
+| Distributed/federated SQL | Trino | Connector-accessible tables → query results / supported writes | Connector, source load, consistency và publication theo case |
 | Lakehouse platform | Databricks | Sources/object storage → governed tables/workflows/serving | Platform tích hợp; Spark là một thành phần compute |
 | Event distribution | Kafka | Producer events → partitioned retained log | Không tự clean/model hoặc bảo đảm sink đúng |
 | Orchestration | Airflow | Schedule/dependencies → task runs và recovery control | Task gọi loader/engine; không thay compute |
@@ -69,6 +83,7 @@ Một Python process transform ngoài target vẫn cần được ghi rõ, kể 
 | dbt | Models/ref/source, macro/Jinja, materializations, snapshots, data/unit tests và artifacts | Sales core/marts có history và evidence từ raw/staging | [dbt](../../01_dbt/manual/README.md) |
 | Airflow | DAG/tasks điều phối loader, transformation/publish; assets/events nối workflows theo data readiness contract | Báo cáo đầu ngày hoặc raw-ready signal; recovery/backfill có scope | [Airflow](../../../03_Orchestration_And_Deployment/01_Airflow/manual/README.md) |
 | Spark | Đọc phân tán, transform bằng DataFrame/SQL, ghi qua connector phù hợp | Large file/table workloads hoặc streaming có state | [Spark](../../02_Spark/manual/README.md) |
+| Trino | SQL engine qua connector catalogs, query hoặc materialize theo target support | BI/query lakehouse marts; bounded cross-source investigation | [Trino](../../05_Trino/manual/README.md) |
 | Kafka | Producer ghi event key/schema; consumers đọc theo partition/offset | Nhiều consumers, buffer/replay trong retention | [Kafka](../../03_Kafka/manual/README.md) |
 | Databricks | Platform cho ingestion, Spark/SQL compute, tables, workflows và governance | Lakehouse raw/clean/business tables trên object storage | [Databricks](../../04_Databricks/manual/README.md) |
 
@@ -108,4 +123,5 @@ CDC có thể cần khi source changes/deletes phải được capture; không b
 Tool mới chỉ hữu ích khi giải quyết một trách nhiệm hoặc constraint xác định.
 Volume, concurrency, freshness, state và ownership quyết định khi cần engine/platform phức tạp hơn.
 Architecture vẫn phải giải thích được source, raw, clean, model, metadata và serving khi bỏ tên sản phẩm khỏi sơ đồ.
+PySpark là API của Spark; crawling/scraping là collection/extract trong ingestion. Đọc [crawling/source collection](../../../01_Foundation/03_API/manual/02_crawling_and_source_collection.md) và [phân biệt stages/layers/engines](02_elt_architecture_and_stage_io.md). Các bổ sung Trino/PySpark/crawling đối chiếu nguồn tại manual tương ứng ngày **08/12/2026**.
 Tiếp: [08 · Case architecture reference](08_case_architectures.md).

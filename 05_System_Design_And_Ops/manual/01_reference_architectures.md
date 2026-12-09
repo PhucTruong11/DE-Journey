@@ -117,3 +117,17 @@ Các IDs không tự liên kết giữa mọi tool. Loader/orchestrator/runner c
 Đọc theo tech: [Python ingestion](../../01_Foundation/01_Python/manual/01_python_for_elt.md), [API](../../01_Foundation/03_API/manual/README.md), [formats](../../02_Data_Storage/01_Data_Formats/manual/README.md), [Airflow](../../03_Orchestration_And_Deployment/01_Airflow/manual/README.md), [dbt](../../04_Data_Processing/01_dbt/manual/README.md), [Spark](../../04_Data_Processing/02_Spark/manual/README.md), [Kafka](../../04_Data_Processing/03_Kafka/manual/README.md), [Databricks](../../04_Data_Processing/04_Databricks/manual/README.md).
 
 Các product capabilities được liên kết nguồn chính thức và ghi ngày đối chiếu trong manual từng tech; sơ đồ là thiết kế tham chiếu, không chứng minh các services đã triển khai.
+
+## D · Các nhánh mở rộng cùng core flow
+
+| Requirement | Nhánh/công nghệ | Boundary cần giữ |
+| --- | --- | --- |
+| Shared lake tables/snapshots | [Iceberg](../../02_Data_Storage/05_Iceberg/manual/README.md) + [Lakekeeper](../../02_Data_Storage/06_Lakekeeper/manual/README.md) theo catalog deployment | Files/metadata/catalog/engine khác vai trò; table commit khác release nhiều bảng |
+| Stateful event processing | [Kafka](../../04_Data_Processing/03_Kafka/manual/README.md) → [Flink](../../04_Data_Processing/06_Flink/manual/README.md) | Event time/watermark, replay/checkpoint và source/sink guarantee scope |
+| ML feature retrieval/serving | [Feast](../../04_Data_Processing/07_Feast/manual/README.md) | Offline/online, point-in-time và availability/freshness cần contract |
+| Quality evidence | [Great Expectations](../01_Data_Quality/manual/README.md) cùng existing assertions | Check scope/severity, rejected population và publish decision |
+| Lineage/discovery/ownership | [OpenLineage + DataHub](../02_Lineage_And_Catalog/manual/README.md) | Instrumentation/identity/metadata coverage; COMPLETE không tự là business PASS |
+| Change delivery | [CI/CD + Jenkins](../../03_Orchestration_And_Deployment/03_CI_CD/manual/README.md) hoặc implementation phù hợp | Code rollout không tự backfill/rollback data |
+| Investigation/operations | [Loki + Grafana](../03_Observability/manual/README.md) với collectors/metric backends | Logs/metrics không tự chứng minh keys/totals/source coverage đúng |
+
+Các nhánh không phải đổi một tool nhỏ thành một tool “enterprise” tương đương1–1. Xem [prerequisites, comparison và case tích hợp](02_extensions_and_learning_order.md). Nhánh này bổ sung **08/12/2026**; nguồn chính thức theo từng manual và không khẳng định deployment/runtime của repo.
