@@ -173,5 +173,5 @@ export function mountProjectDiagram(container,project,options={}){
     panel.querySelectorAll('[data-edit-edge]').forEach(button=>button.onclick=()=>options.onEditEdge?.(project.edges.find(link=>link.id===button.dataset.editEdge)));panel.querySelectorAll('[data-remove-edge]').forEach(button=>button.onclick=()=>options.onDeleteEdge?.(button.dataset.removeEdge));
   }
   render();
-  return {open,focus(nodeId){state.filter='all';open(nodeId);},state};
+  return {open,openRecord,focus(nodeId){state.filter='all';open(nodeId);},state};
 }
