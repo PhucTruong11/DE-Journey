@@ -142,4 +142,10 @@ Dependency/runtime version cần tái tạo được tại worker; scheduler có
 - Giải thích được vì sao late refund đổi ngày cũ mà không đồng nghĩa doanh thu mới hôm nay giảm.
 - Phân biệt expected business totals với request/job status, cùng các giới hạn nguồn chưa chứng minh được.
 
+## Đối chiếu lần phát lại với hợp đồng nguồn
+
+Giả sử trang 1 có hai line, trang 2 có một line. Lần thử thứ nhất ghi trang 1 rồi mất kết nối. Lần thứ hai nhận lại trang 1 cùng checksum và nhận được trang 2. Ledger có thể ghi ba lần giao nhưng manifest của lô chỉ chọn hai trang. Kết quả phải có ba line duy nhất. Nếu checksum trang 1 thay đổi dù nguồn hứa snapshot cố định, chặn commit, giữ cả hai dấu vết và yêu cầu snapshot nhất quán. Lỗi này không thể xử lý bằng cách giữ trang đến cuối cùng.
+
+Tham khảo 14/12/2026 theo [Python JSON](https://docs.python.org/3/library/json.html) và [HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html). Chính sách checksum thuộc hợp đồng ví dụ.
+
 Quay lại [mục lục Python](README.md) · Tiếp [SQL cho DE](../../02_SQL/manual/README.md) · [API contract](../../03_API/manual/README.md).
