@@ -1,19 +1,40 @@
 import {escapeHtml as e, normalize} from './state.js';
 import {projectMetrics, portfolioGraph} from './workspace-model.js';
+import {icon} from './icons.js';
+import {dataRoute} from './project-preview.js';
+import {groupTechnologies} from './diagram-model.js';
 import {flowSvg, componentIcon} from './project-diagram.js';
 
 const statuses={planning:'Đang thiết kế',active:'Đang phát triển',paused:'Tạm dừng',completed:'Hoàn thành'};
-const views={cards:'Thẻ project',table:'Danh sách',workflow:'Workflow'};
+const views={cards:'Dạng thẻ',table:'Danh sách',workflow:'Workflow'};
 const projectHref=id=>`#projects?id=${encodeURIComponent(id)}`;
 const badge=project=>`<span class="project-badge" data-status="${e(project.status)}">${e(statuses[project.status]||project.status||'Chưa đặt trạng thái')}</span>`;
 function date(value){
   const parsed=new Date(value);
   return value&&Number.isFinite(parsed.getTime())?new Intl.DateTimeFormat('vi-VN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Ho_Chi_Minh'}).format(parsed):'Chưa có';
 }
+const stages={
+  source:['Nguồn','database','blue'],ingestion:['Thu thập','bolt','cyan'],raw:['Dữ liệu thô','layers','iris'],clean:['Làm sạch','focus','cyan'],
+  model:['Mô hình','cube','orange'],serve:['Phục vụ','monitor','green'],control:['Điều phối','map','iris'],observe:['Quan sát','monitor','orange']
+};
 function miniFlow(project){
-  const nodes=project.nodes||[],ordered=[...nodes.filter(node=>!node.parentId),...nodes.filter(node=>node.parentId)];
-  const labels=[...new Set(ordered.map(node=>node.tech||node.label).filter(Boolean))].slice(0,3);
-  return labels.length?labels.map((label,index)=>`${index?'<span aria-hidden="true">→</span>':''}<span class="mini-node" title="${e(label)}">${e(label)}</span>`).join(''):'<span>Chưa mô hình hóa thành phần</span>';
+  const path=dataRoute(project);
+  if(!path.length)return `<div class="preview-empty">${icon('map',28)} Chưa có kết nối dữ liệu</div>`;
+  const fold=path.length>5;
+  const items=fold?[...path.slice(0,3),null,...path.slice(3,-1),path.at(-1)]:path;
+  return `<div class="preview-line">${items.map((n,i)=>{
+    if(!n)return `<span class="preview-gap ${path.length<=8?'compact-only':''}" title="${e(path.slice(3,-1).map(item=>item.label).join(' → '))}">+ ${path.length-4}</span>`;
+    const middle=fold&&i>3&&i<items.length-1;
+    if(middle&&path.length>8)return '';
+    const [stage,glyph,tone]=stages[n.stage]||['Thành phần','cube','iris'];
+    const title=groupTechnologies([n])[0]?.label||n.label;
+    const layer=n.label.match(/\b(bronze|silver|gold)\b/i)?.[0];
+    return `<span class="preview-item hue-${tone}${middle?' desktop-only':''}" title="${e(n.label)}"><span class="stage-symbol hue-${tone}">${icon(glyph,24)}</span>
+      <strong>${e(title)}</strong><small>${e(layer||stage)}</small></span>`;
+  }).join('')}</div>`;
+}
+function stat(glyph,tone,title,value,sub){
+  return `<section class="stat-tile hue-${tone}"><span class="stage-symbol hue-${tone}">${icon(glyph,20)}</span><div><span>${title}</span><strong>${value}</strong></div><small>${sub}</small></section>`;
 }
 
 /** Local portfolio views. Saved architecture and repo snapshots are not runtime health. */
@@ -22,18 +43,18 @@ export function mountPortfolio(container,projects,{onCreate,onSeed,onImport}={})
   const metrics=projects.map(projectMetrics),sum=key=>metrics.reduce((total,item)=>total+item[key],0);
   const linked=projects.filter(project=>project.repositoryPath||project.repositoryUrl).length;
   const snapshotted=projects.filter(project=>project.snapshot?.checkedAt).length;
-  const action=(id,label,callback,primary=false)=>callback?`<button id="${id}"${primary?' class="primary-button"':''}>${label}</button>`:'';
+  const action=(id,label,callback,primary=false)=>callback?`<button id="${id}"${primary?' class="primary-button"':'' }>${icon(primary?'plus':id==='portfolio-import'?'upload':'branch',16)} ${label}</button>`:'';
   container.innerHTML=`<section class="atlas-overview" aria-label="Tổng quan project">
-    <header class="page-heading"><div><div class="eyebrow">PROJECT WORKSPACE</div><h1>Các project, một góc nhìn.</h1><p>Từ câu hỏi nghiệp vụ đến kiến trúc, công nghệ và những kết nối giữa các pipeline.</p></div><div class="project-header-actions">${action('portfolio-seed','Liên kết laplaptech',onSeed)}${action('portfolio-import','Nhập JSON',onImport)}${action('portfolio-create','Tạo project +',onCreate,true)}</div></header>
-    <div class="overview-stats" aria-label="Thống kê mô hình đã lưu">
-      <div class="overview-stat"><span>PROJECT ĐÃ LƯU</span><strong>${projects.length}</strong><p>${projects.filter(project=>project.status==='active').length} đang phát triển · trạng thái tự quản lý</p></div>
-      <div class="overview-stat"><span>THÀNH PHẦN KIẾN TRÚC</span><strong>${sum('nodes')}</strong><p>${sum('edges')} kết nối trong project</p></div>
-      <div class="overview-stat"><span>REPO ĐÃ LIÊN KẾT</span><strong>${linked}</strong><p>${snapshotted} project có snapshot file</p></div>
-      <div class="overview-stat"><span>CHECKLIST HOÀN THÀNH</span><strong>${sum('completedTasks')}<small> / ${sum('tasks')}</small></strong><p>${sum('pendingTasks')} việc đang chờ cập nhật</p></div>
+    <header class="page-heading"><div><h1>Dự án của tôi</h1><p>Quản lý kiến trúc, kho mã và kết nối giữa các pipeline.</p></div><div class="project-header-actions">${action('portfolio-seed','Mẫu LapLapTech',onSeed)}${action('portfolio-import','Nhập JSON',onImport)}${action('portfolio-create','Tạo dự án',onCreate,true)}</div></header>
+    <div class="portfolio-metrics" aria-label="Thống kê mô hình đã lưu">
+      ${stat('projects','iris','Dự án',projects.length,projects.filter(p=>p.status==='active').length+' đang phát triển')}
+      ${stat('cube','blue','Thành phần',sum('nodes'),sum('edges')+' kết nối kiến trúc')}
+      ${stat('branch','green','Kho mã đã liên kết',linked,snapshotted+' dự án đã quét kho mã')}
+      ${stat('map','orange','Liên kết dự án',graph.edges.length,graph.nodes.length+' dự án trong workspace')}
     </div>
-    <div class="overview-toolbar"><label class="sr-only" for="portfolio-search">Tìm project hoặc công nghệ</label><input id="portfolio-search" type="search" placeholder="Tìm tên project, câu hỏi, công nghệ…" autocomplete="off"><label class="sr-only" for="portfolio-status">Trạng thái mô hình</label><select id="portfolio-status"><option value="all">Mọi trạng thái</option>${Object.entries(statuses).map(([value,label])=>`<option value="${value}">${label}</option>`).join('')}</select><div class="segmented" role="group" aria-label="Cách xem project">${Object.entries(views).map(([view,label])=>`<button data-portfolio-view="${view}" aria-pressed="${view===state.view}">${label}</button>`).join('')}</div></div>
+    <div class="overview-toolbar"><label class="sr-only" for="portfolio-search">Tìm dự án hoặc công nghệ</label><label class="portfolio-search-box">${icon('search',17)}<input id="portfolio-search" type="search" placeholder="Tìm dự án, câu hỏi, công nghệ…" autocomplete="off"></label><label class="sr-only" for="portfolio-status">Trạng thái mô hình</label><select id="portfolio-status"><option value="all">Mọi trạng thái</option>${Object.entries(statuses).map(([value,label])=>`<option value="${value}">${label}</option>`).join('')}</select><div class="switch" role="group" aria-label="Cách xem dự án">${Object.entries(views).map(([view,label])=>`<button data-portfolio-view="${view}" aria-pressed="${view===state.view}">${icon(({cards:'grid',table:'list',workflow:'map'})[view],16)}${label}</button>`).join('')}</div></div>
     <div class="portfolio-result-count" role="status" aria-live="polite"></div><div class="portfolio-content"></div>
-    <p class="portfolio-source-note">Trạng thái và checklist thuộc mô hình đã lưu. Snapshot chỉ phản ánh file trong repo tại thời điểm quét.</p>
+    <p class="portfolio-source-note">Sơ đồ trích một nhánh từ mô hình đã lưu. Mở kiến trúc để xem các nhánh và kết nối còn lại.</p>
   </section>`;
   for(const [id,callback] of [['portfolio-create',onCreate],['portfolio-seed',onSeed],['portfolio-import',onImport]]){
     const button=container.querySelector(`#${id}`);if(button)button.onclick=()=>callback();
@@ -49,7 +70,18 @@ export function mountPortfolio(container,projects,{onCreate,onSeed,onImport}={})
   function cards(visible){
     return `<div class="project-grid">${visible.map(project=>{
       const metric=projectMetrics(project);
-      return `<a class="project-tile" href="${e(projectHref(project.id))}"><div class="project-tile-header"><span class="project-avatar">${componentIcon('model')}</span><div>${badge(project)}<h2>${e(project.name)}</h2><small>${metric.nodes} thành phần · ${metric.technologies} công nghệ · ${metric.completedTasks}/${metric.tasks} việc</small></div></div><p>${e(project.question||project.description||'Bắt đầu từ câu hỏi nghiệp vụ, xác định grain và các stage của pipeline.')}</p><div class="project-mini-flow" aria-label="Một số thành phần công nghệ">${miniFlow(project)}</div><div class="project-tile-footer"><span>Model đã lưu<br><time>${e(date(project.updatedAt))}</time></span><span>Snapshot repo<br><time>${project.snapshot?.checkedAt?e(date(project.snapshot.checkedAt)):'Chưa quét'}</time></span><span class="project-open" aria-hidden="true">Mở project ↗</span></div></a>`;
+      const href=e(projectHref(project.id)),snapshot=project.snapshot?.checkedAt;
+      return `<article class="project-entry">
+        <header><span class="stage-symbol hue-iris">${icon('projects',23)}</span>
+          <div><h2><a href="${href}">${e(project.name)}</a></h2>
+          <small>${metric.nodes} thành phần · ${metric.technologies} công nghệ · ${metric.edges} kết nối</small></div>${badge(project)}</header>
+        <a href="${href}&view=architecture" class="preview-surface" aria-label="Mở kiến trúc ${e(project.name)}">
+          <div><span>${icon('map',15)} Nhánh dữ liệu</span><span>Xem kiến trúc ${icon('arrow',15)}</span></div>${miniFlow(project)}</a>
+        <p>${e(project.question||project.description||'Chưa có câu hỏi nghiệp vụ.')}</p>
+        <footer><span title="Lần lưu mô hình">${icon('clock',15)} ${e(date(project.updatedAt))}</span>
+          <a href="${href}&view=tracking" title="${snapshot?e(date(snapshot)):'Chưa có bản quét'}">${icon('branch',15)} ${snapshot?'Đã quét kho mã':'Xem kho mã'}</a>
+          <a class="entry-link" href="${href}">Mở dự án ${icon('arrow',16)}</a></footer>
+        </article>`;
     }).join('')}</div>`;
   }
   function table(visible){
@@ -69,7 +101,7 @@ export function mountPortfolio(container,projects,{onCreate,onSeed,onImport}={})
   }
   function draw(){
     const visible=visibleProjects();
-    resultCount.textContent=`${visible.length} / ${projects.length} project${state.query||state.status!=='all'?' khớp bộ lọc':''}`;
+    resultCount.textContent=`${visible.length} / ${projects.length} dự án${state.query||state.status!=='all'?' khớp bộ lọc':''}`;
     container.querySelectorAll('[data-portfolio-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.portfolioView===state.view)));
     content.innerHTML=visible.length?({cards,table,workflow}[state.view])(visible):`<div class="empty-state"><h2>${projects.length?'Không tìm thấy project':'Bắt đầu với pipeline đầu tiên.'}</h2><p>${projects.length?'Thử tìm bằng tên công nghệ hoặc đổi trạng thái.':'Tạo mô hình từ câu hỏi nghiệp vụ, liên kết repo hiện có hoặc nhập một mô hình JSON.'}</p>${projects.length?'<button data-clear-filter>Xóa bộ lọc</button>':''}</div>`;
     content.querySelector('[data-clear-filter]')?.addEventListener('click',()=>{state.query='';state.status='all';container.querySelector('#portfolio-search').value='';container.querySelector('#portfolio-status').value='all';draw();container.querySelector('#portfolio-search').focus();});
