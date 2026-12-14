@@ -11,6 +11,7 @@ Trọng tâm là kiến trúc, concept, input/output và failure boundaries củ
 | --- | --- |
 | [00 · Focus question và insight](00_focus_question_and_insight.md) | Decision, phạm vi, giả thuyết và nhu cầu thông tin |
 | [01 · Metric, grain và contract](01_metrics_grain_contract.md) | Ý nghĩa số liệu, một dòng là gì, JOIN và time semantics |
+| [Ba tình huống kinh doanh](12_business_domains.md) | So sánh bán lẻ, thuê bao, giao vận và bằng chứng cần trước khi quyết định |
 | [02 · Architecture và stage I/O](02_elt_architecture_and_stage_io.md) | Source, E/L/T, publish, serving và control plane |
 | [03 · Extract, Load và raw](03_extract_load_raw.md) | Phạm vi đọc, raw fidelity, state, load boundary và replay |
 | [04 · Clean và standardize](04_clean_standardize.md) | Parse, normalize, dedup, current state và error policy |
