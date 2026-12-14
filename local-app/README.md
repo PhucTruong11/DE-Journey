@@ -1,14 +1,21 @@
 # DE Atlas · học và mô hình hóa pipeline trên máy
 
-Workspace local gọn nhẹ để học theo luồng ETL/ELT, khám phá công nghệ theo từng stage và mô hình hóa kiến trúc project cá nhân. Markdown trong repo làm nguồn nội dung; thư viện, reader Mermaid, nguồn và tiến độ đọc đều chạy offline trên máy.
+Workspace local gọn nhẹ để học theo luồng ETL/ELT, khám phá công nghệ theo từng stage và mô hình hóa kiến trúc project cá nhân. Markdown trong repo làm nguồn nội dung; thư viện, sơ đồ Mermaid và mục lục nguồn đều chạy offline trên máy.
 
 [Workspace project](http://127.0.0.1:4173/#projects) dùng để tạo và theo dõi mô hình pipeline thật, độc lập với bản đồ prerequisites khi học.
+
+## Học theo tình huống
+
+[Lộ trình DE](http://127.0.0.1:4173/#learn) mở mặc định. Bảy chặng 00–06 và năm nhánh dùng thứ tự đọc riêng, tách khỏi thứ tự chạy pipeline. Chọn bán lẻ, SaaS hoặc giao vận, nhấn từng bước hoặc phát lần lượt. Chuyển ELT/ETL để xem vị trí biến đổi. Bật **Thiếu dữ liệu** để xem kiểm định chặn báo cáo. Tất cả số liệu ở đây là giả lập trong trình duyệt.
+
+[Three.js](https://threejs.org/docs/pages/OrthographicCamera.html) dùng [Vector3.project](https://threejs.org/docs/pages/Vector3.html) để chiếu hình khối 3D lên SVG và chỉ nạp khi mở lộ trình. Thanh góc nhìn đổi camera. Mô phỏng dừng khi chuyển trang hoặc ẩn tab. Nếu module không tải được, các nút chọn bước vẫn dùng được. Ba nút Extract, Load và Transform chuyển thẳng tới bước tương ứng. Xem đầu vào, đầu ra và chọn Flow DE để mở đúng bước đó.
 
 ## Flow DE
 
 - [Flow DE](http://127.0.0.1:4173/#map) thay bản đồ prerequisites bằng quy trình có hướng. ELT đặt load raw trước clean/model; ETL đặt transform trước load target. Mỗi bước ghi vai trò và input/output; điều phối, metadata và vận hành là các bước bổ trợ.
-- Bắt đầu ở mức **Cá nhân / local**. Mức mở rộng bổ sung lựa chọn cloud warehouse/lake/streaming theo workload; không yêu cầu cài mọi công nghệ. Nhấp bước/tech để bung hoặc thu nhánh ngay trên canvas, giữ nguyên cha và các tech khác. Đường nét đứt **Phân cấp** mô tả cha–con, tách khỏi edges data/control/metadata.
-- **Tổng quan** hiện các bước và lựa chọn công nghệ; **Chi tiết · bung hết** mở mọi phân hệ và concept trong flow hiện tại. Có thể thu riêng từng nhánh, chọn node để xem tài liệu/nguồn và quay lại Tổng quan. Chế độ Chi tiết có canvas dài; dùng pan, Vừa ngang hoặc Đi tới công nghệ để định vị.
+- **Tổng quan** hiển thị toàn bộ chuỗi bước và các nhánh bổ trợ. Chọn một bước để xem công nghệ, phân hệ, khái niệm và tài liệu. Chọn **Mở trên canvas** để định vị lựa chọn trên đồ thị tương tác.
+- Bắt đầu ở mức **Cá nhân**. Mức mở rộng bổ sung lựa chọn cloud warehouse/lake/streaming theo workload; không yêu cầu cài mọi công nghệ. Nhấp bước/tech để bung hoặc thu nhánh ngay trên canvas, giữ nguyên cha và các tech khác. Đường nét đứt **Phân cấp** mô tả cha–con, tách khỏi edges data/control/metadata.
+- Trong **Canvas**, **Tổng quan** hiện các bước và lựa chọn công nghệ. **Chi tiết · bung hết** mở mọi phân hệ và concept trong flow hiện tại. Có thể thu riêng từng nhánh, chọn node để xem tài liệu/nguồn và quay lại Tổng quan. Chế độ Chi tiết có canvas dài; dùng pan, Vừa ngang hoặc Đi tới công nghệ để định vị.
 - Nhấp một lần bung/thu; **nhấp đúp hoặc Enter mở hồ sơ node** trong tab bên cạnh Canvas. Có thể giữ nhiều hồ sơ mở, chuyển tab hoặc đóng từng hồ sơ. Node có các mục **Tổng quan / Nội dung / Kết nối / Bằng chứng**; Nội dung hiển thị Markdown/Mermaid từ thư viện, không tự đọc source repo. Nút “Mở nội dung node” là lựa chọn tương đương cho touch. Danh sách tab giữ trong phiên xem, chưa lưu qua reload.
 - Chọn project để đối chiếu các thành phần theo công nghệ/stage trên model đã lưu, rồi mở kiến trúc và contract của project. Đối chiếu này không xác nhận service đang chạy.
 - Kéo ô để bố trí, kéo nền để pan; vẫn có con lăn, bàn phím, zoom, Vừa ngang và Danh sách. Scrollbar được ẩn. Vị trí và nhánh mở của Flow DE lưu browser-local; Tổng quan/Chi tiết đặt bố cục tự động mới, Xếp luồng bỏ vị trí kéo trong view. Bố cục v2 giữ lựa chọn ETL/ELT/local/scale của v1 và bố trí lại tọa độ để phù hợp canvas chung. Nhóm tech tổng hợp trong project di chuyển ở view, không đổi contract; node project thật được ghi khi bấm Lưu.
@@ -40,16 +47,16 @@ npm run build
 npm start
 ```
 
-Mở [http://127.0.0.1:4173](http://127.0.0.1:4173). Sau khi build, lần sau chỉ cần `npm start`; nhấn Ctrl+C trong terminal đó để dừng. Script [start-local.ps1](start-local.ps1) build lại nội dung nếu cần rồi chạy server. Port khác dùng biến `PORT` trong chính terminal khởi động; bookmark/progress theo browser origin nên đổi port có thể tạo vùng tiến độ riêng.
+Mở [http://127.0.0.1:4173](http://127.0.0.1:4173). Sau khi build, lần sau chỉ cần `npm start`; nhấn Ctrl+C trong terminal đó để dừng. Script [start-local.ps1](start-local.ps1) build lại nội dung nếu cần rồi chạy server. Port khác dùng biến `PORT` trong chính terminal khởi động; mỗi cổng có vùng lưu cài đặt trình duyệt riêng.
 
 ## Nhẹ ở runtime
 
 - HTML/CSS/vanilla JS; không React, Docker, database, Rust toolchain hay watcher ở runtime.
 - Server dùng Node standard library, chỉ bind `127.0.0.1`; phục vụ output `dist/` và API model local kiểm origin/header, giới hạn JSON, không expose nội dung repo/backups/environment files.
 - Markdown compiler và HTML sanitizer được bundle local. Mermaid được lazy-load lúc mở bài có sơ đồ; không gọi CDN/webfont/telemetry.
-- Tiến độ/theme lưu browser-local, không ghi ngược files học và không có tài khoản. Xóa browser storage sẽ mất tiến độ đó; đổi browser/profile không tự đồng bộ.
+- Atlas lưu giao diện và bố cục Flow DE trong trình duyệt. Thư viện không ghi lịch sử đọc. Đường dẫn cũ `#progress` chuyển về `#library`.
 - Model project lưu trên server local, còn sau khi xóa browser storage; sao lưu `.data/` hoặc xuất JSON. Thư mục này bị Git ignore, không được đưa vào nội dung build.
-- Đóng server không xóa tiến độ. Tài liệu nguồn official chỉ cần mạng khi bấm link ngoài.
+- Tài liệu nguồn chính thức chỉ cần mạng khi bấm link ngoài.
 
 ## Cập nhật nội dung và kiểm tra
 
@@ -59,10 +66,10 @@ Sửa các manual Markdown trong thư mục học rồi chạy `npm run build`, 
 
 ## Thao tác
 
-- Chọn node để xem role/prerequisites và mở bài. Đường nối là kiến thức nên học trước, không phải data traffic đang chạy.
-- Chọn “Toàn bộ nhánh” hoặc nhóm Lakehouse/Streaming/Quality/Ops. Dùng cuộn/kéo nền, +/−/vừa khung; chuyển Danh sách để đọc không cần canvas.
+- Chọn node để xem role/prerequisites và mở bài. Đường nối trong Flow DE mô tả quan hệ kiến trúc. Phần Đọc trước ở Lộ trình DE mô tả kiến thức tiên quyết.
+- Chọn nhánh ở Lộ trình DE hoặc mức triển khai ở Flow DE. Dùng cuộn/kéo nền, +/−/vừa khung; chuyển Danh sách để đọc không cần canvas.
 - Ctrl+K tìm toàn nội dung, có/không dấu. Back/Forward của browser giữ route từng bài.
-- “Đánh dấu đã đọc” là trạng thái người học tự chọn, không xác nhận thành thạo một công nghệ.
+- Thẻ dự án trích một nhánh theo cạnh dữ liệu, ưu tiên đường tới bước phục vụ. Số +N cho biết số bước được thu gọn. Mở kiến trúc để xem đầy đủ.
 
 Nguồn dependencies: [Marked](https://marked.js.org/), [DOMPurify](https://github.com/cure53/DOMPurify), [Mermaid](https://mermaid.js.org/), [esbuild](https://esbuild.github.io/). Phiên bản cụ thể nằm trong package-lock; `npm ci` chỉ cần mạng khi dependencies chưa có.
 
