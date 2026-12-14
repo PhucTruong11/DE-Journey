@@ -105,7 +105,7 @@ const TECHS=[
   ['iceberg','Iceberg','iceberg',['iceberg']],['lakekeeper','Lakekeeper','lakekeeper',['lakekeeper']],['looker','Looker','looker',['looker','lookml']],
   ['gx','Great Expectations','gx',['great expectations']],['datahub','DataHub','lineage',['datahub']],['openlineage','OpenLineage','lineage',['openlineage']],
   ['grafana','Grafana','observe',['grafana']],['loki','Loki','observe',['loki']],['prometheus','Prometheus','observe',['prometheus']],
-  ['github-actions','GitHub Actions','cicd',['github actions']],['jenkins','Jenkins','cicd',['jenkins']],['duckdb','DuckDB','sql',['duckdb']],
+  ['github-actions','GitHub Actions','cicd',['github actions']],['jenkins','Jenkins','cicd',['jenkins']],['duckdb','DuckDB','duckdb',['duckdb']],
   ['streamlit','Streamlit','',['streamlit']],['plotly','Plotly','',['plotly']],['parquet','Parquet','formats',['parquet']],['json','JSON','formats',['json']],['csv','CSV','formats',['csv']],
 ];
 export function groupTechnologies(nodes){

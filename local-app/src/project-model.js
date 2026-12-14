@@ -2,7 +2,7 @@ export const modelForSave = ({snapshot,id,updatedAt,...model}) => model;
 
 export function technologyTopics(tech, topics) {
   const words=` ${String(tech).toLowerCase().replace(/([a-z])(?=\d)/g,'$1 ').replace(/[^a-z0-9]+/g,' ')} `;
-  const aliases={python:['python','pandas','sqlalchemy'],sql:['sql','postgresql','postgres'],airflow:['airflow','cosmos'],runtime:['docker','linux','git'],cicd:['github actions','jenkins','gitlab ci'],spark:['spark','pyspark'],lineage:['openlineage','datahub'],gx:['great expectations','gx'],observe:['grafana','loki','prometheus']};
+  const aliases={duckdb:['duckdb'],kafka:['kafka','redpanda'],cdc:['debezium','cdc'],python:['python','pandas','sqlalchemy'],sql:['sql','postgresql','postgres'],airflow:['airflow','cosmos'],runtime:['docker','linux','git'],cicd:['github actions','jenkins','gitlab ci'],spark:['spark','pyspark'],lineage:['openlineage','datahub'],gx:['great expectations','gx'],observe:['grafana','loki','prometheus']};
   const technologies=new Set(['dbt','trino','databricks','kafka','flink','feast','iceberg','lakekeeper','bigquery','redshift','clickhouse','looker',...Object.keys(aliases)]);
   return topics.filter(topic=>technologies.has(topic.id)&&(aliases[topic.id]||[topic.id]).some(alias=>words.includes(` ${alias} `)));
 }
