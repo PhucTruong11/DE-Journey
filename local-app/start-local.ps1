@@ -7,7 +7,7 @@
 $ErrorActionPreference = 'Stop'
 Push-Location $PSScriptRoot
 try {
-    if (-not (Test-Path -LiteralPath 'node_modules/esbuild')) {
+    if (-not (Test-Path -LiteralPath 'node_modules/esbuild') -or -not (Test-Path -LiteralPath 'node_modules/three')) {
         throw 'Chưa có dependencies. Chạy npm ci trong local-app trước.'
     }
 

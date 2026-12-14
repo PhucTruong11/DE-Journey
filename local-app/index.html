@@ -9,30 +9,32 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/workspace.css">
+  <link rel="stylesheet" href="/assets/learn.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Đến nội dung chính</a>
   <aside class="sidebar" id="sidebar" aria-label="Điều hướng chính">
-    <a class="brand" href="#map"><span class="brand-symbol" aria-hidden="true">⌘</span><span>DE ATLAS<small>YOUR DATA JOURNEY</small></span></a>
-    <div class="workspace"><span class="workspace-dot"></span><span>Data Engineering workspace<small>Local · cá nhân</small></span></div>
-    <p class="nav-label">KHÁM PHÁ</p>
-    <nav>
-      <a href="#projects" data-nav="projects"><span aria-hidden="true">▧</span>Workspace project</a>
-      <a href="#map" data-nav="map"><span aria-hidden="true">◇</span>Flow DE<span class="nav-count" id="topic-count">—</span></a>
-      <a href="#library" data-nav="library"><span aria-hidden="true">▤</span>Thư viện kiến thức</a>
-      <a href="#progress" data-nav="progress"><span aria-hidden="true">◷</span>Tiến độ của bạn</a>
-      <a href="#sources" data-nav="sources"><span aria-hidden="true">↗</span>Nguồn chính thức</a>
-    </nav>
-    <p class="nav-label path-label">ĐI THEO LUỒNG</p>
-    <div id="stage-nav" class="stage-nav"></div>
-    <div class="sidebar-bottom"><div class="local-badge"><span class="workspace-dot"></span>Nội dung lưu trên máy</div><button id="theme" class="theme-button" type="button">◐ <span>Đổi giao diện</span></button><p>Học cơ chế. Hiểu quyết định.</p></div>
+    <a class="brand" href="#learn" aria-label="DE Atlas"></a>
+    <button class="icon-button" id="drawer-close" aria-label="Đóng điều hướng" data-icon="close"></button>
+    <div class="nav-scroll">
+      <p class="nav-label">Tra cứu</p>
+      <nav id="study-nav" aria-label="Tra cứu"></nav>
+      <p class="nav-label">Không gian làm việc</p>
+      <nav id="work-nav" aria-label="Không gian làm việc"></nav>
+      <p class="nav-label path-label">Các bước ELT</p>
+      <div id="stage-nav" class="stage-nav"></div>
+    </div>
+    <div class="sidebar-bottom">
+      <div class="local-badge"><span class="workspace-dot"></span>Đang dùng bản local</div>
+    </div>
   </aside>
   <div class="app-shell">
     <header class="topbar">
-      <button id="menu" class="icon-button menu" aria-label="Mở điều hướng" aria-expanded="false" aria-controls="sidebar">☰</button>
-      <div class="breadcrumb">DE Atlas <span>/</span> <strong id="page-label">Flow DE</strong></div>
-      <button id="search-open" class="search-trigger"><span aria-hidden="true">⌕</span> Tìm concept, công nghệ, bài học… <kbd>Ctrl K</kbd></button>
-      <span class="offline-indicator"><i></i> LOCAL</span>
+      <button id="menu" class="icon-button" aria-label="Mở điều hướng" aria-expanded="false" aria-controls="sidebar"></button>
+      <a href="#learn" aria-label="DE Atlas" id="mobile-brand"></a>
+      <div class="breadcrumb"><span id="crumb">Tra cứu</span><span data-icon="right"></span><strong id="page-label">Lộ trình DE</strong></div>
+      <button id="search-open" class="search-trigger" aria-label="Tìm kiếm"><span data-icon="search"></span><span>Tìm tài liệu, công nghệ…</span><kbd>Ctrl K</kbd></button>
+      <button id="theme" class="icon-button" type="button" aria-label="Đổi giao diện"></button>
     </header>
     <main id="main" tabindex="-1"><div class="loading" role="status">Đang mở quy trình DE…</div></main>
     <footer class="app-footer"><span>DE Atlas <span class="muted">/</span> Từ câu hỏi đến dữ liệu đáng tin</span><span id="build-info">Markdown là nguồn nội dung gốc</span></footer>

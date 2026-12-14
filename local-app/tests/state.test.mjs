@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { escapeHtml, findDocuments, loadState, normalize, resolveLocal } from '../src/state.js';
+import { escapeHtml, findDocuments, loadState, persist, normalize, resolveLocal } from '../src/state.js';
 
 test('Vietnamese search ignores accents and ranks title matches ahead of body-only matches', () => {
   assert.equal(normalize('ĐẮK LẮK · dữ liệu'), 'dak lak · du lieu');
@@ -21,19 +21,13 @@ test('saved browser state tolerates malformed JSON, invalid shapes and unavailab
   const store = raw => ({ getItem: key => { assert.equal(key, 'de-atlas-state'); return raw; } });
   for (const raw of [null, '{broken', 'null', 'false', '42', '[]']) {
     const state = loadState(store(raw));
-    assert.deepEqual([...state.read], []);
-    assert.equal(state.last, '');
-    assert.equal(state.theme, 'dark');
+    assert.deepEqual(state,{theme:'dark'});
   }
-  const saved = loadState(store(JSON.stringify({ read: ['a.md', 7, null, 'a.md', 'b.md'], last: 'b.md', theme: 'light' })));
-  assert.deepEqual([...saved.read], ['a.md', 'b.md']);
-  assert.equal(saved.last, 'b.md');
-  assert.equal(saved.theme, 'light');
-  const invalid = loadState(store('{"read":{},"last":15,"theme":"invalid"}'));
-  assert.deepEqual([...invalid.read], []);
-  assert.equal(invalid.last, '');
-  assert.equal(invalid.theme, 'dark');
-  assert.deepEqual([...loadState({ getItem() { throw new Error('blocked'); } }).read], []);
+  assert.deepEqual(loadState(store('{"read":["a.md"],"last":"b.md","theme":"light"}')),{theme:'light'});
+  assert.deepEqual(loadState({getItem(){throw new Error('blocked');}}),{theme:'dark'});
+  let saved;
+  assert.ok(persist({theme:'light',read:['a.md'],last:'b.md'},{setItem(key,value){saved=JSON.parse(value);}}));
+  assert.deepEqual(saved,{theme:'light'});
 });
 
 test('document references resolve relative paths and Unicode fragments without accepting external schemes', () => {

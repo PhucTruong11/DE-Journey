@@ -1,18 +1,50 @@
+import {icon} from './icons.js';
 import { marked } from 'marked';
 import DOMPurify from 'dompurify';
-import { escapeHtml as e, resolveLocal, persist, toast } from './state.js';
+import { escapeHtml as e, resolveLocal, toast } from './state.js';
+
+function enableZoom(node,svg){
+  const button=document.createElement('button');
+  button.className='zoom-open';button.type='button';
+  button.innerHTML=icon('maximize',15)+' Phóng to';
+  node.before(button);
+  button.onclick=()=>{
+    const viewer=document.createElement('dialog');
+    viewer.className='diagram-zoom';
+    viewer.setAttribute('aria-label','Xem sơ đồ');
+    viewer.innerHTML=`<header><strong>Sơ đồ</strong><button aria-label="Thu nhỏ">−</button><output></output><button aria-label="Phóng lớn">+</button><button aria-label="Đóng sơ đồ">${icon('close',18)}</button></header>
+      <div tabindex="0" role="region" aria-label="Cuộn để xem toàn bộ sơ đồ"></div>`;
+    const [less,more,close]=viewer.querySelectorAll('button');
+    const area=viewer.querySelector('div');
+    const width=Math.max(100,svg.viewBox.baseVal.width||svg.clientWidth);
+    const height=node.clientHeight;
+    node.style.minHeight=height+'px';
+    node.parentElement.append(viewer);area.append(svg);viewer.showModal();
+    let scale=Math.min(1,Math.max(.5,area.clientWidth/width));
+    function zoom(delta){
+      scale=Math.min(3,Math.max(.25,scale+delta));
+      viewer.querySelector('output').textContent=Math.round(scale*100)+'%';
+      area.style.setProperty('--diagram-width',width*scale+'px');
+      less.disabled=scale<=.25;more.disabled=scale>=3;
+    }
+    less.onclick=()=>zoom(-.25);more.onclick=()=>zoom(.25);
+    close.onclick=()=>viewer.close();
+    viewer.onclose=()=>{node.append(svg);node.style.minHeight='';viewer.remove();};
+    zoom(0);
+  };
+}
 
 let readerVersion = 0, cleanupReader = null;
+export function closeReader(){readerVersion++;cleanupReader?.();cleanupReader=null;}
 export async function mountReader(container, doc, data, state, fragment = '') {
   cleanupReader?.();cleanupReader=null;
   const version = ++readerVersion;
-  state.last = doc.id; persist(state);
   const topic = data.topics.find(t => t.id === doc.topicId);
-  const siblings = data.documents.filter(d => d.topicId === doc.topicId).sort((a,b)=>(a.id.endsWith('README.md')?-1:0)-(b.id.endsWith('README.md')?-1:0)||a.id.localeCompare(b.id));
+  const siblings = topic ? data.documents.filter(d=>d.topicId) : [doc];
   const index = siblings.findIndex(d=>d.id===doc.id);
   const wordCount = doc.content.trim().split(/\s+/).filter(Boolean).length;
   const readMinutes = Math.max(1, Math.round(wordCount / 220));
-  container.innerHTML = `<div class="reader-toolbar"><a href="#library">← Thư viện kiến thức${topic ? ` / ${e(topic.title)}` : ''}</a><button id="mark-read" class="${state.read.has(doc.id) ? '' : 'primary-button'}" aria-pressed="${state.read.has(doc.id)}">${state.read.has(doc.id) ? '✓ Đã đọc · Bỏ đánh dấu' : 'Đánh dấu đã đọc'}</button></div><div class="reader-grid"><div class="reader-surface"><div class="doc-meta"><span>${e(doc.id)}</span><span class="doc-read-time">~${readMinutes} phút đọc</span></div><article class="markdown" id="article"></article><div class="reader-next">${index>0 ? `<a href="#doc=${encodeURIComponent(siblings[index-1].id)}">← ${e(siblings[index-1].title)}</a>` : '<span></span>'}${index>=0 && index<siblings.length-1 ? `<a href="#doc=${encodeURIComponent(siblings[index+1].id)}">${e(siblings[index+1].title)} →</a>` : ''}</div></div><aside class="toc" aria-label="Mục lục bài học"><h2>TRONG BÀI NÀY</h2><div id="toc-links"></div><p class="sources-note">Nguồn và ngày đối chiếu nằm trong bài. Đây là tài liệu học, không xác nhận services đã triển khai.</p></aside></div><button id="reader-top" class="back-to-top" type="button" hidden aria-label="Lên đầu bài">↑ Đầu trang</button>`;
+  container.innerHTML = `<div class="reader-toolbar"><a href="${topic?'#learn?topic='+topic.id:'#library'}">← ${topic?'Lộ trình':'Thư viện kiến thức'}${topic ? ` / ${e(topic.title)}` : ''}</a><a class="reader-library" href="#library">${icon('library',16)} Thư viện</a></div><div class="reader-grid"><div class="reader-surface"><div class="doc-meta"><span title="${e(doc.id)}">${topic?e(topic.title):'Tài liệu tham khảo'}</span><span class="doc-read-time">~${readMinutes} phút đọc</span></div><details class="mobile-toc" hidden><summary>Mục lục bài học</summary></details><article class="markdown" id="article"></article><div class="reader-next">${index>0 ? `<a href="#doc=${encodeURIComponent(siblings[index-1].id)}">← ${e(siblings[index-1].title)}</a>` : '<span></span>'}${index>=0 && index<siblings.length-1 ? `<a href="#doc=${encodeURIComponent(siblings[index+1].id)}">${e(siblings[index+1].title)} →</a>` : ''}</div></div><aside class="toc" aria-label="Mục lục bài học"><h2>TRONG BÀI NÀY</h2><div id="toc-links"></div><p class="sources-note">Nguồn và ngày đối chiếu nằm trong bài. Đây là tài liệu học, không xác nhận services đã triển khai.</p></aside></div><button id="reader-top" class="back-to-top" type="button" hidden aria-label="Lên đầu bài">↑ Đầu trang</button>`;
   const article = container.querySelector('#article');
   article.innerHTML = DOMPurify.sanitize(marked.parse(doc.content, { gfm:true, async:false }), { FORBID_TAGS:['style','form','input','button','iframe','object'], FORBID_ATTR:['style'] });
   article.querySelectorAll('table').forEach(table=>{ const scroll=document.createElement('div');scroll.className='table-scroll';scroll.tabIndex=0;scroll.setAttribute('role','region');scroll.setAttribute('aria-label','Bảng dữ liệu, cuộn ngang khi cần');table.replaceWith(scroll);scroll.append(table); });
@@ -26,6 +58,12 @@ export async function mountReader(container, doc, data, state, fragment = '') {
       container.querySelector('#toc-links').append(a);tocLinks.set(heading.id,a);headings.push(heading);
     }
   });
+  const menu=container.querySelector('.mobile-toc');
+  for(const heading of headings.filter(h=>h.tagName==='H2')){
+    const link=tocLinks.get(heading.id).cloneNode(true);
+    link.onclick=event=>{event.preventDefault();menu.open=false;heading.scrollIntoView({block:'start'});};
+    menu.append(link);menu.hidden=false;
+  }
   function setActiveToc(id){
     for(const [key,link] of tocLinks)link.classList.toggle('is-active',key===id);
   }
@@ -39,7 +77,7 @@ export async function mountReader(container, doc, data, state, fragment = '') {
     headings.forEach(h=>observer.observe(h));
   }
   const topButton = container.querySelector('#reader-top');
-  const onScroll = ()=>{ if(!container.isConnected){cleanupReader?.();cleanupReader=null;return;} if(topButton)topButton.hidden = window.scrollY < 480; };
+  const onScroll = ()=>{ if(!article.isConnected){cleanupReader?.();cleanupReader=null;return;} if(topButton)topButton.hidden = window.scrollY < 480; };
   if(topButton && typeof window !== 'undefined'){
     topButton.onclick = ()=>window.scrollTo({top:0,behavior:'smooth'});
     window.addEventListener('scroll', onScroll, {passive:true});
@@ -61,11 +99,6 @@ export async function mountReader(container, doc, data, state, fragment = '') {
     if(resolved && data.assets[resolved.path]){img.src=data.assets[resolved.path];img.loading='lazy';}
     else {const notice=document.createElement('p');notice.textContent=img.alt || 'Ảnh không có trong bản local.';img.replaceWith(notice);}
   });
-  container.querySelector('#mark-read').onclick=()=>{
-    state.read.has(doc.id)?state.read.delete(doc.id):state.read.add(doc.id);
-    if(!persist(state))toast('Trình duyệt không lưu được tiến độ. Phiên hiện tại vẫn dùng được.');
-    const button=container.querySelector('#mark-read');const done=state.read.has(doc.id);button.textContent=done?'✓ Đã đọc · Bỏ đánh dấu':'Đánh dấu đã đọc';button.className=done?'':'primary-button';button.setAttribute('aria-pressed',String(done));
-  };
   container.querySelectorAll('.markdown pre > code').forEach(code=>{
     if(code.classList.contains('language-mermaid')){
       const source=code.textContent;const wrap=document.createElement('div');wrap.className='mermaid-wrap';
@@ -149,6 +182,7 @@ export async function mountReader(container, doc, data, state, fragment = '') {
           await mermaid.run({nodes:[node]});
           const svg=node.querySelector('svg');
           if(svg){
+            enableZoom(node,svg);
             svg.querySelectorAll('[filter],[style*="filter"]').forEach(el=>{el.removeAttribute('filter');el.style.filter='none';});
             svg.querySelectorAll('.node rect').forEach(rect=>{if(!rect.getAttribute('rx')){rect.setAttribute('rx','8');rect.setAttribute('ry','8');}});
             svg.querySelectorAll('.cluster rect').forEach(rect=>{rect.setAttribute('rx','10');rect.setAttribute('ry','10');});
