@@ -154,6 +154,22 @@ Nếu refunds source xác nhận zero changes, metadata vẫn cần chứng minh
 Một consumer run có thể gộp nhiều events; idempotency theo batch/release contract bảo vệ tác động lặp.
 Asset graph cung cấp quan hệ dữ liệu giữa workflows; task graph cho biết các bước bên trong consumer được phép chạy thế nào.
 
+## Sự cố cụ thể khi retry qua nửa đêm
+
+Lô giao vận ngày D đã chốt danh sách kiện nhưng chỉ nhận một trong hai phân vùng quét. Lần chạy kế tiếp đi qua nửa đêm. Nếu task lấy ngày hiện tại để tìm file, nó có thể trộn danh sách D với lần quét D+1. Đóng gói ngày nghiệp vụ, timezone, danh sách partition mong đợi và ID snapshot thành một hợp đồng đầu vào. Dùng lại hợp đồng khi retry.
+
+```mermaid
+flowchart LR
+  A["Kỳ D và manifest kỳ vọng"] --> B{"Đủ hai phân vùng?"}
+  B -->|Chưa| C["Giữ release cũ và ghi partition thiếu"]
+  C --> D["Bổ sung đúng kỳ D"]
+  D --> B
+  B -->|Đủ| E["Tạo candidate riêng cho D"]
+  E --> F["Đối soát ba kiện rồi mới đổi release"]
+```
+
+Vòng lặp là quy trình phục hồi qua các lần thử. DAG của một lần chạy vẫn phải phi chu trình. Nếu sửa nguồn tạo manifest mới, ghi quan hệ thay thế và chạy lại mọi task phụ thuộc vào bản cũ. [Airflow best practices](https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html) và [case giao vận](../../../04_Data_Processing/00_ELT_Flow/manual/12_business_domains.md) giải thích thêm.
+
 ## Ranh giới hiểu đúng
 
 Một workflow đáng tin nối question → input versions → compute outcome → checks → published release.
