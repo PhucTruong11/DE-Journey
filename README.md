@@ -6,6 +6,10 @@ Mục tiêu: hiểu **dữ liệu phục vụ câu hỏi nào, đi qua stage nà
 
 **Workspace project:** [Mô hình hóa và theo dõi pipeline](http://127.0.0.1:4173/#projects). Tạo node/edge, ghi contract, xem tech stack, quản lý checklist và liên kết repo local để lấy snapshot file. Có mô hình LapLapTech đối chiếu source; model thiết kế tách khỏi runtime health. Nhánh platform gồm [BigQuery](02_Data_Storage/07_BigQuery/manual/README.md), [Redshift](02_Data_Storage/08_Redshift/manual/README.md), [ClickHouse](02_Data_Storage/09_ClickHouse/manual/README.md), [Databricks](04_Data_Processing/04_Databricks/manual/01_platform_flow_and_publication.md) và [Looker](05_System_Design_And_Ops/04_BI_And_Semantics/manual/README.md).
 
+## Bắt đầu từ một quyết định
+
+Mở [lộ trình tương tác](http://127.0.0.1:4173/#learn) hoặc đọc [ba domain](04_Data_Processing/00_ELT_Flow/manual/12_business_domains.md). Theo cùng một tình huống từ câu hỏi đến khi công bố kết quả. Thử nhánh thiếu dữ liệu để xem tại sao cần giữ bản trước. Khi đã hiểu luồng tối thiểu, dùng [bảng chọn stack](05_System_Design_And_Ops/manual/04_stack_decisions.md) và [ước tính tải, chi phí và SLO](05_System_Design_And_Ops/manual/03_design_review.md) để chọn nhánh.
+
 ## Thứ tự đọc chính
 
 | Bước | Nội dung | Điểm bắt đầu |
@@ -71,6 +75,10 @@ DE_Hub/README.md                    # Một lộ trình đọc duy nhất
   04_Data_Lakehouse/                # Table format, catalog, commit
   05_Iceberg/                      # Open table format và snapshot semantics
   06_Lakekeeper/                   # Iceberg REST catalog
+  07_BigQuery/                     # Warehouse và chi phí quét
+  08_Redshift/                     # MPP và nạp theo lô
+  09_ClickHouse/                   # OLAP serving
+  10_DuckDB/                       # SQL trên Parquet local
 03_Orchestration_And_Deployment/
   01_Airflow/                      # DAG/tasks, assets, scheduling, recovery
   02_Docker/
@@ -88,7 +96,8 @@ DE_Hub/README.md                    # Một lộ trình đọc duy nhất
   01_Data_Quality/                 # Great Expectations và quality gates
   02_Lineage_And_Catalog/           # OpenLineage, DataHub
   03_Observability/                # Loki, Grafana, metrics/logs
-local-app/                         # Web đọc roadmap local; progress trong browser
+  04_BI_And_Semantics/             # Looker và semantic layer
+local-app/                         # Thư viện DE và sơ đồ dự án local
 ```
 
 Mỗi topic giữ `manual/` cho tài liệu. Các lớp thư mục `elt/`, `roadmap/`, thư mục project rỗng và bản Git cũ đã được đưa ra khỏi cây học.

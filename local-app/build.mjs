@@ -20,6 +20,7 @@ for (const source of svgFiles) {
 }
 await writeFile(path.join(dist, 'content.json'), JSON.stringify({ ...content, assets, builtAt: new Date().toISOString() }));
 await Promise.all(['index.html', 'styles.css', 'workspace.css'].map(file => copyFile(path.join(appRoot, file), path.join(dist, file))));
+await copyFile(path.join(appRoot,'learn.css'),path.join(dist,'assets','learn.css'));
 const result = await build({
   entryPoints: [path.join(appRoot, 'src', 'app.js')],
   bundle: true,
@@ -36,4 +37,4 @@ const result = await build({
   logLevel: 'warning',
 });
 const bytes = Object.values(result.metafile.outputs).reduce((total, output) => total + output.bytes, 0);
-console.log(`Built ${content.documents.length} documents, ${topics.length} topics; JS assets ${(bytes / 1024).toFixed(0)} KiB (Mermaid loads on demand).`);
+console.log(`Built ${content.documents.length} documents, ${topics.length} topics; JS assets ${(bytes / 1024).toFixed(0)} KiB (Mermaid and Three.js load on demand).`);

@@ -3,6 +3,7 @@
 | Phần | Câu hỏi kiến trúc | Đọc |
 | --- | --- | --- |
 | JSON/CSV/Parquet | Payload/file biểu diễn dữ liệu thế nào, schema/types và pattern đọc ra sao? | [Formats](01_Data_Formats/manual/README.md) |
+| DuckDB | Chọn file theo manifest, đọc cột và công bố release trên laptop | [DuckDB](10_DuckDB/manual/README.md) |
 | Data lake / object storage | Raw nằm đâu, metadata/replay/retention/access được giữ thế nào? | [Data Lake](02_Data_Lake/manual/README.md) |
 | Warehouse/modeling | Target compute tổ chức facts/dimensions/marts để trả lời question ra sao? | [Warehouse](03_Data_Warehouse/manual/README.md) |
 | Lakehouse | Table metadata/commit/catalog kết hợp files và engines thế nào? | [Lakehouse](04_Data_Lakehouse/manual/README.md) |

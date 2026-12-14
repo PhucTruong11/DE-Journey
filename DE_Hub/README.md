@@ -2,11 +2,20 @@
 
 Đây là lộ trình chính duy nhất. Đọc theo **00 → 06**; trong mỗi mảng đi theo số chương. Tài liệu giải thích cơ chế, input/output, flow, cách dùng và case; không yêu cầu hoàn thành một kho bài tập hoặc học hết mọi API.
 
+[Học trên DE Atlas](http://127.0.0.1:4173/#learn) hoặc đọc trực tiếp bên dưới. Dùng [bảng tra theo lỗi của từng stack](../05_System_Design_And_Ops/manual/04_stack_decisions.md) để chọn bài đi sâu. Ba tình huống đi xuyên lộ trình đều dùng dữ liệu giả lập.
+
+| Domain | Kết quả cần giải thích | Điều kiện giữ bản trước |
+| --- | --- | --- |
+| Bán lẻ | Cùng ngày bán, sau hoàn tiền tổng còn 210.000 VND | Thiếu một line so với manifest |
+| SaaS | Hai trong ba tài khoản còn trả phí dù số cuối kỳ vẫn là ba | Thiếu tập tài khoản ở mốc cuối |
+| Giao vận | Chỉ một trong ba kiện đến hạn giao đúng giờ | Thiếu phân vùng quét |
+
 ## 00 · Có ngữ cảnh trước khi chọn tech
 
 1. [Focus question và insight](../04_Data_Processing/00_ELT_Flow/manual/00_focus_question_and_insight.md): ai quyết định gì, thông tin cần tìm và điều chưa biết.
 2. [Metric, grain và contract](../04_Data_Processing/00_ELT_Flow/manual/01_metrics_grain_contract.md): thế nào là đúng; một row đại diện gì; keys/time/currency/scope.
-3. [Architecture và stage I/O](../04_Data_Processing/00_ELT_Flow/manual/02_elt_architecture_and_stage_io.md): source → extract/load raw → clean/model → gate/publish → serving.
+3. [Ba domain](../04_Data_Processing/00_ELT_Flow/manual/12_business_domains.md) để so transaction, periodic snapshot và accumulating snapshot.
+4. [Architecture và stage I/O](../04_Data_Processing/00_ELT_Flow/manual/02_elt_architecture_and_stage_io.md): source → extract/load raw → clean/model → gate/publish → serving.
 
 Mốc hiểu: giải thích được vì sao cần raw, clean/model khác nhau ở đâu và decision nào hệ thống phục vụ. Insight kết luận cần evidence; trước đó chỉ chốt question/hypothesis/insight cần tìm.
 
@@ -41,6 +50,8 @@ Nếu nguồn là website, đọc [02 · Crawling/source collection](../01_Found
 Đọc kèm [warehouse modeling](../02_Data_Storage/03_Data_Warehouse/manual/01_modeling_for_questions.md). Các ví dụ ghi rõ dialect/assumptions; không suy ra mọi engine có cùng casts, isolation hoặc transactional DDL.
 
 Trước modeling, đọc [cleaning/schema evolution case](../04_Data_Processing/00_ELT_Flow/manual/11_cleaning_and_schema_evolution_case.md): input string/date/unit đổi, field/value swap, latest version lỗi và scope bị hold tác động trực tiếp tới số liệu cuối.
+
+Đối chiếu cách đọc [DuckDB và Parquet](../02_Data_Storage/10_DuckDB/manual/README.md) với PostgreSQL khi cần chạy trên laptop.
 
 ## 03 · dbt: quản lý transformation project
 
@@ -91,6 +102,8 @@ Sau SQL/storage và phần compute cốt lõi, đọc [Trino](../04_Data_Process
 - [Ingest → freshness → build → reconcile → publish](../04_Data_Processing/00_ELT_Flow/manual/10_ingest_to_publish_case.md): đi qua từng stage bằng case sales/refund, source/ref, materialization, gate và failure/recovery cụ thể.
 
 Mốc hiểu: lần theo một record tới metric cuối, chỉ ra nguyên nhân có thể thiếu/nhân data tại mỗi boundary và biết metadata nào dùng để điều tra. Phân biệt evidence đã biết, hypothesis và hành động cần đo tiếp.
+
+Chốt kiến trúc bằng [ước lượng dung lượng, chi phí, SLO và recovery](../05_System_Design_And_Ops/manual/03_design_review.md). Nếu nguồn chỉ trả trạng thái hiện tại, đọc Kafka rồi xem [CDC từ snapshot tới replay](../04_Data_Processing/03_Kafka/manual/01_cdc_and_replay.md).
 
 ## Nhánh mở rộng · chọn theo requirement
 

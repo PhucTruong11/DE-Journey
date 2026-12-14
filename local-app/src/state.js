@@ -4,12 +4,15 @@ export function loadState(storage) {
   try {
     storage ??= localStorage;
     const value = JSON.parse(storage.getItem('de-atlas-state') || '{}');
-    return { read: new Set(Array.isArray(value.read) ? value.read.filter(id => typeof id === 'string') : []), last: typeof value.last === 'string' ? value.last : '', theme: value.theme === 'light' ? 'light' : 'dark' };
-  } catch { return { read: new Set(), last: '', theme: 'dark' }; }
+    return {theme:value?.theme==='light'?'light':'dark'};
+  } catch { return {theme:'dark'}; }
 }
-export function persist(state) {
-  try { localStorage.setItem('de-atlas-state', JSON.stringify({ read: [...state.read], last: state.last, theme: state.theme })); return true; }
-  catch { return false; }
+export function persist(state,storage) {
+  try {
+    storage??=localStorage;
+    storage.setItem('de-atlas-state',JSON.stringify({theme:state.theme}));
+    return true;
+  }catch{return false;}
 }
 export function resolveLocal(documentId, href) {
   try {

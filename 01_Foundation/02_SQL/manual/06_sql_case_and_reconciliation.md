@@ -135,6 +135,31 @@ Một statement SELECT trên cùng PostgreSQL snapshot tránh việc từng CTE 
 
 Trước serving, gate kiểm tra candidate với đúng metric/input scope rồi công bố release theo transaction/pointer mechanism phù hợp target. Không mặc định nhiều model tables được thay lần lượt là atomic với consumer; đọc [state/publish](04_modeling_and_state.md).
 
+## Đổi domain sang SaaS để kiểm mẫu số
+
+[Case thuê bao](../../../04_Data_Processing/00_ELT_Flow/manual/12_business_domains.md) dùng tập tài khoản đang trả phí ở hai mốc. SQL PostgreSQL dưới đây giả định đã giải quyết hiệu lực và quyền truy cập theo tenant. Bốn dòng đầu kỳ gồm hai gói của A. Chỉ nối các tập đã quy về account.
+
+```sql
+WITH opening(account_id) AS (
+  VALUES ('A'), ('A'), ('B'), ('C')
+), closing(account_id) AS (
+  VALUES ('A'), ('C'), ('D')
+), base AS (
+  SELECT DISTINCT account_id FROM opening
+), retained AS (
+  SELECT account_id FROM base
+  INTERSECT
+  SELECT account_id FROM closing
+)
+SELECT COUNT(*) AS cohort_size,
+       COUNT(r.account_id) AS kept,
+       ROUND(100.0 * COUNT(r.account_id) / NULLIF(COUNT(*), 0), 1) AS pct
+FROM base AS b
+LEFT JOIN retained AS r USING (account_id)
+```
+
+Kết quả kỳ vọng là 3, 2, 66.7. Với nhiều tenant, đưa tenant vào cả hai tập và khóa nối. Nếu cần tỷ lệ trung bình theo vùng, cộng số kept và cohort_size của các nhóm rời nhau trước khi chia. Kiểm tra khác biệt về quy mô cohort trước khi so xu hướng.
+
 ## Điều kiện hiểu đủ
 
 Bạn giải thích được từng CTE có grain gì, vì sao aggregate refunds/payments riêng, O104 được giữ bằng rule nào và các delta không chứng minh điều gì. Khi đổi metric sang refund theo ngày hoàn tiền, phải đổi time basis/model/mart và nguồn timestamp, không chỉ đổi tên output column.

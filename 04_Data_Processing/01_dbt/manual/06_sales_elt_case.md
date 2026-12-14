@@ -183,6 +183,12 @@ dbt khai báo SQL model graph; target engine như DuckDB/warehouse/Spark SQL th�
 Airflow điều phối dependencies giữa ingestion, transformation, gates và publish.
 Đọc [Airflow ELT case](../../../03_Orchestration_And_Deployment/01_Airflow/manual/05_elt_case.md) để xem task contracts.
 
+## Phân biệt test logic và kiểm độ phủ trên case giao vận
+
+Giả sử mart tỷ lệ đúng hẹn đổi từ INNER JOIN thành LEFT JOIN để giữ kiện chưa giao. [Ba kiện P1–P3](../../00_ELT_Flow/manual/12_business_domains.md) cho một trường hợp kiểm logic cố định. Kỳ vọng mẫu bằng 3, tử bằng 1. Thêm lần quét trùng P1 vẫn phải cho kết quả như cũ. Kiểm riêng mỗi kiện chỉ có một dòng sau transform.
+
+Để kiểm dữ liệu thật, so tập khóa kiện đến hạn của nguồn đã chốt với tập khóa của fact trước khi aggregate. Một data test trả lại khóa thiếu hoặc thừa phải chặn candidate. Kiểm missing partition ở manifest riêng vì khi nguồn thiếu, cả hai tập khóa lấy từ cùng nguồn sai có thể vẫn khớp. Lưu ID của bộ input cùng kết quả test rồi mới phát hành. Xem [dbt data tests](https://docs.getdbt.com/docs/build/data-tests).
+
 ## Ranh giới hiểu đúng
 
 Model names phải nối được với grain và input/output; không chỉ là các thư mục staging/core/marts.

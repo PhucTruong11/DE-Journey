@@ -91,6 +91,12 @@ Thêm refund 5000 cho L2 thì sales vẫn 330000, tổng refunds thành 35000, n
 - Với lakehouse/team đã dùng Databricks/Spark, hiểu runtime/table/governance boundary giúp thiết kế thay đổi đúng.
 - Với event use case, thêm Kafka/state/checkpoint theo requirement; không biến sales batch thành streaming chỉ vì có Spark.
 
+## Đọc bằng chứng trước khi tăng tài nguyên
+
+Giả sử stage join có 100 task, 99 task mất 4 giây còn một task mất 160 giây. So lượng shuffle read và spill của task chậm với trung vị. Nếu một khóa chiếm phần lớn dữ liệu, tăng số partition vẫn có thể dồn cùng khóa vào một task. Kiểm xem đó là khách thật hay mã unknown do parse lỗi. Với unknown, tách ra theo policy thay vì tạo một nhóm giả khổng lồ. Với dữ liệu thật, cân nhắc gom về grain cần dùng trước khi nối, chỉ khi vẫn giữ đúng các chiều phân tích.
+
+Sau thay đổi, đo lại trên cùng snapshot. So cả tổng VND, số line, số refund và nhóm ngày × kênh. Job nhanh hơn mà làm biến mất line không khớp vẫn phải dừng ở gate. Xem [Spark SQL performance tuning](https://spark.apache.org/docs/latest/sql-performance-tuning.html) về adaptive execution và skew join, đối chiếu 14/12/2026.
+
 ## Đủ hiểu khi
 
 Bạn giải thích được cùng metric chạy qua các engine vẫn cần cùng grain/time/business contract, chỉ đúng chỗ Spark đọc/compute/write và phân biệt optimization với sửa tính đúng.

@@ -29,7 +29,7 @@ Ví dụ chỉ để hiểu các loại bằng chứng:
 ```bash
 pwd
 ls -lh /data/raw
-ps -eo pid,etime,rss,args
+ps -eo pid,etime,rss,comm
 ```
 
 Các lệnh minh họa không xác nhận file đã ghi xong, batch đủ dữ liệu hoặc business totals đúng. Cần manifest/commit marker/load protocol của pipeline.
@@ -40,7 +40,13 @@ Các lệnh minh họa không xác nhận file đã ghi xong, batch đủ dữ l
 - Exit code 0 chỉ cho biết command thành công theo chương trình; vẫn cần quality/freshness checks.
 - Thiếu disk, quyền ghi hoặc memory limit có thể làm load dở; reader phải biết khi nào output được công bố.
 - Cron/scheduler kích hoạt công việc; không tự đảm bảo idempotency, source completeness hoặc retry an toàn.
-- Restart container không đảm bảo dữ liệu trong writable layer còn; persistence cần volume hoặc storage phù hợp.
+- Khi xóa và tạo lại container, writable layer cũ mất theo container. Phân biệt với dừng và khởi động lại chính container đó. Dùng storage có vòng đời phù hợp cho input cần replay.
+
+## Khi worker thứ hai không thấy file raw
+
+Task A báo thành công và ghi vào đường dẫn nội bộ. Task B trên worker khác nhận đúng chuỗi đường dẫn nhưng không thấy file. So sánh nơi mount, quyền của danh tính chạy task, mã lô và kích thước ghi nhận trên hai worker. Nếu storage chỉ thuộc A, gửi URI của object đã commit và checksum cho B. Không đưa cả payload hoặc token lên log. Theo dõi đỉnh bộ nhớ cùng giới hạn của container khi xét lỗi thiếu RAM.
+
+Tham khảo 14/12/2026 theo [Linux proc filesystem](https://www.kernel.org/doc/html/latest/filesystems/proc.html) và [Docker storage](https://docs.docker.com/engine/storage/).
 
 ## Đủ hiểu khi
 

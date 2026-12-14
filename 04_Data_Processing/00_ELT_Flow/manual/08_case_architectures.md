@@ -3,6 +3,8 @@
 Các case dưới đây là **ví dụ thiết kế** để nối question, metric, grain, stage I/O và công nghệ.
 Chúng mô tả architecture tham chiếu; không đại diện một deployment đã chạy hoặc một bộ công nghệ bắt buộc.
 
+Đọc [ba domain và phép đối soát](12_business_domains.md) trước khi chọn kiến trúc. Thứ tự xác định quy trình, grain, dimensions và facts dựa trên [Kimball](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/four-4-step-design-process/), đối chiếu 14/12/2026.
+
 ## Case A · Sales/refund trên batch ELT
 
 | Thành phần | Thiết kế |

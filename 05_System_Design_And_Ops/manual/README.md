@@ -2,6 +2,8 @@
 
 Mục tiêu là ghép đúng trách nhiệm từ focus question đến dữ liệu phục vụ quyết định. Học các ranh giới, input/output, failure paths và trade-offs; không cần học toàn bộ application architecture, mọi cloud service hoặc MLOps để bắt đầu.
 
+Khi đã hiểu ba mặt bên dưới, dùng [bản thiết kế có số liệu](03_design_review.md) và [bảng tra theo lỗi](04_stack_decisions.md) để quyết định có cần mở rộng. Đối chiếu 14/12/2026 với [Google SRE về SLO](https://sre.google/workbook/implementing-slos/) để chọn mục tiêu có thể kiểm chứng từ phía người dùng.
+
 ## Ba mặt phải vẽ rõ
 
 | Mặt | Trách nhiệm | Ví dụ |

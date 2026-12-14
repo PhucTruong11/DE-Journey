@@ -1,5 +1,7 @@
 # API & networking cho ingestion DE
 
+Khi đánh giá một nguồn, tách thành công của HTTP khỏi độ phủ của tập dữ liệu. [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html) mô tả ngữ nghĩa HTTP. Quy tắc cursor, ngày chốt và dấu kết thúc phải lấy từ hợp đồng từng nguồn. Đối chiếu 14/12/2026.
+
 Học API/networking để biết dữ liệu đi từ hệ thống nguồn về raw bằng đường nào, thất bại ở đâu và có thể lấy thiếu/trùng ra sao. Mức cần học là đọc được source contract và thiết kế extractor có giới hạn tải.
 
 ## Thứ tự đọc

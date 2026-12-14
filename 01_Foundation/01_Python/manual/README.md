@@ -1,4 +1,6 @@
-# Python cho Data Engineering: đọc theo 01 → 04
+# Python cho Data Engineering · đọc theo 01 → 04
+
+Theo dõi một trang dữ liệu từ lúc nhận đến lúc được xác nhận đã lưu. Khi cần kiểm tra cách parse, xem [Python JSON](https://docs.python.org/3/library/json.html) và [Python CSV](https://docs.python.org/3/library/csv.html), đối chiếu 14/12/2026.
 
 Python nối source với raw, kiểm soát I/O và trạng thái ingestion. Hướng ELT ưu tiên clean/model bằng target compute sau load; Python vẫn cần đủ kiến thức để vận chuyển dữ liệu đúng, giữ ngữ cảnh và phục hồi khi lỗi.
 
