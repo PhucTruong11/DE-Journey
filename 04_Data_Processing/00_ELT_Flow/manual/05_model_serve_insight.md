@@ -102,3 +102,5 @@ Một pipeline có thể cung cấp dữ liệu đáng tin cho phân tích nhưn
 Grain, additive behavior và history policy quyết định model trước tên công nghệ.
 Metric version và release context phải giữ đủ để phân biệt đổi input với đổi định nghĩa.
 Tiếp: [06 · Metadata, quality và operations](06_metadata_quality_operations.md).
+
+[Áp dụng vào cây KPI](../../../00_Business_And_Insight/manual/03_metric_tree_and_unit_economics.md) · [Đưa chỉ số lên BI](../../../05_System_Design_And_Ops/04_BI_And_Semantics/manual/01_dashboard_and_decisions.md).
