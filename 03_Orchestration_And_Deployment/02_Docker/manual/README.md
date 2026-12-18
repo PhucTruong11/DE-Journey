@@ -53,3 +53,5 @@ Lần chạy lại cùng image chưa bảo đảm cùng input hoặc output: sou
 Bạn phân biệt image, process và dữ liệu persistent; giải thích container dừng thì cái gì mất/còn, endpoint nào dùng và output được chuyển cho downstream thế nào. Docker không thay storage, scheduler hoặc data contract.
 
 Nguồn công nghệ được đối chiếu ngày **26/10/2026**; cấu hình cụ thể phụ thuộc runtime triển khai.
+
+[Cách quản lý thay đổi trong CI/CD](../../03_CI_CD/manual/README.md) · [Điều phối và triển khai](../../README.md).
