@@ -41,15 +41,17 @@ FeatureView là definition của nhóm time-series features, không thay engine 
 
 Training row có entity + prediction/label reference time. Historical retrieval chọn feature phù hợp trước reference time và trong TTL/time policy; không JOIN mọi label với giá trị latest hôm nay.
 
-| Record | Feature event time | Available/created time | Row dự đoán lúc10:00 có được dùng? |
+| Record | Feature event time | Available/created time | Row dự đoán lúc 10:00 có được dùng? |
 | --- | --- | --- | --- |
 | F1 | 09:55 | 09:56 | Có nếu feature/TTL/scope hợp lệ |
-| F2 correction | 09:55 | 10:20 | Không nếu mô phỏng thông tin thật sự sẵn có lúc10:00 |
+| F2 correction | 09:55 | 10:20 | Không nếu mô phỏng thông tin thật sự sẵn có lúc 10:00 |
 | F3 | 10:05 | 10:06 | Không: event time ở tương lai |
 
 Chỉ condition feature event_time ≤ prediction_time vẫn có thể để F2 lọt vào nếu history đã restate. Availability/created timestamp phải được giữ và áp dụng đúng retrieval behavior của version/backend; cần chứng minh timestamp phản ánh khi feature thực sự dùng được. [Point-in-time joins](https://docs.feast.dev/getting-started/concepts/point-in-time-joins).
 
 Feast không tự loại future leakage do label definition, rolling window, source corrections hoặc train/test split sai. TTL giới hạn độ cũ theo historical row time semantics; không tự chứng minh freshness online hoặc business eligibility.
+
+Xem [ví dụ SQL với bản sửa đến muộn, TTL và khóa shop](../../../06_AI_ML_For_DE/manual/03_features_labels_and_time.md) và [cách ghép phiên bản feature với model khi phục vụ](../../../06_AI_ML_For_DE/manual/05_serving_and_mlops.md).
 
 ## 4. Materialization và online freshness
 
@@ -63,7 +65,7 @@ Feast không tự loại future leakage do label definition, rolling window, sou
 
 `apply`/definition registration không tự có nghĩa offline data đã được tính hoặc online state đã cập nhật. Materialization có scope/time range và backend semantics riêng; đọc [data ingestion/materialization](https://docs.feast.dev/getting-started/concepts/data-ingestion).
 
-Một online value tồn tại nhưng quá cũ cần policy reject/fallback/default có nghĩa; không mặc định fill0. Một entity không tìm thấy khác entity có feature bằng0. Nên đo feature age/coverage cạnh API latency.
+Một online value tồn tại nhưng quá cũ cần policy reject/fallback/default có nghĩa; không mặc định điền 0. Một entity không tìm thấy khác entity có feature bằng 0. Nên đo feature age/coverage cạnh API latency.
 
 ## 5. Case: fraud model dùng customer activity
 
