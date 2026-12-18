@@ -60,6 +60,8 @@ Thiết kế minh họa: mart đạt tests/reconcile → cập nhật release/ba
 
 Node Looker là **consumer / semantic serving**, edge dữ liệu/query từ mart; edge điều khiển freshness từ release marker; link evidence tới LookML files hoặc tài liệu metric. Trạng thái “model đã khai báo” khác “query chạy thành công” và “số liệu đạt reconciliation”. Không tự gắn Looker vào project chỉ vì có một file CSV hoặc dashboard khác.
 
-Đọc trước: [focus question](../../../04_Data_Processing/00_ELT_Flow/manual/00_focus_question_and_insight.md), [modeling](../../../02_Data_Storage/03_Data_Warehouse/manual/01_modeling_for_questions.md), [publication](../../../04_Data_Processing/00_ELT_Flow/manual/10_ingest_to_publish_case.md). Warehouse có thể là [BigQuery](../../../02_Data_Storage/07_BigQuery/manual/README.md), [Redshift](../../../02_Data_Storage/08_Redshift/manual/README.md) hoặc hệ được connection hỗ trợ; không bắt buộc chỉ dùng Google Cloud.
+Đọc trước: [focus question](../../../00_Business_And_Insight/manual/00_focus_question_and_insight.md), [modeling](../../../02_Data_Storage/03_Data_Warehouse/manual/01_modeling_for_questions.md), [publication](../../../04_Data_Processing/00_ELT_Flow/manual/10_ingest_to_publish_case.md). Warehouse có thể là [BigQuery](../../../02_Data_Storage/07_BigQuery/manual/README.md), [Redshift](../../../02_Data_Storage/08_Redshift/manual/README.md) hoặc hệ được connection hỗ trợ; không bắt buộc chỉ dùng Google Cloud.
 
 Nguồn chính thức đối chiếu **08/12/2026**. Không cấu hình connection, truy cập warehouse hay triển khai Looker trong repo này.
+
+[Thiết kế dashboard và viết kết luận cho người ra quyết định](01_dashboard_and_decisions.md) · [Vận hành](../../README.md).
