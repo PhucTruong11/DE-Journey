@@ -102,3 +102,5 @@ Sau thay đổi, đo lại trên cùng snapshot. So cả tổng VND, số line, 
 Bạn giải thích được cùng metric chạy qua các engine vẫn cần cùng grain/time/business contract, chỉ đúng chỗ Spark đọc/compute/write và phân biệt optimization với sửa tính đúng.
 
 Liên hệ: [Python ingestion](../../../01_Foundation/01_Python/manual/README.md), [SQL modeling](../../../01_Foundation/02_SQL/manual/04_modeling_and_state.md), [dbt](../../01_dbt/manual/README.md), [Airflow](../../../03_Orchestration_And_Deployment/01_Airflow/manual/README.md), [Databricks](../../04_Databricks/manual/README.md).
+
+[Khi có nhiều writer, lệch tải hoặc gặp sự cố sau commit](../../../05_System_Design_And_Ops/manual/05_distributed_recovery.md).
