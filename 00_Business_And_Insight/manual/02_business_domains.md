@@ -1,6 +1,8 @@
-# Từ quyết định kinh doanh đến mô hình dữ liệu
+# 02 · Bán lẻ, thuê bao và giao vận cần ba mô hình khác nhau
 
 Một dashboard “theo ngày” có thể cần ba loại bảng khác nhau. Đơn hàng ghi nhận giao dịch, thuê bao cần biết trạng thái tại một thời điểm, giao vận cần theo dõi một quy trình kéo dài nhiều ngày. Chốt **khi nào một dòng xuất hiện và khi nào dòng đó thay đổi** trước khi chọn công cụ.
+
+Khi bắt đầu ở doanh nghiệp mới, xem [cách tìm hiểu quy trình thực tế](05_domain_discovery.md) và [cùng giao dịch qua góc nhìn hai công ty](../cases/same_data_different_decisions.md).
 
 ## Phỏng vấn người dùng dữ liệu
 
@@ -30,7 +32,7 @@ flowchart TD
 
 ## Bán lẻ · Vì sao doanh thu thuần của web giảm?
 
-Dùng đúng [bộ số của chương 10](10_ingest_to_publish_case.md). Ngày 20, O1/web gồm L1 100.000 và L2 50.000. Ngày 21, O2/app có L3 80.000. R1 hoàn thành ngày 27, trả 20.000 cho L1, được giao hai lần cùng phiên bản. Tính theo ngày đặt đơn.
+Dùng đúng [bộ số của chương 10](../../04_Data_Processing/00_ELT_Flow/manual/10_ingest_to_publish_case.md). Ngày 20, O1/web gồm L1 100.000 và L2 50.000. Ngày 21, O2/app có L3 80.000. R1 hoàn thành ngày 27, trả 20.000 cho L1, được giao hai lần cùng phiên bản. Tính theo ngày đặt đơn.
 
 1. Giữ hai lần nhận ở raw. Kiểm tra hai payload cùng phiên bản có cùng nội dung. Một refund hợp lệ tạo một khoản giảm.
 2. Gom refund theo line trước khi nối, rồi tính lại cả O1. Kết quả web là 130.000, app là 80.000, tổng 210.000 VND. Đối chiếu độc lập với 230.000 tiền hàng trừ 20.000 hoàn thành công.
@@ -53,6 +55,8 @@ Tạo tập đầu kỳ {A, B, C}, cuối kỳ {A, C, D}. Giao hai tập là {A,
 
 Lưu lịch sử theo subscription và phiên bản hiệu lực, kiểm tra khoảng chồng nhau trong cùng subscription, sau đó tạo snapshot duy nhất theo account × mốc. Nếu nhận muộn bản hủy của C có hiệu lực trước 01/12, tính lại snapshot và mọi cohort tham chiếu nó. Nếu nguồn cuối kỳ chỉ gửi A, D trong khi ledger đòi ba account, **giữ bản trước**. Không tự kết luận C đã rời đi.
 
+Nếu muốn dùng tập tài khoản rời đi để hỗ trợ chăm sóc khách hàng, xem [Reverse ETL về CRM và kiểm tra lại quyền trước khi ghi](../../05_System_Design_And_Ops/manual/01_reference_architectures.md).
+
 ## Giao vận · Tuyến nào cần điều thêm xe?
 
 Trưởng ca cần tỷ lệ giao đúng hẹn của các kiện có hạn giao trong ngày D. Đóng mẫu tại 00:00 hôm sau theo giờ Việt Nam, loại kiện hủy hợp lệ trước hạn theo quy ước. Khóa là nhà vận chuyển × mã kiện. Giữ deadline đã cam kết, không thay bằng deadline được gia hạn sau khi trễ.
@@ -71,7 +75,7 @@ Ba kiện P1, P2, P3 đều hẹn 17:00. P1 giao 16:55, P2 giao 17:10, P3 chưa 
 
 Bảng trạng thái một dòng mỗi kiện lưu các mốc nhận, phân loại và giao. Event log riêng lưu từng lần thử để điều tra. Khi có sửa tuyến, tính lại cả nhóm cũ lẫn nhóm mới. Để tìm nguyên nhân, phân rã thời gian chờ tại kho và thời gian trên đường theo tuyến. Ba kiện chỉ đủ minh họa cách tính.
 
-Đối chiếu [SQL tính retention](../../../01_Foundation/02_SQL/manual/06_sql_case_and_reconciliation.md), [kiểm định mẫu số bằng dbt](../../01_dbt/manual/06_sales_elt_case.md) và [Airflow retry qua nửa đêm](../../../03_Orchestration_And_Deployment/01_Airflow/manual/05_elt_case.md).
+Đối chiếu [SQL tính retention](../../01_Foundation/02_SQL/manual/06_sql_case_and_reconciliation.md), [kiểm định mẫu số bằng dbt](../../04_Data_Processing/01_dbt/manual/06_sales_elt_case.md) và [Airflow retry qua nửa đêm](../../03_Orchestration_And_Deployment/01_Airflow/manual/05_elt_case.md).
 
 ## Ma trận dùng chung giữa các domain
 
@@ -83,4 +87,6 @@ Bảng trạng thái một dòng mỗi kiện lưu các mốc nhận, phân lo�
 
 Mã khách của shop, account SaaS và người nhận hàng thuộc ba không gian định danh. Nếu cần ghép, phải có bảng ánh xạ được phép sử dụng, thời gian hiệu lực và tỷ lệ không khớp. Không suy ra cùng một người từ tên giống nhau.
 
-Đọc tiếp [chọn kiến trúc theo giới hạn](../../../05_System_Design_And_Ops/manual/03_design_review.md). Các số và chính sách trong bài là ví dụ. Cơ sở mô hình hóa đối chiếu ngày 14/12/2026 theo [quy trình thiết kế của Kimball](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/four-4-step-design-process/), [grain](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/grain/), [periodic snapshot](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/periodic-snapshot-fact-table/) và [accumulating snapshot](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/accumulating-snapshot-fact-table/).
+Đọc tiếp [chọn kiến trúc theo giới hạn](../../05_System_Design_And_Ops/manual/03_design_review.md). Các số và chính sách trong bài là ví dụ. Cơ sở mô hình hóa đối chiếu ngày 14/12/2026 theo [quy trình thiết kế của Kimball](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/four-4-step-design-process/), [grain](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/grain/), [periodic snapshot](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/periodic-snapshot-fact-table/) và [accumulating snapshot](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/accumulating-snapshot-fact-table/).
+
+[Tiếp theo · phân rã doanh số, CAC và đóng góp D30](03_metric_tree_and_unit_economics.md) · [Chỉ mục nghiệp vụ](../README.md).
