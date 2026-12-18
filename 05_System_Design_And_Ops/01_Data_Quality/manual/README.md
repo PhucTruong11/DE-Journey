@@ -127,3 +127,5 @@ Giữ cách nhỏ hơn nếu asserts/SQL tests + ledger hiện có đã tạo đ
 
 Nguồn chính thức đối chiếu **08/12/2026**; mô tả GX Core hiện hành, không sao chép recipes phiên bản cũ.
 Không chạy GX/backend thực tế trong tài liệu này; các amounts và protocol là case kiến trúc tham chiếu.
+
+[Từ khảo sát nguồn tới kiểm tra khóa, MAD và điều kiện công bố](01_profiling_and_quality_gates.md) · [Vận hành](../../README.md).
