@@ -6,7 +6,7 @@
 
 | Bước cốt lõi | Phải hiểu | Tài liệu |
 | --- | --- | --- |
-| Question/contract | Ai quyết định gì; grain, key, scope/currency/time basis | [Question](../../04_Data_Processing/00_ELT_Flow/manual/00_focus_question_and_insight.md), [metric/grain](../../04_Data_Processing/00_ELT_Flow/manual/01_metrics_grain_contract.md) |
+| Question/contract | Ai quyết định gì; grain, key, scope/currency/time basis | [Question](../../00_Business_And_Insight/manual/00_focus_question_and_insight.md), [metric/grain](../../00_Business_And_Insight/manual/01_metrics_grain_contract.md) |
 | Source/ingest/raw | Coverage, raw fidelity, durable commit và state | [Raw/ingestion](../../04_Data_Processing/00_ELT_Flow/manual/03_extract_load_raw.md) |
 | Clean/source state | Types/domain, schema drift, dedup/version/delete, quarantine | [Clean](../../04_Data_Processing/00_ELT_Flow/manual/04_clean_standardize.md), [incremental/late data](../../04_Data_Processing/00_ELT_Flow/manual/09_incremental_state_and_late_data.md) |
 | Model | Facts/dimensions, JOIN cardinality, history và measures | [SQL](../../01_Foundation/02_SQL/manual/README.md), [warehouse modeling](../../02_Data_Storage/03_Data_Warehouse/manual/README.md) |
@@ -89,18 +89,14 @@ O1 có sales150000 VND và successful refund20000 cho một line, nhận muộn 
 
 Mỗi branch chỉ bổ sung capability cho requirement đó. Data quality của output và privacy/access cần được xác nhận tại những boundaries liên quan; diagram hoặc terminal job state không thay runtime evidence.
 
-## 6. Bằng chứng của repo này và các ví dụ được dán
+## 6. Phạm vi cam kết của từng thiết kế
 
-Repo DE-Journey là tài liệu học và web đọc nội dung local. Các services/catalogs/brokers/feature stores trong case là architecture references; chưa có bằng chứng chúng đang vận hành ở đây.
+Thay tên nguyên tử một file trên cùng hệ thống tệp chỉ bảo vệ việc đổi tên file đó. Khi báo cáo cần nhiều file ghép thành một bản, dùng manifest có phiên bản và kiểm cách công bố ở kho đích. Với lakehouse, xác định giới hạn commit theo từng bảng và cách ghim nhiều đầu vào cho một báo cáo.
 
-Các mô tả tham khảo về máy8GB, `39+ dbt tests`, `state.ingestion_runs`, `serving.asset_baseline_7d`, detector/Redpanda, `.github/workflows/ci.yml` hoặc local `os.replace` thuộc ngữ cảnh dự án khác nếu chưa được kiểm trong checkout này. Chúng không được dùng làm trạng thái triển khai, benchmark hoặc test result của DE-Journey.
+Các cấu hình và số liệu minh họa cần được đo lại trên hệ thống đích. Ghi rõ phạm vi lịch sử còn phục hồi được, công suất đỉnh và điều kiện chuyển sang kiến trúc khác.
 
-Ngay cả pattern local rename một file cũng không tự tạo transaction nhiều files hay semantics object-store. Khi chọn lakehouse/stream/feature tools, kiểm compatibility và phạm vi guarantees từ tài liệu đúng version, không ánh xạ những ví dụ trên thành đường nâng cấp tự động.
+## 7. Theo dõi một thay đổi qua các lớp
 
-## 7. Cách dùng roadmap local
+Đọc [funnel sản phẩm](../cases/product_funnel.md) → [kiểm phiên bản metric](../02_Lineage_And_Catalog/manual/01_governance_and_metric_changes.md) → [phát hành một thay đổi](../../03_Orchestration_And_Deployment/03_CI_CD/manual/01_query_to_release.md). Khi nhiều tiến trình có thể cùng công bố, xem [phục hồi phân tán](05_distributed_recovery.md).
 
-Mở [DE Atlas local](http://127.0.0.1:4173) sau khi khởi động theo [hướng dẫn](../../local-app/README.md). Chọn node để đọc materials trong repo; prerequisites là quan hệ học tập, không phải deployment dependencies của services.
-
-Học main flow trước để theo được một record tới metric cuối; mở lake/stream/features/governance/ops khi case tạo ra câu hỏi cụ thể. Quality, metadata và observability vẫn cần hiểu từ đầu dù chưa cài GX/DataHub/Grafana. Progress trong browser là ghi chú học tập của người dùng, không phải chứng chỉ đã triển khai/kiểm chứng một hệ thống dữ liệu.
-
-Nhánh bổ sung được biên soạn **08/12/2026**. Sources chính thức và giới hạn version nằm trong từng manual được liên kết; ngày build UI chỉ là thời điểm tạo bản đọc web. Không thực hiện ingestion, backfill hoặc thay shared services trong phần tài liệu này.
+[Quay về lộ trình Core và Advanced](../../DE_Hub/README.md).
