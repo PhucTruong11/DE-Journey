@@ -40,7 +40,7 @@ Mặc định version hiện tại có `dbt_valid_to` NULL; sentinel date chỉ 
 Không dùng `BETWEEN` hai đầu inclusive cho các intervals liền nhau.
 Nguồn: [strategy](https://docs.getdbt.com/reference/resource-configs/strategy), [dbt_valid_to_current](https://docs.getdbt.com/reference/resource-configs/dbt_valid_to_current).
 
-Timestamp strategy dùng source `updated_at` cho các validity timestamps thông thường; check strategy mặc định dùng thời điểm snapshot quan sát thay đổi, trừ khi cấu hình `updated_at` phù hợp. Vì vậy cùng một thay đổi được nhận muộn có thể có mốc history khác nhau giữa hai strategies. Hard deletes có timestamp rules riêng. Đọc [strategy và meta-field timestamps](https://docs.getdbt.com/docs/build/snapshots#strategy-and-meta-field-timestamps) trước khi coi validity là business effective time.
+Timestamp strategy dùng source `updated_at` cho các validity timestamps thông thường; check strategy mặc định dùng thời điểm snapshot quan sát thay đổi, trừ khi cấu hình `updated_at` phù hợp. Vì vậy cùng một thay đổi được nhận muộn có thể có mốc history khác nhau giữa hai strategies. Hard deletes có timestamp rules riêng. Đọc [Snapshots, mục Strategy and meta-field timestamps](https://docs.getdbt.com/docs/build/snapshots) trước khi coi validity là business effective time.
 
 Ví dụ trạng thái **giả định observed/source timestamp phù hợp với business-time cần phân tích**:
 

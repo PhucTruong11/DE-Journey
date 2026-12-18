@@ -143,7 +143,7 @@ DDL support/cost khác nhau giữa targets; nested-field evolution không mặc 
 Các lựa chọn trên không tự backfill giá trị cột mới cho mọi historical row; rows được recompute khác rows nằm ngoài incremental scope.
 Đổi amount từ VND sang nghìn VND nhưng vẫn giữ kiểu số cũng không được phát hiện như schema/type change.
 Đây không phải data parser hoặc semantic-change detector. Đổi logic, grain hay `unique_key` có thể cần controlled rebuild/migration, kiểm downstream scope và reconcile trước publish.
-Nguồn: [Incremental schema changes](https://docs.getdbt.com/docs/build/incremental-models#what-if-the-columns-of-my-incremental-model-change).
+Nguồn: [Incremental models, mục `on_schema_change`](https://docs.getdbt.com/docs/build/incremental-models).
 
 ## 4. Late updates và aggregate completeness
 
