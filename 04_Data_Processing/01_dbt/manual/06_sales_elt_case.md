@@ -185,7 +185,7 @@ Airflow điều phối dependencies giữa ingestion, transformation, gates và 
 
 ## Phân biệt test logic và kiểm độ phủ trên case giao vận
 
-Giả sử mart tỷ lệ đúng hẹn đổi từ INNER JOIN thành LEFT JOIN để giữ kiện chưa giao. [Ba kiện P1–P3](../../00_ELT_Flow/manual/12_business_domains.md) cho một trường hợp kiểm logic cố định. Kỳ vọng mẫu bằng 3, tử bằng 1. Thêm lần quét trùng P1 vẫn phải cho kết quả như cũ. Kiểm riêng mỗi kiện chỉ có một dòng sau transform.
+Giả sử mart tỷ lệ đúng hẹn đổi từ INNER JOIN thành LEFT JOIN để giữ kiện chưa giao. [Ba kiện P1–P3](../../../00_Business_And_Insight/manual/02_business_domains.md) cho một trường hợp kiểm logic cố định. Kỳ vọng mẫu bằng 3, tử bằng 1. Thêm lần quét trùng P1 vẫn phải cho kết quả như cũ. Kiểm riêng mỗi kiện chỉ có một dòng sau transform.
 
 Để kiểm dữ liệu thật, so tập khóa kiện đến hạn của nguồn đã chốt với tập khóa của fact trước khi aggregate. Một data test trả lại khóa thiếu hoặc thừa phải chặn candidate. Kiểm missing partition ở manifest riêng vì khi nguồn thiếu, cả hai tập khóa lấy từ cùng nguồn sai có thể vẫn khớp. Lưu ID của bộ input cùng kết quả test rồi mới phát hành. Xem [dbt data tests](https://docs.getdbt.com/docs/build/data-tests).
 
@@ -196,3 +196,5 @@ Một thay đổi metric cần review affected models, historical scope và cons
 Nguồn: [Models](https://docs.getdbt.com/docs/build/models), [Incremental models](https://docs.getdbt.com/docs/build/incremental-models), [Data tests](https://docs.getdbt.com/docs/build/data-tests), [Build](https://docs.getdbt.com/reference/commands/build).
 Đọc [Macro system](03_jinja_macros_and_packages.md), [Snapshot và tests](04_snapshots_and_testing_system.md), [Execution và artifacts](05_execution_selection_and_artifacts.md) để giải thích các resource trong case.
 Đối chiếu **27/10/2026**; adapter/engine/command semantics cần phù hợp version triển khai.
+
+[Đối chiếu một thay đổi metric từ SQL đến phát hành](../../../03_Orchestration_And_Deployment/03_CI_CD/manual/01_query_to_release.md).

@@ -168,7 +168,7 @@ flowchart LR
   E --> F["Đối soát ba kiện rồi mới đổi release"]
 ```
 
-Vòng lặp là quy trình phục hồi qua các lần thử. DAG của một lần chạy vẫn phải phi chu trình. Nếu sửa nguồn tạo manifest mới, ghi quan hệ thay thế và chạy lại mọi task phụ thuộc vào bản cũ. [Airflow best practices](https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html) và [case giao vận](../../../04_Data_Processing/00_ELT_Flow/manual/12_business_domains.md) giải thích thêm.
+Vòng lặp là quy trình phục hồi qua các lần thử. DAG của một lần chạy vẫn phải phi chu trình. Nếu sửa nguồn tạo manifest mới, ghi quan hệ thay thế và chạy lại mọi task phụ thuộc vào bản cũ. [Airflow best practices](https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html) và [case giao vận](../../../00_Business_And_Insight/manual/02_business_domains.md) giải thích thêm.
 
 ## Ranh giới hiểu đúng
 
@@ -176,3 +176,5 @@ Một workflow đáng tin nối question → input versions → compute outcome 
 Dag-run xanh chỉ có ý nghĩa theo các conditions/trigger rules đã thiết kế.
 Nguồn: [Best practices](https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html), [XCom](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/xcoms.html), [DAG runs](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dag-run.html).
 Đối chiếu **27/10/2026**, kiến trúc tham chiếu theo Airflow 3.x.
+
+[Kiểm kết quả ở phía consumer và chống công bố chồng lấn](../../../05_System_Design_And_Ops/manual/05_distributed_recovery.md).

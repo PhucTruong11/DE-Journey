@@ -15,7 +15,7 @@ Ingestion dữ liệu nghiệp vụ thuộc loader; seed là cơ chế riêng đ
 | 5 | [Execution, selection và artifacts](05_execution_selection_and_artifacts.md) | Commands, explicit freshness → build → reconcile, graph selectors, state/defer và run evidence |
 | 6 | [Sales ELT case](06_sales_elt_case.md) | Exact stage I/O, late refunds, idempotent recovery và serving boundary |
 
-Nền tảng đọc trước: [SQL](../../../01_Foundation/02_SQL/manual/README.md), [Metric và grain](../../00_ELT_Flow/manual/01_metrics_grain_contract.md), [Modeling và serving](../../00_ELT_Flow/manual/05_model_serve_insight.md).
+Nền tảng đọc trước: [SQL](../../../01_Foundation/02_SQL/manual/README.md), [Metric và grain](../../../00_Business_And_Insight/manual/01_metrics_grain_contract.md), [Modeling và serving](../../00_ELT_Flow/manual/05_model_serve_insight.md).
 [Airflow](../../../03_Orchestration_And_Deployment/01_Airflow/manual/README.md) điều phối ingestion và dbt jobs; không thay model graph bên trong dbt.
 
 ## dbt nằm ở đâu trong ELT?
