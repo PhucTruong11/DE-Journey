@@ -11,6 +11,7 @@ Học API/networking để biết dữ liệu đi từ hệ thống nguồn về
 | 1 | Tổng quan trong trang này | API nằm ở đâu trong flow DE, input/output và boundaries |
 | 2 | [HTTP/API đến raw](01_http_to_raw_contract.md) | Source contract, auth/version, pages/snapshot, retry/rate limit, nested grains và commit evidence |
 | 2b | [Crawling và source collection](02_crawling_and_source_collection.md) | Crawl/scrape nằm trong ingestion; raw captures, observation grain, layout drift và coverage |
+| 2c | [Chọn connector](03_connector_selection.md) | Python, dlt, Airbyte, Fivetran theo cách đọc thay đổi, xóa và ghi đích |
 | 3 | [Format và schema drift](../../../02_Data_Storage/01_Data_Formats/manual/01_representation_schema_and_drift.md) | Bytes → parsed → typed; lỗi types/columns/NULL và compatibility giữa files |
 | 4 | [Incremental state và late data](../../../04_Data_Processing/00_ELT_Flow/manual/09_incremental_state_and_late_data.md) | Cursor/watermark, dedup, deletes và recovery của toàn luồng |
 

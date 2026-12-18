@@ -76,7 +76,7 @@ Question: analyst đọc approved daily sales mà không gặp file ghi dở nh�
 | Publish | Approved versions → serving contract | Release references/as-of rõ cho reader |
 | Read | Trino lookup → engine reads files | Query/table versions và consumer freshness |
 
-Spark/Trino phải dùng compatible format/features/catalog/auth configuration. Một REST-compatible client không tự bảo đảm mọi DML, credential-vending hay view feature đều hoạt động trên mọi version. Kiểm [query-engine integrations](https://docs.lakekeeper.io/docs/latest/) và tài liệu engine tương ứng trước triển khai.
+Spark/Trino phải dùng compatible format/features/catalog/auth configuration. Một REST-compatible client không tự bảo đảm mọi DML, credential-vending hay view feature đều hoạt động trên mọi version. Kiểm [query-engine integrations](https://docs.lakekeeper.io/docs/latest/engines/) và tài liệu engine tương ứng trước triển khai.
 
 Catalog outage, authorization denied, missing object và SQL parse error là bốn loại lỗi khác nhau. Lỗi access phải sửa reader scope/identity; không tự chuyển owner/admin để “query chạy được”.
 

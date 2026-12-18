@@ -10,7 +10,7 @@ Biết table/row/column, đọc được một CSV/JSON đơn giản và phân b
 
 **Dialect:** PostgreSQL là hệ quy chiếu của track. Các SELECT tự chứa dùng `VALUES`/CTE/window để dễ đọc và đối chiếu; phần `ON CONFLICT`, transaction/temp table và `EXPLAIN` ghi rõ PostgreSQL. FULL OUTER JOIN cần engine hỗ trợ. Không suy ra các engine có cùng types, casts, frames, isolation hay DDL semantics.
 
-## Thứ tự bắt buộc để hiểu trục chính
+## Thứ tự tra cứu
 
 | Bước | Đọc | Cần nắm trước khi đi tiếp |
 | --- | --- | --- |
@@ -20,6 +20,7 @@ Biết table/row/column, đọc được một CSV/JSON đơn giản và phân b
 | 04 · Modeling và state | [04_modeling_and_state.md](04_modeling_and_state.md) | Fact/dimension/history, current state, source version, upsert/delete, publish |
 | 05 · PostgreSQL architecture | [05_postgresql_architecture.md](05_postgresql_architecture.md) | Query/read path, buffers/MVCC, index/plan và source extraction |
 | 06 · Ghép case và reconcile | [06_sql_case_and_reconciliation.md](06_sql_case_and_reconciliation.md) | Items/refunds/payments → line/order/day; chứng minh số liệu đúng |
+| 07 · Phân tích sản phẩm | [07_ordered_funnel_and_cohorts.md](07_ordered_funnel_and_cohorts.md) | Trình tự sự kiện, thời gian trùng, cohort D7 và mẫu số chưa đủ tuổi |
 
 Bài 01–04 là core trước khi mở rộng dbt/Spark. Bài 05 giải thích tác động của query lên nguồn và hiệu năng; không cần chờ thành DBA mới đọc bài 06. Bài 06 nối các phần thành một flow, không thay metric contract bằng một đoạn SQL chạy được. Các ví dụ có expected output để đọc logic và bẫy dữ liệu, không tách thành project/bài tập.
 

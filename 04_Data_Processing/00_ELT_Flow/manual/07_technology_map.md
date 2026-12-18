@@ -1,6 +1,6 @@
 # 07 · Technology map: vai trò, flow và cách phối hợp
 
-Công nghệ được chọn theo trách nhiệm, input/output, workload và điều kiện vận hành.
+Công nghệ được chọn theo trách nhiệm, input/output, workload và điều kiện vận hành. Đọc [cách loại phương án và tính chi phí](../../../05_System_Design_And_Ops/manual/06_selecting_a_stack.md) và [case giữ hay đổi stack LapLapTech](../../../05_System_Design_And_Ops/cases/stack_tradeoffs.md).
 Danh sách dưới đây không phải yêu cầu ghép mọi công cụ vào một hệ thống.
 Nguồn chính thức được đối chiếu ngày **26/10/2026**; adapter và khả năng đọc/ghi cần kiểm tra theo phiên bản triển khai.
 
@@ -129,3 +129,5 @@ Volume, concurrency, freshness, state và ownership quyết định khi cần en
 Architecture vẫn phải giải thích được source, raw, clean, model, metadata và serving khi bỏ tên sản phẩm khỏi sơ đồ.
 PySpark là API của Spark; crawling/scraping là collection/extract trong ingestion. Đọc [crawling/source collection](../../../01_Foundation/03_API/manual/02_crawling_and_source_collection.md) và [phân biệt stages/layers/engines](02_elt_architecture_and_stage_io.md). Các bổ sung Trino/PySpark/crawling đối chiếu nguồn tại manual tương ứng ngày **08/12/2026**.
 Tiếp: [08 · Case architecture reference](08_case_architectures.md).
+
+[Chọn connector theo nguồn](../../../01_Foundation/03_API/manual/03_connector_selection.md) · [Đối chiếu công nghệ theo lỗi](../../../05_System_Design_And_Ops/manual/04_stack_decisions.md).

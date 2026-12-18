@@ -9,3 +9,5 @@
 GitHub Actions là một implementation của CI/CD; không cần một track trùng. Học một orchestrator chính rồi so sánh alternatives theo requirement. Kubernetes, IaC và quản trị cluster không thuộc phần cần học trước của track này.
 
 [Kiến trúc data/control plane](../05_System_Design_And_Ops/manual/README.md) · [Flow ELT](../04_Data_Processing/00_ELT_Flow/manual/README.md).
+
+[Từ một truy vấn SQL đến lần phát hành có thể kiểm chứng](03_CI_CD/manual/01_query_to_release.md) · [Phục hồi khi nhiều worker cùng ghi](../05_System_Design_And_Ops/manual/05_distributed_recovery.md) · [Lộ trình](../DE_Hub/README.md).

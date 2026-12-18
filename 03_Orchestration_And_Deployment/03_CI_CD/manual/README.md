@@ -99,3 +99,5 @@ Không có Jenkinsfile/workflow deployment được tạo ở đây; các tên v
 Bạn giải thích được một thay đổi metric đi từ review tới deployment và data publication ra sao; xác định artifact/version nào đã được kiểm tra, consumers nào bị ảnh hưởng và khôi phục code/dữ liệu bằng cách nào.
 
 Nguồn chính thức: [GitHub Actions concepts](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows), [dbt data tests](https://docs.getdbt.com/docs/build/data-tests). Đối chiếu ngày **26/10/2026**.
+
+[Từ SQL phân tích đến phát hành chỉ số dùng chung](01_query_to_release.md) · [Điều phối và triển khai](../../README.md).

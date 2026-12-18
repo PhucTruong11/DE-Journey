@@ -137,7 +137,7 @@ Trước serving, gate kiểm tra candidate với đúng metric/input scope rồ
 
 ## Đổi domain sang SaaS để kiểm mẫu số
 
-[Case thuê bao](../../../04_Data_Processing/00_ELT_Flow/manual/12_business_domains.md) dùng tập tài khoản đang trả phí ở hai mốc. SQL PostgreSQL dưới đây giả định đã giải quyết hiệu lực và quyền truy cập theo tenant. Bốn dòng đầu kỳ gồm hai gói của A. Chỉ nối các tập đã quy về account.
+[Case thuê bao](../../../00_Business_And_Insight/manual/02_business_domains.md) dùng tập tài khoản đang trả phí ở hai mốc. SQL PostgreSQL dưới đây giả định đã giải quyết hiệu lực và quyền truy cập theo tenant. Bốn dòng đầu kỳ gồm hai gói của A. Chỉ nối các tập đã quy về account.
 
 ```sql
 WITH opening(account_id) AS (
@@ -165,3 +165,5 @@ Kết quả kỳ vọng là 3, 2, 66.7. Với nhiều tenant, đưa tenant vào 
 Bạn giải thích được từng CTE có grain gì, vì sao aggregate refunds/payments riêng, O104 được giữ bằng rule nào và các delta không chứng minh điều gì. Khi đổi metric sang refund theo ngày hoàn tiền, phải đổi time basis/model/mart và nguồn timestamp, không chỉ đổi tên output column.
 
 Nguồn nền tảng: [Kimball · Multipass SQL](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/multipass-sql/), [PostgreSQL table expressions](https://www.postgresql.org/docs/current/queries-table-expressions.html). Fixture là dữ liệu giả lập để minh họa thiết kế.
+
+[07 · Phân tích theo trình tự và tuổi cohort](07_ordered_funnel_and_cohorts.md).

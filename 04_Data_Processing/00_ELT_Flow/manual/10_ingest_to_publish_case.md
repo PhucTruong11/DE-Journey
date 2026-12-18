@@ -2,6 +2,8 @@
 
 Case này nối input formats, raw, cleaning, incremental state và dbt vào cùng một system flow. Mục tiêu là giải thích **từng stage nhận gì, làm gì, ghi gì và xử lý lỗi thế nào**. Đây là architecture tham chiếu, không phải project đã được triển khai.
 
+**Phân biệt các bộ số.** Bài này dùng O1 và O2, chung với [bán lẻ](../../../00_Business_And_Insight/manual/02_business_domains.md) và [phân bổ chiến dịch](../../../02_Data_Storage/03_Data_Warehouse/manual/02_shared_dimensions_and_history.md). [Bài SQL dùng O101–O104](../../../01_Foundation/02_SQL/manual/06_sql_case_and_reconciliation.md) và [ví dụ Spark](../../02_Spark/manual/04_sales_case_and_design_choices.md) dùng các bộ dữ liệu độc lập. Khi so engine, phải cố định cả dữ liệu, thời điểm và định nghĩa.
+
 ## 1. Chốt question, grain và time trước
 
 **Question:** net sales theo ngày đặt đơn/kênh là bao nhiêu tại input as-of hiện tại? Refund muộn gắn về ngày đơn gốc. Amounts là integer VND; successful payments là measure riêng, không cộng vào sales.

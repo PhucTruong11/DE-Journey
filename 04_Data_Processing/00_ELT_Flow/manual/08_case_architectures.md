@@ -3,7 +3,7 @@
 Các case dưới đây là **ví dụ thiết kế** để nối question, metric, grain, stage I/O và công nghệ.
 Chúng mô tả architecture tham chiếu; không đại diện một deployment đã chạy hoặc một bộ công nghệ bắt buộc.
 
-Đọc [ba domain và phép đối soát](12_business_domains.md) trước khi chọn kiến trúc. Thứ tự xác định quy trình, grain, dimensions và facts dựa trên [Kimball](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/four-4-step-design-process/), đối chiếu 14/12/2026.
+Đọc [ba domain và phép đối soát](../../../00_Business_And_Insight/manual/02_business_domains.md) trước khi chọn kiến trúc. Thứ tự xác định quy trình, grain, dimensions và facts dựa trên [Kimball](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/four-4-step-design-process/), đối chiếu 14/12/2026.
 
 ## Case A · Sales/refund trên batch ELT
 
@@ -119,6 +119,10 @@ Databricks là platform; Spark/SQL là compute; object storage giữ dữ liệu
 Bronze/Silver/Gold là cách phân lớp, không thay grain statement của movement hoặc snapshot.
 Source sửa movement lịch sử có thể làm các balance ngày sau thay đổi; recovery scope cần theo dependency đó.
 [Databricks](../../04_Databricks/manual/README.md) trình bày các thành phần platform và flow dữ liệu.
+
+## Case D · Hành vi người dùng và giới hạn suy luận
+
+[Case xem và so sánh laptop](../../../05_System_Design_And_Ops/cases/product_funnel.md) đi từ event tới phiên-ngày, qua kiểm tra đầy đủ, rồi bàn giao cho Product. [Truy vấn theo thứ tự](../../../01_Foundation/02_SQL/manual/07_ordered_funnel_and_cohorts.md) chỉ ra vì sao cùng một mẫu có thể cho 4/5 hoặc 2/5 khi câu hỏi thay đổi.
 
 ## Điểm chung giữa các architecture
 

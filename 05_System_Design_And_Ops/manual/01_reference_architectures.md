@@ -142,4 +142,37 @@ Các product capabilities được liên kết nguồn chính thức và ghi ng�
 | Change delivery | [CI/CD + Jenkins](../../03_Orchestration_And_Deployment/03_CI_CD/manual/README.md) hoặc implementation phù hợp | Code rollout không tự backfill/rollback data |
 | Investigation/operations | [Loki + Grafana](../03_Observability/manual/README.md) với collectors/metric backends | Logs/metrics không tự chứng minh keys/totals/source coverage đúng |
 
-Các nhánh không phải đổi một tool nhỏ thành một tool “enterprise” tương đương1–1. Xem [prerequisites, comparison và case tích hợp](02_extensions_and_learning_order.md). Nhánh này bổ sung **08/12/2026**; nguồn chính thức theo từng manual và không khẳng định deployment/runtime của repo.
+Xem [điều kiện mở rộng và case tích hợp](02_extensions_and_learning_order.md) để chọn theo tải và trách nhiệm của từng thành phần.
+
+## E · Reverse ETL từ mart về CRM và đo lại kết quả
+
+[Case thuê bao](../../00_Business_And_Insight/manual/02_business_domains.md) có A, B, C trả phí đầu kỳ và A, C, D cuối kỳ. Nhóm chăm sóc muốn biết tài khoản nào cần xem xét gia hạn. Tập ứng viên là hiệu hai tập, chỉ có B. D là khách mới. **Chỉ số theo hai mốc không đủ để quyết định liên hệ ngay** vì B có thể đã gia hạn sau mốc chốt hoặc từ chối liên hệ.
+
+Reverse ETL đưa một phần dữ liệu đã duyệt từ nền tảng phân tích sang hệ thống nghiệp vụ. Ví dụ này chỉ thiết kế việc cập nhật cờ nội bộ trong CRM. Việc liên hệ khách cần một quyết định riêng.
+
+```mermaid
+flowchart TD
+  M["Mart thuê bao đã duyệt"] --> E["Account cần xem xét ở mốc chốt"]
+  S["Trạng thái hiện tại, quyền và ánh xạ CRM"] --> G{"Đủ điều kiện và duy nhất?"}
+  E --> G
+  G -->|Đạt| O["Ý định đồng bộ có mã thao tác"]
+  G -->|Chưa| H["Giữ lại và ghi lý do"]
+  O --> C["Cập nhật cờ nội bộ theo account"]
+  C --> R["Biên nhận và đọc lại đích"]
+  R --> A["Lịch sử hành động và kết quả"]
+  A -.-> F["Phân tích kỳ sau theo cohort gốc"]
+```
+
+| Ranh giới | Bằng chứng cần có | Nếu lỗi |
+| --- | --- | --- |
+| Chọn ứng viên | Tenant × account × kỳ, version metric, snapshot đủ cả hai mốc | Mất snapshot thì giữ lô, không đẩy danh sách hàng loạt |
+| Trước khi ghi | Một ánh xạ được phép tới ID đích, kiểm quyền và trạng thái mới nhất | B đã gia hạn hoặc mất quyền thì loại khỏi lượt này. Thiếu mapping thì báo riêng |
+| Ghi CRM | Chỉ cập nhật trường do nhóm dữ liệu sở hữu, giữ ghi chú của nhân viên | Dùng khóa thao tác bền vững theo đích × tenant × account × kỳ × hành động × phiên bản ý định, dùng lại khi retry |
+| Xác nhận | Phân biệt đã ghi, bị từ chối, chưa rõ và chưa gửi | Timeout sau ghi cần tra biên nhận hoặc đọc lại trước khi thử lại. Không coi mọi lỗi là chưa ghi |
+| Sửa muộn | So phiên bản hiện tại với phiên bản định sửa và ghi lại thay đổi | Nếu B đã quay lại, hạ cờ do luồng này quản lý theo chính sách. Không xóa hồ sơ CRM vì khóa không còn ở mart |
+
+Giả sử 100 ứng viên duy nhất, 12 bị loại theo quyền, 3 chưa ghép được, 85 đủ điều kiện. Trong 85 có 82 xác nhận, 2 bị từ chối và 1 chưa rõ. Đối soát `100 = 12 + 3 + 82 + 2 + 1` theo trạng thái cuối của **từng ý định**. Retry tạo thêm lần thử, không tạo thêm ứng viên. Tỷ lệ xác nhận tạm là 82/85, khác tỷ lệ khách gia hạn.
+
+Để đo sau hành động, lưu thời điểm đủ điều kiện, gán nhóm, tác động thực tế và kết quả ở cùng tuổi quan sát. Tránh lấy cờ CRM do chính pipeline ghi làm bằng chứng khách gia hạn. Đọc lại nguồn thanh toán. Muốn đo phần tăng thêm do can thiệp, xem [thiết kế thử nghiệm và kiểm tra phân nhóm](../../00_Business_And_Insight/manual/04_diagnosis_and_experiments.md).
+
+Tham khảo [các thành phần Reverse ETL](https://docs.hightouch.com/getting-started/concepts), [bảo vệ khi phát lại](05_distributed_recovery.md) và phần serving trong *Fundamentals of Data Engineering* ở [bản đồ nguồn](../../DE_Hub/sources.md).

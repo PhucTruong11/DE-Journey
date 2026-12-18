@@ -126,3 +126,5 @@ Không đưa credentials, query literals nhạy cảm hoặc payload PII vào li
 Đọc tiếp [quality framework](../../01_Data_Quality/manual/README.md) và [logs/metrics/dashboard](../../03_Observability/manual/README.md).
 
 Nguồn chính thức đối chiếu **08/12/2026**. Chưa chạy emitter/backend thực tế; mọi end-to-end lineage/quality UI cần xác nhận trên integrations/versions được triển khai.
+
+[Đổi định nghĩa metric, quyền truy cập và trách nhiệm từng nhóm](01_governance_and_metric_changes.md) · [Vận hành](../../README.md).

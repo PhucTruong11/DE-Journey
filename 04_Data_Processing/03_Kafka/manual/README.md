@@ -58,4 +58,4 @@ Theo dõi [CDC qua năm offset](01_cdc_and_replay.md) để hiểu khi nào nên
 
 Đọc kèm: [Python ingestion](../../../01_Foundation/01_Python/manual/01_python_for_elt.md), [Spark](../../02_Spark/manual/README.md), [raw và state](../../00_ELT_Flow/manual/03_extract_load_raw.md).
 
-Nguồn đối chiếu **26/10/2026**: [introduction](https://kafka.apache.org/intro/), [design](https://kafka.apache.org/documentation/#design), [Debezium architecture](https://debezium.io/documentation/reference/stable/architecture.html). Xác minh broker/client/connector compatibility theo deployment.
+Nguồn đối chiếu **26/10/2026**: [introduction](https://kafka.apache.org/intro/), [thiết kế Kafka 4.1](https://kafka.apache.org/41/design/design/), [Debezium architecture](https://debezium.io/documentation/reference/stable/architecture.html). Xác minh broker/client/connector compatibility theo deployment.
