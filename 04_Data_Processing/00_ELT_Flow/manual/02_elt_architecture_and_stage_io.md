@@ -3,6 +3,20 @@
 Đầu vào: focus question, metric/grain, source contract, volume, freshness và quyền lưu dữ liệu.
 Đầu ra: sơ đồ trách nhiệm, stage I/O và các quyết định về state, quality, publish và recovery.
 
+## Chọn nơi biến đổi dữ liệu trước khi chọn công cụ
+
+Ví dụ cùng một nguồn đơn hàng trả về mã đơn, thời điểm, giá trị, số điện thoại và ghi chú tự do. Báo cáo chỉ cần ba trường đầu. Đích phân tích ở đây là kho dữ liệu. Xác định rõ đích này trước khi gọi tên ETL hoặc ELT.
+
+| Ranh giới | Dòng xử lý | Khi nào hợp lý? | Khi logic sai |
+| --- | --- | --- | --- |
+| ETL | Đọc nguồn → chọn trường được phép, chuẩn hóa và tính ở ngoài kho → nạp kết quả | Kho chỉ nhận schema cố định hoặc không đủ khả năng biến đổi | Cần dữ liệu đầu vào được phép lưu ở phía trước hoặc đọc lại nguồn |
+| ELT | Đọc phần nguồn được phép → nạp raw có kiểm soát vào kho → dựng staging, fact, mart tại đích | Cần nhiều cách tính, nguồn khó đọc lại và kho đủ compute | Đọc đúng phiên bản raw để tính lại các nhóm ảnh hưởng |
+| Kết hợp | Loại dữ liệu nhạy cảm tại biên → nạp phần còn lại → chuẩn hóa, mô hình hóa ở đích | Nhóm phân tích cần tính lại nhưng không được tiếp nhận toàn bộ payload | Phát lại được phần đã giữ. Trường đã loại phải xem xét lại quyền và khả năng lấy từ nguồn |
+
+Trong nhiều bài toán phân tích, ELT cho phép đổi cách gắn ngày hoàn tiền mà không gọi lại API. Chi phí đổi lại là quản lý quyền ở raw, lưu nhiều phiên bản, kiểm soát số byte quét và dọn dữ liệu hết hạn. Nếu raw chỉ giữ trạng thái mới nhất thì ELT cũng không tự khôi phục được lịch sử.
+
+**Chọn nhịp riêng.** Báo cáo sáng hôm sau có thể chạy theo lô dù dùng ETL hay ELT. Với cảnh báo trong vài phút, đo trễ nguồn và thời gian xử lý trước khi thêm luồng liên tục. Bảng đã nhận dữ liệu mới vẫn có thể thiếu một kỳ đóng sổ. Đọc [so sánh ETL và ELT của AWS](https://aws.amazon.com/compare/the-difference-between-etl-and-elt/) và [ước lượng tải trước khi chọn kiến trúc](../../../05_System_Design_And_Ops/manual/03_design_review.md).
+
 ## Ba mặt của hệ thống
 
 | Mặt | Trách nhiệm | Thành phần tiêu biểu |

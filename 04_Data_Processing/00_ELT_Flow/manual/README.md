@@ -1,17 +1,32 @@
-# Học DE từ insight đến ELT
+# ELT · từ hợp đồng nguồn đến bản dữ liệu được duyệt
 
-Bộ tài liệu đi từ **vì sao cần dữ liệu** đến **dữ liệu đi qua đâu và được xử lý bằng gì**.
-Trọng tâm là kiến trúc, concept, input/output và failure boundaries của hệ thống DE.
+Đọc [Business và insight](../../../00_Business_And_Insight/README.md) để chọn câu hỏi và grain. Các chương 02–11 dưới đây nối tiếp hai bước nghiệp vụ 00–01.
 
-![Tổng quan ELT và các lớp xuyên suốt](assets/elt_architecture.svg)
+```mermaid
+flowchart LR
+    Q[Question và grain] --> S[Nguồn dữ liệu]
+    S --> E[Extract]
+    E --> R[Load raw và batch metadata]
+    R --> C[Clean và chuẩn hóa]
+    C --> M[Model và metrics]
+    M --> G{Đối soát}
+    G -->|Đạt| P[Publish và phục vụ insight]
+    G -->|Lỗi| H[Giữ bản đã được duyệt]
+    A[Điều phối và recovery] -.-> E
+    A -.-> M
+    D[Metadata và lineage] -.-> R
+    D -.-> P
+```
+
+[Sơ đồ chi tiết và input/output từng stage](02_elt_architecture_and_stage_io.md).
 
 ## Thứ tự đọc theo trách nhiệm
 
 | Phần | Nội dung cần nắm |
 | --- | --- |
-| [00 · Focus question và insight](00_focus_question_and_insight.md) | Decision, phạm vi, giả thuyết và nhu cầu thông tin |
-| [01 · Metric, grain và contract](01_metrics_grain_contract.md) | Ý nghĩa số liệu, một dòng là gì, JOIN và time semantics |
-| [Ba tình huống kinh doanh](12_business_domains.md) | So sánh bán lẻ, thuê bao, giao vận và bằng chứng cần trước khi quyết định |
+| [00 · Focus question và insight](../../../00_Business_And_Insight/manual/00_focus_question_and_insight.md) | Decision, phạm vi, giả thuyết và nhu cầu thông tin |
+| [01 · Metric, grain và contract](../../../00_Business_And_Insight/manual/01_metrics_grain_contract.md) | Ý nghĩa số liệu, một dòng là gì, JOIN và time semantics |
+| [Ví dụ nghiệp vụ · ba domain](../../../00_Business_And_Insight/manual/02_business_domains.md) | So sánh bán lẻ, thuê bao, giao vận và bằng chứng cần trước khi quyết định |
 | [02 · Architecture và stage I/O](02_elt_architecture_and_stage_io.md) | Source, E/L/T, publish, serving và control plane |
 | [03 · Extract, Load và raw](03_extract_load_raw.md) | Phạm vi đọc, raw fidelity, state, load boundary và replay |
 | [04 · Clean và standardize](04_clean_standardize.md) | Parse, normalize, dedup, current state và error policy |
@@ -26,58 +41,7 @@ Trọng tâm là kiến trúc, concept, input/output và failure boundaries củ
 [Roadmap tổng](../../../DE_Hub/README.md) tổ chức các mảng kiến thức.
 Các tài liệu trong thư mục này giải thích nội dung kiến trúc, không yêu cầu triển khai một stack cố định.
 
-Lần đầu đọc 00–06 để hiểu trách nhiệm, 07–08 để nối tech/case. Sau đó đọc sâu 09–11. Khi đang học [Python ingestion](../../../01_Foundation/01_Python/manual/README.md), đọc kèm 03/09; trước SQL modeling đọc 04/11; khi đã biết dbt/Airflow quay lại 10 để lần theo cả flow. [API contract](../../../01_Foundation/03_API/manual/01_http_to_raw_contract.md) và [format/schema drift](../../../02_Data_Storage/01_Data_Formats/manual/01_representation_schema_and_drift.md) giải thích source inputs cụ thể.
-
-## Luồng suy nghĩ
-
-Business context xác định đối tượng, sự kiện và lựa chọn của stakeholder.
-Focus question xác định thông tin cần có trước khi thiết kế hệ thống.
-Metric và grain chốt ý nghĩa; source contract xác định nguồn có đáp ứng hay không.
-Architecture sau đó phân công trách nhiệm cho từng thành phần.
-
-```mermaid
----
-config:
-  look: classic
----
-flowchart LR
-    B["Business context"] --> Q["Focus question"]
-    Q --> C["Metric + grain + source contract"]
-    C --> A["Architecture + stage I/O"]
-    A --> P["Published data product"]
-    P --> I["Evidence + insight"]
-    I --> D["Decision + câu hỏi tiếp"]
-```
-
-Insight trước thiết kế là **điều muốn tìm hiểu**, chưa phải kết luận đã biết.
-Insight có bằng chứng cần dữ liệu đã kiểm chứng, phạm vi suy luận và liên hệ với quyết định.
-DE bảo đảm dữ liệu phục vụ đúng câu hỏi; không tự suy ra nguyên nhân từ một metric biến động.
-
-## Luồng dữ liệu ELT
-
-```mermaid
----
-config:
-  look: classic
----
-flowchart LR
-    S["Source DB / API / files"] --> E["Extract"]
-    E --> L["Load raw vào nền tảng phân tích"]
-    L --> C["Transform: clean + standardize"]
-    C --> M["Transform: model + metrics"]
-    M --> G{"Quality gate"}
-    G -->|đạt| P["Publish"] --> V["Serving"]
-    G -->|lỗi| H["Hold candidate"]
-    O["Control plane"] -.-> E
-    O -.-> G
-    MD["Metadata + security + ownership"] -.-> L
-    MD -.-> P
-```
-
-Raw → staging → core → marts là các trách nhiệm logic.
-Chúng có thể nằm trên cùng engine hoặc phân bố trên nhiều thành phần khi workload yêu cầu.
-Quality checks nằm tại nhiều ranh giới; publish chỉ là quyết định cuối về release.
-Metadata và quyền truy cập xuyên suốt, không phải stage bổ sung sau modeling.
+Sau hai bài nghiệp vụ, đọc 02–06 để hiểu trách nhiệm, 07–08 để nối tech/case. Sau đó đọc sâu 09–11. Khi đang học [Python ingestion](../../../01_Foundation/01_Python/manual/README.md), đọc kèm 03/09; trước SQL modeling đọc 04/11; khi đã biết dbt/Airflow quay lại 10 để lần theo cả flow. [API contract](../../../01_Foundation/03_API/manual/01_http_to_raw_contract.md) và [format/schema drift](../../../02_Data_Storage/01_Data_Formats/manual/01_representation_schema_and_drift.md) giải thích source inputs cụ thể.
 
 ## Phạm vi ELT
 
@@ -93,7 +57,7 @@ Tài liệu ưu tiên ELT cho hệ thống phân tích nhưng giữ các ngoại
 | Lập trình và giao tiếp nguồn | Python, SQL, API/HTTP |
 | Nguồn giao dịch và quan hệ | PostgreSQL |
 | Compute phân tích gọn | DuckDB hoặc engine SQL phù hợp |
-| EL và transform framework | dlt; dbt theo adapter tương thích |
+| Công cụ nạp và biến đổi | [Chọn connector](../../../01_Foundation/03_API/manual/03_connector_selection.md) và dbt theo adapter tương thích |
 | Điều phối và triển khai | Airflow; Docker; CI/CD |
 | Lưu trữ | Raw tables hoặc files; JSON/CSV/Parquet; object storage khi cần |
 | Mở rộng | Warehouse/lakehouse theo volume, concurrency và governance |
