@@ -29,11 +29,11 @@ flowchart LR
     O -.-> Q
 ```
 
-Sơ đồ là một lựa chọn batch ELT, không phải yêu cầu luôn có Cloud Storage, dbt và Airflow cùng lúc. Có thể load batch từ file, ghi streaming bằng Storage Write API hoặc query external data; mỗi cách có contract và recovery riêng. [Loading options](https://docs.cloud.google.com/bigquery/docs/introduction#bigquery_storage).
+Sơ đồ là một lựa chọn batch ELT, không phải yêu cầu luôn có Cloud Storage, dbt và Airflow cùng lúc. Có thể load batch từ file, ghi streaming bằng Storage Write API hoặc query external data; mỗi cách có contract và recovery riêng. [Loading options](https://docs.cloud.google.com/bigquery/docs/introduction#bigquery-storage).
 
 ## Các quyết định cần học
 
-**Dataset/table/view/job.** Dataset là vùng tổ chức và quản lý quyền; table chứa dữ liệu, logical view giữ định nghĩa query, job là một lần thực hiện load/query/copy/export. Tách tên object với run ID để retry không bị hiểu nhầm thành một batch mới. [BigQuery resources](https://docs.cloud.google.com/bigquery/docs/introduction#bigquery_resources).
+**Dataset/table/view/job.** Dataset là vùng tổ chức và quản lý quyền; table chứa dữ liệu, logical view giữ định nghĩa query, job là một lần thực hiện load/query/copy/export. Tách tên object với run ID để retry không bị hiểu nhầm thành một batch mới. [BigQuery resources](https://docs.cloud.google.com/bigquery/docs/introduction#bigquery-resources).
 
 **Partition và clustering.** Chọn partition theo cách đọc và sửa dữ liệu; event date và ingestion date trả lời hai câu hỏi khác nhau. Filter phù hợp trên partition column giúp bỏ qua partition không cần đọc. Clustering tổ chức blocks theo các cột thường lọc; có thể kết hợp với partitioning. Không tạo partition theo từng customer ID chỉ vì đó là business key. [Partitioned tables](https://docs.cloud.google.com/bigquery/docs/partitioned-tables).
 
@@ -60,3 +60,5 @@ Phù hợp khi đã ở Google Cloud và cần SQL warehouse được quản lý
 Đọc trước: [SQL](../../../01_Foundation/02_SQL/manual/README.md), [modeling](../../03_Data_Warehouse/manual/01_modeling_for_questions.md), [incremental](../../../04_Data_Processing/00_ELT_Flow/manual/09_incremental_state_and_late_data.md). Đọc tiếp: [Looker](../../../05_System_Design_And_Ops/04_BI_And_Semantics/manual/README.md).
 
 Nguồn chính thức đối chiếu **08/12/2026** ở từng phần; pricing, quotas và integrations phải kiểm tra lại theo region và cấu hình thực tế.
+
+[Đi sâu vào sự kiện GA4, mảng lồng nhau và cập nhật muộn](01_event_export.md) · [Các lựa chọn lưu trữ](../../README.md).
