@@ -66,3 +66,5 @@ Table time travel là trạng thái lưu trữ; SCD mô hình hóa history nghi�
 ## Điều kiện hiểu đủ để thiết kế
 
 Bạn mô tả mỗi bảng bằng một câu grain; chỉ ra key scope/JOIN cardinality; giải thích metric cộng theo trục nào; chọn current/history vì một câu hỏi cụ thể. Model phù hợp khi vừa trả lời câu hỏi vừa truy vết/đối soát được, không chỉ vì tên bắt đầu bằng `fct_` hoặc `dim_`.
+
+[Tiếp theo · dimension dùng chung, phân bổ và sửa lịch sử](02_shared_dimensions_and_history.md) · [Kho dữ liệu](README.md).

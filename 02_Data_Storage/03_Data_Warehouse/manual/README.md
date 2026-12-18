@@ -49,8 +49,15 @@ Load orders/items/refunds vào raw schema. Từ raw tạo typed staging, tổng 
 
 [dbt models](https://docs.getdbt.com/docs/build/models) mô tả phần transform của ELT. [BigQuery overview](https://docs.cloud.google.com/bigquery/docs/introduction) và [Snowflake architecture](https://docs.snowflake.com/en/user-guide/intro-key-concepts) là hai ví dụ nền tảng, không phải yêu cầu học cả hai.
 
+## Đọc theo quyết định
+
+1. [Dùng fact, dimension và snapshot cho câu hỏi nào?](01_modeling_for_questions.md)
+2. [Khi nào cần bridge, chiều dùng chung và hai trục thời gian?](02_shared_dimensions_and_history.md)
+
 ## Khi nào đã hiểu?
 
 Bạn truy metric từ mart về fact, staging và source batch; giải thích nơi chạy SQL, tránh JOIN nhân tiền, giữ lịch sử cần thiết và điều kiện publish. Thay tên warehouse không làm mất các trách nhiệm đó.
 
 Nguồn công nghệ đối chiếu ngày **26/10/2026**.
+
+[Tra cứu lớp lưu trữ](../../README.md).
