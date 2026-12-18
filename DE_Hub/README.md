@@ -1,27 +1,32 @@
-# Thứ tự đọc DE · từ câu hỏi đến kiến trúc vận hành
+# Lộ trình DE · từ câu hỏi tới quyết định
 
-Đây là lộ trình chính duy nhất. Đọc theo **00 → 06**; trong mỗi mảng đi theo số chương. Tài liệu giải thích cơ chế, input/output, flow, cách dùng và case; không yêu cầu hoàn thành một kho bài tập hoặc học hết mọi API.
+[Thư viện](../README.md) · [Nguồn và chủ đề được chọn](sources.md) · [Tra theo lỗi từng công nghệ](../05_System_Design_And_Ops/manual/04_stack_decisions.md)
 
-[Học trên DE Atlas](http://127.0.0.1:4173/#learn) hoặc đọc trực tiếp bên dưới. Dùng [bảng tra theo lỗi của từng stack](../05_System_Design_And_Ops/manual/04_stack_decisions.md) để chọn bài đi sâu. Ba tình huống đi xuyên lộ trình đều dùng dữ liệu giả lập.
+**Core 00–05** theo một lô dữ liệu đến khi người dùng đọc được kết quả. **Advanced 06 và các nhánh** dành cho trường hợp phải xử lý lịch sử, tải lớn, nhiều consumer hoặc cần bằng chứng mạnh hơn cho quyết định. Các bước ở đây là thứ tự đọc, độc lập với số thư mục. [Nhánh AI/ML](../06_AI_ML_For_DE/README.md) có thể đọc ngay sau Core. [Tra cứu riêng phần nghiệp vụ và insight](../00_Business_And_Insight/README.md).
 
-| Domain | Kết quả cần giải thích | Điều kiện giữ bản trước |
+| Muốn lần theo một ví dụ | Điểm vào | Điểm đối chiếu |
 | --- | --- | --- |
-| Bán lẻ | Cùng ngày bán, sau hoàn tiền tổng còn 210.000 VND | Thiếu một line so với manifest |
-| SaaS | Hai trong ba tài khoản còn trả phí dù số cuối kỳ vẫn là ba | Thiếu tập tài khoản ở mốc cuối |
-| Giao vận | Chỉ một trong ba kiện đến hạn giao đúng giờ | Thiếu phân vùng quét |
+| Bán lẻ | [Ngày bán và hoàn tiền](../00_Business_And_Insight/manual/02_business_domains.md) | [Hai ngày bán cộng lại 210.000 VND](../04_Data_Processing/00_ELT_Flow/manual/10_ingest_to_publish_case.md) |
+| SaaS | [Tập tài khoản ở hai mốc](../00_Business_And_Insight/manual/02_business_domains.md) | [Còn 2 trong 3 tài khoản cũ](../01_Foundation/02_SQL/manual/06_sql_case_and_reconciliation.md) |
+| Giao vận | [Tập kiện đến hạn](../00_Business_And_Insight/manual/02_business_domains.md) | [1 trong 3 kiện đúng giờ](../04_Data_Processing/01_dbt/manual/06_sales_elt_case.md) |
+| Hành vi sản phẩm | [Từ xem đến so sánh laptop](../05_System_Design_And_Ops/cases/product_funnel.md) | [4 phiên có cả hai bước, 2 phiên đúng thứ tự](../01_Foundation/02_SQL/manual/07_ordered_funnel_and_cohorts.md) |
 
-## 00 · Có ngữ cảnh trước khi chọn tech
+**Theo một dự án từ đầu đến cuối** → [LapLapTech](../07_LapLapTech_Pipeline/README.md) → [chốt câu hỏi](../07_LapLapTech_Pipeline/02_Business_Questions_And_Insights/README.md) → [chọn grain](../07_LapLapTech_Pipeline/03_Grain_And_Metrics/README.md) → [lý do chọn stack](../07_LapLapTech_Pipeline/04_Tech_Stack/README.md) → [kiến trúc](../07_LapLapTech_Pipeline/05_System_Architecture/README.md) → [điều kiện thay đổi](../07_LapLapTech_Pipeline/08_When_To_Change/README.md).
 
-1. [Focus question và insight](../04_Data_Processing/00_ELT_Flow/manual/00_focus_question_and_insight.md): ai quyết định gì, thông tin cần tìm và điều chưa biết.
-2. [Metric, grain và contract](../04_Data_Processing/00_ELT_Flow/manual/01_metrics_grain_contract.md): thế nào là đúng; một row đại diện gì; keys/time/currency/scope.
-3. [Ba domain](../04_Data_Processing/00_ELT_Flow/manual/12_business_domains.md) để so transaction, periodic snapshot và accumulating snapshot.
-4. [Architecture và stage I/O](../04_Data_Processing/00_ELT_Flow/manual/02_elt_architecture_and_stage_io.md): source → extract/load raw → clean/model → gate/publish → serving.
+## 00 · Quyết định, chỉ số và kiến trúc
 
-Mốc hiểu: giải thích được vì sao cần raw, clean/model khác nhau ở đâu và decision nào hệ thống phục vụ. Insight kết luận cần evidence; trước đó chỉ chốt question/hypothesis/insight cần tìm.
+1. [Focus question và insight](../00_Business_And_Insight/manual/00_focus_question_and_insight.md): ai quyết định gì, thông tin cần tìm và điều chưa biết.
+2. [Metric, grain và contract](../00_Business_And_Insight/manual/01_metrics_grain_contract.md): thế nào là đúng; một row đại diện gì; keys/time/currency/scope.
+3. [Nghiên cứu domain](../00_Business_And_Insight/manual/05_domain_discovery.md) và [so sánh cửa hàng với sàn, nền tảng đặt phòng với khách sạn, giữ khách với giữ giá trị](../00_Business_And_Insight/cases/same_data_different_decisions.md).
+4. [Ba domain](../00_Business_And_Insight/manual/02_business_domains.md) để so transaction, periodic snapshot và accumulating snapshot.
+5. [Architecture và stage I/O](../04_Data_Processing/00_ELT_Flow/manual/02_elt_architecture_and_stage_io.md): source → extract/load raw → clean/model → gate/publish → serving.
+6. [Chọn stack và tính tổng chi phí](../05_System_Design_And_Ops/manual/06_selecting_a_stack.md) → [giữ hay đổi stack của LapLapTech](../05_System_Design_And_Ops/cases/stack_tradeoffs.md) → [chọn batch, lô nhỏ hay luồng sự kiện](../05_System_Design_And_Ops/cases/dispatch_and_reporting.md).
+
+[Từ cây KPI đến chi phí trên mỗi khách](../00_Business_And_Insight/manual/03_metric_tree_and_unit_economics.md) giúp tách số đơn, giá trị đơn và hoàn tiền. Nếu kết quả thay đổi, xác định cần kiểm dữ liệu gì trước khi điều chỉnh ngân sách.
 
 Khi chuyển sang ingestion/modeling, đọc tiếp [03 · Ingestion và raw](../04_Data_Processing/00_ELT_Flow/manual/03_extract_load_raw.md) và [04 · Clean/standardize](../04_Data_Processing/00_ELT_Flow/manual/04_clean_standardize.md). Đây là phần input contract mà Python/SQL/dbt sẽ cùng sử dụng.
 
-## 01 · Python: nhận đủ dữ liệu và kiểm soát việc chạy
+## 01 · Nhận dữ liệu bằng Python và kiểm soát việc chạy
 
 | Chương | Nội dung | Mốc hiểu |
 | --- | --- | --- |
@@ -34,9 +39,11 @@ Khi chuyển sang ingestion/modeling, đọc tiếp [03 · Ingestion và raw](..
 
 Đi sâu theo nhu cầu: [HTTP → raw contract](../01_Foundation/03_API/manual/01_http_to_raw_contract.md), [bytes/types/formats/schema drift](../02_Data_Storage/01_Data_Formats/manual/01_representation_schema_and_drift.md), [lookback/incremental/dedup/watermark](../04_Data_Processing/00_ELT_Flow/manual/09_incremental_state_and_late_data.md).
 
+[Chọn connector theo cách đọc và ghi](../01_Foundation/03_API/manual/03_connector_selection.md) khi cần quản lý thay đổi, xóa và nạp lại. Với dữ liệu hành vi, xem [GA4 trên BigQuery](../02_Data_Storage/07_BigQuery/manual/01_event_export.md).
+
 Nếu nguồn là website, đọc [02 · Crawling/source collection](../01_Foundation/03_API/manual/02_crawling_and_source_collection.md): crawl tìm/duyệt pages, scrape lấy fields; ingestion chịu trách nhiệm raw commit/state/coverage. Không cần tạo một nhánh học riêng trùng Python/API.
 
-## 02 · SQL: làm cho dữ liệu có nghĩa và tính đúng
+## 02 · SQL và mô hình phân tích
 
 | Chương | Nội dung | Mốc hiểu |
 | --- | --- | --- |
@@ -47,13 +54,17 @@ Nếu nguồn là website, đọc [02 · Crawling/source collection](../01_Found
 | [05 · PostgreSQL architecture](../01_Foundation/02_SQL/manual/05_postgresql_architecture.md) | Read path, buffers/MVCC, indexes, plans và source extraction | Phân biệt đúng/nhanh và tác động của query lên nguồn |
 | [06 · Case và reconciliation](../01_Foundation/02_SQL/manual/06_sql_case_and_reconciliation.md) | Items/refunds/payments → line → order → day | Chứng minh grain/totals, biết giới hạn mỗi check |
 
-Đọc kèm [warehouse modeling](../02_Data_Storage/03_Data_Warehouse/manual/01_modeling_for_questions.md). Các ví dụ ghi rõ dialect/assumptions; không suy ra mọi engine có cùng casts, isolation hoặc transactional DDL.
+**Nhánh phân tích.** [07 · Funnel theo thứ tự và cohort D7](../01_Foundation/02_SQL/manual/07_ordered_funnel_and_cohorts.md) → [phân tích cơ cấu và thử nghiệm](../00_Business_And_Insight/manual/04_diagnosis_and_experiments.md).
+
+Đọc kèm [warehouse modeling](../02_Data_Storage/03_Data_Warehouse/manual/01_modeling_for_questions.md). Khi chuyển engine, kiểm lại phép ép kiểu, mức cô lập giao dịch và hành vi của DDL.
+
+Khi ghép nhiều nguồn, xem [ma trận quy trình, bridge và hai trục thời gian](../02_Data_Storage/03_Data_Warehouse/manual/02_shared_dimensions_and_history.md).
 
 Trước modeling, đọc [cleaning/schema evolution case](../04_Data_Processing/00_ELT_Flow/manual/11_cleaning_and_schema_evolution_case.md): input string/date/unit đổi, field/value swap, latest version lỗi và scope bị hold tác động trực tiếp tới số liệu cuối.
 
 Đối chiếu cách đọc [DuckDB và Parquet](../02_Data_Storage/10_DuckDB/manual/README.md) với PostgreSQL khi cần chạy trên laptop.
 
-## 03 · dbt: quản lý transformation project
+## 03 · Tổ chức mô hình và kiểm thử với dbt
 
 | Chương | Nội dung | Mốc hiểu |
 | --- | --- | --- |
@@ -66,7 +77,7 @@ Trước modeling, đọc [cleaning/schema evolution case](../04_Data_Processing
 
 Đọc SQL/grain trước. Học macro/Jinja để đọc và tái dùng SQL; custom materialization hoặc package framework phức tạp để khi có requirement. Chọn adapter/runtime tương thích theo deployment.
 
-## 04 · Airflow: điều phối một flow đã hiểu
+## 04 · Điều phối và phục hồi với Airflow
 
 | Chương | Nội dung | Mốc hiểu |
 | --- | --- | --- |
@@ -78,7 +89,21 @@ Trước modeling, đọc [cleaning/schema evolution case](../04_Data_Processing
 
 Đọc [Docker](../03_Orchestration_And_Deployment/02_Docker/manual/README.md), [CI/CD](../03_Orchestration_And_Deployment/03_CI_CD/manual/README.md), [Git](../01_Foundation/04_Git/manual/README.md), [runtime](../01_Foundation/05_Linux/manual/README.md) khi tới environment/deployment boundary.
 
-## 05 · Spark: hiểu execution rồi mới scale
+## 05 · Kiểm định, công bố và diễn giải kết quả
+
+[Khảo sát nguồn và kiểm tập khóa](../05_System_Design_And_Ops/01_Data_Quality/manual/01_profiling_and_quality_gates.md) → [đưa truy vấn vào bản phát hành](../03_Orchestration_And_Deployment/03_CI_CD/manual/01_query_to_release.md) → [kiểm nghĩa và quyền](../05_System_Design_And_Ops/02_Lineage_And_Catalog/manual/01_governance_and_metric_changes.md) → [dashboard và hành động](../05_System_Design_And_Ops/04_BI_And_Semantics/manual/01_dashboard_and_decisions.md).
+
+- [System concepts](../05_System_Design_And_Ops/manual/README.md): data/control plane, contracts, state, recovery, security và cost.
+- [Flow và các graph phối hợp](../05_System_Design_And_Ops/manual/01_reference_architectures.md): warehouse ELT, lakehouse/events, dbt graph → Airflow workflow → engine execution và evidence.
+- [Case architecture](../04_Data_Processing/00_ELT_Flow/manual/08_case_architectures.md): question → grain → stage I/O → trade-offs.
+- [Metadata/quality/operations](../04_Data_Processing/00_ELT_Flow/manual/06_metadata_quality_operations.md): owner, lineage, freshness, release và recovery.
+- [Ingest → freshness → build → reconcile → publish](../04_Data_Processing/00_ELT_Flow/manual/10_ingest_to_publish_case.md): đi qua từng stage bằng case sales/refund, source/ref, materialization, gate và failure/recovery cụ thể.
+
+Đến đây, hãy thử lần theo một bản ghi đến chỉ số cuối. Ở mỗi bước, xác định dữ liệu có thể bị mất hoặc nhân lên ở đâu, bằng chứng nào giúp điều tra và người dùng có thể quyết định gì.
+
+Chốt kiến trúc bằng [ước lượng dung lượng, chi phí, SLO và recovery](../05_System_Design_And_Ops/manual/03_design_review.md). Nếu nguồn chỉ trả trạng thái hiện tại, đọc Kafka rồi xem [CDC từ snapshot tới replay](../04_Data_Processing/03_Kafka/manual/01_cdc_and_replay.md).
+
+## 06 · Advanced với Spark và hệ phân tán
 
 Đọc phần mở đầu [Spark/PySpark](../04_Data_Processing/02_Spark/manual/README.md): Spark là engine, PySpark là Python API, Spark SQL xử lý structured data trong Spark.
 
@@ -91,24 +116,22 @@ Trước modeling, đọc [cleaning/schema evolution case](../04_Data_Processing
 
 Đọc SQL và flow trước; không cần cài cluster để hiểu architecture. [Kafka](../04_Data_Processing/03_Kafka/manual/README.md) và [Databricks](../04_Data_Processing/04_Databricks/manual/README.md) giải thích broker và platform khi ghép event/lakehouse architecture.
 
-## 06 · Ghép thành system architecture
+[Khôi phục khi nhiều worker và nhiều nơi ghi](../05_System_Design_And_Ops/manual/05_distributed_recovery.md) nối thứ tự dữ liệu, log, checkpoint và phát hành. Với truy vấn liên nguồn, xem [Trino](../04_Data_Processing/05_Trino/manual/README.md).
 
-Sau SQL/storage và phần compute cốt lõi, đọc [Trino](../04_Data_Processing/05_Trino/manual/README.md) khi case cần SQL query/federation trên nguồn hoặc lakehouse. Manual gồm coordinator/workers, connectors/catalogs, Spark/PySpark comparison, published-table case và giới hạn cross-source consistency; không bắt buộc thêm engine cho mọi case.
+## AI/ML cho DE · từ dữ liệu đã kiểm đến quyết định
 
-- [System concepts](../05_System_Design_And_Ops/manual/README.md): data/control plane, contracts, state, recovery, security và cost.
-- [Flow và các graph phối hợp](../05_System_Design_And_Ops/manual/01_reference_architectures.md): warehouse ELT, lakehouse/events, dbt graph → Airflow workflow → engine execution và evidence.
-- [Case architecture](../04_Data_Processing/00_ELT_Flow/manual/08_case_architectures.md): question → grain → stage I/O → trade-offs.
-- [Metadata/quality/operations](../04_Data_Processing/00_ELT_Flow/manual/06_metadata_quality_operations.md): owner, lineage, freshness, release và recovery.
-- [Ingest → freshness → build → reconcile → publish](../04_Data_Processing/00_ELT_Flow/manual/10_ingest_to_publish_case.md): đi qua từng stage bằng case sales/refund, source/ref, materialization, gate và failure/recovery cụ thể.
+Bắt đầu với [lập trình, toán và xử lý dữ liệu](../06_AI_ML_For_DE/manual/01_programming_math_and_data.md). Có hai đường đọc trong [bản đồ AI/ML](../06_AI_ML_For_DE/README.md).
 
-Mốc hiểu: lần theo một record tới metric cuối, chỉ ra nguyên nhân có thể thiếu/nhân data tại mỗi boundary và biết metadata nào dùng để điều tra. Phân biệt evidence đã biết, hypothesis và hành động cần đo tiếp.
+- **Dự đoán** → [chọn mục tiêu và đo sai số](../06_AI_ML_For_DE/manual/02_ml_and_evaluation.md) → [SQL dựng feature và label đúng thời điểm](../06_AI_ML_For_DE/manual/03_features_labels_and_time.md) → [batch, API và MLOps](../06_AI_ML_For_DE/manual/05_serving_and_mlops.md).
+- **Trợ lý dữ liệu** → [deep learning và embedding](../06_AI_ML_For_DE/manual/04_deep_learning_and_embeddings.md) → [RAG có dẫn chứng](../06_AI_ML_For_DE/manual/06_rag_pipeline.md) → [agent và MCP](../06_AI_ML_For_DE/manual/07_agents_and_mcp.md).
 
-Chốt kiến trúc bằng [ước lượng dung lượng, chi phí, SLO và recovery](../05_System_Design_And_Ops/manual/03_design_review.md). Nếu nguồn chỉ trả trạng thái hiện tại, đọc Kafka rồi xem [CDC từ snapshot tới replay](../04_Data_Processing/03_Kafka/manual/01_cdc_and_replay.md).
+Đối chiếu [ví điện tử, khách sạn, bán hàng đa kênh và trợ lý phân tích](../06_AI_ML_For_DE/cases/01_platform_comparison.md). Xem [trợ lý laptop](../06_AI_ML_For_DE/cases/02_laptop_assistant.md) để biết khi nào có thể trả lời một phần và khi nào phải giữ kết quả.
 
-## Nhánh mở rộng · chọn theo requirement
+## Nhánh nâng cao theo nhu cầu
 
 | Nhánh | Prerequisites | Thứ tự đọc |
 | --- | --- | --- |
+| Reverse ETL về CRM | Mart đã duyệt, định danh, quyền và điều kiện hiện tại | [Đồng bộ cờ và kiểm biên nhận](../05_System_Design_And_Ops/manual/01_reference_architectures.md) → [chống tác động trùng](../05_System_Design_And_Ops/manual/05_distributed_recovery.md) |
 | Lake tables/catalog | Formats, raw, lakehouse, commit/concurrency | [Iceberg](../02_Data_Storage/05_Iceberg/manual/README.md) → [Lakekeeper](../02_Data_Storage/06_Lakekeeper/manual/README.md), rồi writer/reader Spark/Trino theo case |
 | Stream có state | Event key/time, source replay, checkpoint và sink semantics | [Kafka](../04_Data_Processing/03_Kafka/manual/README.md) → [Flink](../04_Data_Processing/06_Flink/manual/README.md) |
 | ML feature serving | Canonical models/history, availability time, consumer feature contract | [Feast](../04_Data_Processing/07_Feast/manual/README.md): offline/online và point-in-time retrieval |
@@ -116,13 +139,11 @@ Chốt kiến trúc bằng [ước lượng dung lượng, chi phí, SLO và rec
 | Lineage/catalog | Dataset identity, model graph, runtime IDs/artifacts | [OpenLineage + DataHub](../05_System_Design_And_Ops/02_Lineage_And_Catalog/manual/README.md) |
 | Change delivery và operations | Git/runtime, versioned artifacts, run/release evidence | [CI/CD + Jenkins](../03_Orchestration_And_Deployment/03_CI_CD/manual/README.md), [Loki + Grafana](../05_System_Design_And_Ops/03_Observability/manual/README.md) |
 
-Đọc [nhánh, trade-offs và case tích hợp](../05_System_Design_And_Ops/manual/02_extensions_and_learning_order.md) trước khi ghép tools. Learning graph trên [web local](http://127.0.0.1:4173) hiển thị main path và nhánh; [hướng dẫn chạy](../local-app/README.md). Publish/serving là trách nhiệm phải hiểu kể cả khi chưa dùng dbt, Airflow hoặc Spark. Không cần hoàn thành mọi nhánh để có pipeline đúng.
+Đọc [nhánh, trade-offs và case tích hợp](../05_System_Design_And_Ops/manual/02_extensions_and_learning_order.md) trước khi ghép tools. Publish/serving là trách nhiệm phải hiểu kể cả khi chưa dùng dbt, Airflow hoặc Spark. Không cần hoàn thành mọi nhánh để có pipeline đúng.
 
-Các additions được rà theo nguồn chính thức **08/12/2026**; source dates của bài cũ giữ theo lần đối chiếu được ghi trong bài. Quality, lineage và observability hỗ trợ nhiều stages, không chỉ stage cuối.
+## Tra nhanh khái niệm
 
-## Tra nhanh khi gặp một concept
-
-Mở [Workspace project](http://127.0.0.1:4173/#projects) để mô hình hóa project thật: node/edge, tech stack, contract từng stage, checklist và snapshot file repo. [Hướng dẫn local](../local-app/README.md) giải thích nơi lưu model và giới hạn theo dõi. Model thiết kế không tự chứng minh trạng thái chạy.
+[Case study LapLapTech](../07_LapLapTech_Pipeline/README.md) đối chiếu mã nguồn ở commit `e6ac781` với [bản ghi ngày 08/12](../05_System_Design_And_Ops/cases/laplaptech_pipeline.md). Khi phân tích project mới, ghi câu hỏi, grain, stage, input/output và quyết định kiến trúc bằng Markdown trong thư mục chủ đề phù hợp.
 
 Nhánh nền tảng phân tích: [BigQuery](../02_Data_Storage/07_BigQuery/manual/README.md), [Redshift](../02_Data_Storage/08_Redshift/manual/README.md), [ClickHouse](../02_Data_Storage/09_ClickHouse/manual/README.md), [Databricks platform flow](../04_Data_Processing/04_Databricks/manual/01_platform_flow_and_publication.md) và [Looker/semantic layer](../05_System_Design_And_Ops/04_BI_And_Semantics/manual/README.md). Chọn theo workload và consumer, không cần học/cài cả stack cùng lúc.
 
@@ -144,4 +165,4 @@ Nhánh nền tảng phân tích: [BigQuery](../02_Data_Storage/07_BigQuery/manua
 | Python, SQL expression và UDF chạy ở đâu trong Spark? | [Spark · DataFrame và UDF](../04_Data_Processing/02_Spark/manual/02_dataframe_sql_and_layout.md) |
 | Một task xanh nhưng metric sai thì điều tra đâu? | [Ghép graph và evidence](../05_System_Design_And_Ops/manual/01_reference_architectures.md) |
 
-Các folders đánh số trong từng nhóm kiến thức; thứ tự đọc toàn repo là bảng 00–06 ở đây. Nguồn và ngày đối chiếu ghi ở từng bài; phần bổ sung được rà **27/10/2026**. Đây là tài liệu học kiến trúc; không khẳng định các services hoặc runtime đã triển khai cùng nhau.
+[Quay lại thư viện](../README.md) · [Bảng đối chiếu nguồn và nội dung](sources.md)
