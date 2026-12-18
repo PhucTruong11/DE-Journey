@@ -92,6 +92,6 @@ Không có source coverage có thể làm biến động ingestion bị hiểu t
 Business question xác định thông tin cần có; technical requirement mô tả cách hệ thống bảo đảm thông tin đó.
 Observation, hypothesis và causal conclusion có mức bằng chứng khác nhau.
 DE có thể xây đúng data product mà không có nhiệm vụ tự quyết định hành động kinh doanh.
-Xem [ba quyết định và phép tính theo domain](12_business_domains.md) sau khi đọc về grain. Đối chiếu 14/12/2026 với [quy trình thiết kế bốn bước của Kimball](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/four-4-step-design-process/).
+Xem [ba quyết định và phép tính theo domain](02_business_domains.md) sau khi đọc về grain. Đối chiếu 14/12/2026 với [quy trình thiết kế bốn bước của Kimball](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/four-4-step-design-process/).
 
 Tiếp: [01 · Metric, grain và contract](01_metrics_grain_contract.md).

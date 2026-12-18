@@ -90,4 +90,4 @@ JOIN sai grain có thể tạo bảng đầy đủ key nhưng phình số tiền
 Dùng profile hiện tại cho phân khúc lịch sử có thể đưa thông tin tương lai vào báo cáo.
 Cộng nhiều currencies hoặc đổi time basis mà giữ cùng tên metric làm mất nghĩa đối soát.
 Contract cần cho biết hai kết quả khác nhau do input/as-of hay do logic/metric version thay đổi.
-Tiếp: [02 · Architecture và stage I/O](02_elt_architecture_and_stage_io.md).
+Xem [ba domain và cách chốt mẫu số](02_business_domains.md) hoặc đi vào [kiến trúc và đầu vào, đầu ra từng bước](../../04_Data_Processing/00_ELT_Flow/manual/02_elt_architecture_and_stage_io.md).
