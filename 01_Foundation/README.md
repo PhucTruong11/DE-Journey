@@ -11,3 +11,7 @@
 Học để giải thích input/output và failure paths trong [flow ELT](../04_Data_Processing/00_ELT_Flow/manual/README.md). Không mở rộng sang toàn bộ OOP/design patterns, thuật toán phỏng vấn, NumPy/ML hay quản trị hệ điều hành trước khi case cần.
 
 [Roadmap](../DE_Hub/README.md).
+
+**Đi sâu theo nguồn và câu hỏi.** [Chọn cách đồng bộ API](03_API/manual/03_connector_selection.md) · [SQL cho funnel và cohort](02_SQL/manual/07_ordered_funnel_and_cohorts.md) · [Cách định nghĩa chỉ số](../00_Business_And_Insight/manual/01_metrics_grain_contract.md).
+
+Khi cần đưa dữ liệu vào mô hình, đọc [từ bảng SQL đến vector, NumPy và pandas](../06_AI_ML_For_DE/manual/01_programming_math_and_data.md).
