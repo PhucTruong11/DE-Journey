@@ -149,3 +149,5 @@ Giả sử trang 1 có hai line, trang 2 có một line. Lần thử thứ nhấ
 Tham khảo 14/12/2026 theo [Python JSON](https://docs.python.org/3/library/json.html) và [HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html). Chính sách checksum thuộc hợp đồng ví dụ.
 
 Quay lại [mục lục Python](README.md) · Tiếp [SQL cho DE](../../02_SQL/manual/README.md) · [API contract](../../03_API/manual/README.md).
+
+[So với cách dùng connector và kiểm xóa](../../03_API/manual/03_connector_selection.md) · [Đối soát theo từng khóa](../../../05_System_Design_And_Ops/01_Data_Quality/manual/01_profiling_and_quality_gates.md).
