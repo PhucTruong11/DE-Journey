@@ -52,4 +52,4 @@ Cân nhắc khi cần open tables, nhiều engines hoặc table management trên
 
 Bạn hiểu đủ khi giải thích được write được công bố ra sao, reader tìm bảng ở đâu, lỗi catalog/commit khác lỗi SQL thế nào và yêu cầu nào khiến kiến trúc này đáng dùng.
 
-Đọc tiếp: [Warehouse và modeling](../../03_Data_Warehouse/manual/README.md). Nguồn công nghệ đối chiếu ngày **26/10/2026**.
+Đọc tiếp: [01 · So sánh Data Warehouse, Data Lake và Lakehouse](01_warehouse_lake_lakehouse_comparison.md), [Apache Iceberg](../../05_Iceberg/manual/README.md), [Warehouse và modeling](../../03_Data_Warehouse/manual/README.md). Nguồn công nghệ đối chiếu ngày **26/10/2026**.

@@ -164,5 +164,7 @@ Nhánh nền tảng phân tích: [BigQuery](../02_Data_Storage/07_BigQuery/manua
 | Chạy theo asset update có bảo đảm data đủ không? | [Airflow · Assets](../03_Orchestration_And_Deployment/01_Airflow/manual/04_assets_and_event_scheduling.md) |
 | Python, SQL expression và UDF chạy ở đâu trong Spark? | [Spark · DataFrame và UDF](../04_Data_Processing/02_Spark/manual/02_dataframe_sql_and_layout.md) |
 | Một task xanh nhưng metric sai thì điều tra đâu? | [Ghép graph và evidence](../05_System_Design_And_Ops/manual/01_reference_architectures.md) |
+| Data Lake, Data Warehouse và Lakehouse khác nhau ra sao? | [So sánh 3 kiến trúc & Iceberg/Delta/Hudi](../02_Data_Storage/04_Data_Lakehouse/manual/01_warehouse_lake_lakehouse_comparison.md), [Zones & tránh Data Swamp](../02_Data_Storage/02_Data_Lake/manual/01_zones_layout_and_governance.md) |
+| Nên chọn Star Schema, Snowflake, Galaxy hay OBT? | [So sánh 5 lược đồ modeling & SQL mẫu](../02_Data_Storage/03_Data_Warehouse/manual/03_star_snowflake_galaxy_and_obt.md) |
 
 [Quay lại thư viện](../README.md) · [Bảng đối chiếu nguồn và nội dung](sources.md)
