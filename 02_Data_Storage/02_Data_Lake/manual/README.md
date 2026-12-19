@@ -50,4 +50,4 @@ Schema-on-read nghĩa là cấu trúc có thể áp khi đọc; không loại b�
 
 Bạn chỉ đúng nơi giữ bytes, nơi chạy SQL, cách xác định tập files được phép đọc và cách truy từ output về input. Bạn phân biệt lake có ownership/contract với một thư mục files không ai chịu trách nhiệm.
 
-Đọc tiếp: [Lakehouse](../../04_Data_Lakehouse/manual/README.md), [Warehouse ELT](../../03_Data_Warehouse/manual/README.md). Nguồn công nghệ đối chiếu ngày **26/10/2026**.
+Đọc tiếp: [01 · Zones, layout, partitioning và tránh Data Swamp](01_zones_layout_and_governance.md), [Lakehouse](../../04_Data_Lakehouse/manual/README.md), [Warehouse ELT](../../03_Data_Warehouse/manual/README.md). Nguồn công nghệ đối chiếu ngày **26/10/2026**.

@@ -53,6 +53,7 @@ Load orders/items/refunds vào raw schema. Từ raw tạo typed staging, tổng 
 
 1. [Dùng fact, dimension và snapshot cho câu hỏi nào?](01_modeling_for_questions.md)
 2. [Khi nào cần bridge, chiều dùng chung và hai trục thời gian?](02_shared_dimensions_and_history.md)
+3. [Star Schema, Snowflake, Galaxy hay One Big Table (OBT)?](03_star_snowflake_galaxy_and_obt.md)
 
 ## Khi nào đã hiểu?
 
