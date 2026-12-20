@@ -27,6 +27,7 @@ flowchart TD
 | [06 · Ingestion và modeling](06_Ingestion_And_Modeling/README.md) | Raw và Silver cùng lookback mà vẫn mất sự kiện ở đâu? |
 | [07 · Data quality và recovery](07_Quality_And_Recovery/README.md) | Đối soát chặn gì? Lỗi ở bảng Gold thứ 12 hoặc sau commit thì sao? |
 | [08 · Khi nào thay đổi](08_When_To_Change/README.md) | Đo gì trước khi đổi source, stack, cách publish hoặc thêm ML? |
+| [09 · Ca vận hành](09_Operations/README.md) | Tỷ lệ giảm vì dữ liệu, cách chia hay cache? Lần từ Overview về nguồn và kiểm trên hai ngày. |
 
 ## Đọc theo sự cố
 
@@ -41,3 +42,5 @@ flowchart TD
 Nguồn đối chiếu chính gồm [kiến trúc](https://github.com/PhucTruong11/laplaptech_pipeline/blob/e6ac781cab0fa3ba0f25ddadbf907a428231f8b3/docs/architecture/data_flow.md), [luồng DAG](https://github.com/PhucTruong11/laplaptech_pipeline/blob/e6ac781cab0fa3ba0f25ddadbf907a428231f8b3/infra/laplaptech/dags/laplaptech_pipeline.py), [hướng dẫn kiểm thử](https://github.com/PhucTruong11/laplaptech_pipeline/blob/e6ac781cab0fa3ba0f25ddadbf907a428231f8b3/docs/guides/testing.md) và [những giới hạn còn mở](https://github.com/PhucTruong11/laplaptech_pipeline/blob/e6ac781cab0fa3ba0f25ddadbf907a428231f8b3/docs/plans/roadmap.md). [Bản ghi kiến trúc cũ ngày 08/12](../05_System_Design_And_Ops/cases/laplaptech_pipeline.md) chỉ dùng để theo dõi thay đổi.
 
 [Thư viện DE](../README.md) · [Lộ trình](../DE_Hub/README.md)
+
+[Case tiếp theo · Stock_Prediction](../08_Stock_Prediction/README.md) · [So sánh hai dự án từ domain tới lựa chọn kiến trúc](../05_System_Design_And_Ops/cases/laplaptech_vs_stock_prediction.md)
