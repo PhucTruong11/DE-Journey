@@ -1,5 +1,7 @@
 # Data processing · flow và vai trò các tech
 
+**Vận hành** · [Từng bước từ nguồn đến bản công bố](00_ELT_Flow/manual/12_stack_handoffs.md) · [PySpark → Iceberg → Trino](02_Spark/manual/05_lakehouse_execution.md) · [Kafka → Flink và kết quả đến muộn](06_Flink/manual/01_trade_window_recovery.md)
+
 | Tech/chủ đề | Input → trách nhiệm → output | Đọc |
 | --- | --- | --- |
 | ELT lifecycle | Question/source → load raw, clean/model, publish → data product/insight | [Pipeline](00_ELT_Flow/manual/README.md) |
