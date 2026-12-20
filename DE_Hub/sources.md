@@ -2,6 +2,17 @@
 
 [Thư viện](../README.md) · [Lộ trình chính](README.md)
 
+## Mã nguồn hai case study
+
+| Case trong thư viện | Mốc mã đối chiếu | Đọc để kiểm chứng |
+| --- | --- | --- |
+| [LapLapTech](../07_LapLapTech_Pipeline/README.md) | [e6ac781](https://github.com/PhucTruong11/laplaptech_pipeline/tree/e6ac781cab0fa3ba0f25ddadbf907a428231f8b3) | Phiên-ngày, mô hình dbt, điều phối và giao dịch công bố Gold |
+| [Stock_Prediction](../08_Stock_Prediction/README.md) | [b23dc73](https://github.com/PhucTruong11/crypto-quantamental-pipeline/tree/b23dc7354b993ba850e974d13e18259f7416b8ec) | Hợp đồng nến, lịch sử nguồn, cập nhật theo receipt và test Silver |
+
+[Bài so sánh hai dự án](../05_System_Design_And_Ops/cases/laplaptech_vs_stock_prediction.md) phân biệt các lựa chọn đã có trong mã với phương án thay thế.
+
+## Nguồn tham khảo cho lộ trình
+
 Đợt tổng hợp 18/12/2026 dùng hai mốc cố định của **tunguyenn99**. Các liên kết dưới đây trỏ tới nguồn gốc từng chủ đề. Số liệu, câu hỏi, sơ đồ và truy vấn minh họa trong các bài bổ sung được biên soạn riêng cho DE Journey.
 
 ## Lộ trình theo vai trò → trách nhiệm trong pipeline
