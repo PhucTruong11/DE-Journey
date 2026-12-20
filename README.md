@@ -4,6 +4,8 @@ Bắt đầu từ **một quyết định cần dữ liệu**. Chọn đối tư
 
 **[Lộ trình Core và Advanced](DE_Hub/README.md)** · [Tra theo triệu chứng và công nghệ](05_System_Design_And_Ops/manual/04_stack_decisions.md) · [Bản đồ nguồn](DE_Hub/sources.md)
 
+**Theo một lượt chạy** → [Input, output và điểm kiểm tra từng bước](04_Data_Processing/00_ELT_Flow/manual/12_stack_handoffs.md) → [ca trực LapLapTech](07_LapLapTech_Pipeline/09_Operations/README.md) · [ca trực Stock_Prediction](08_Stock_Prediction/09_Operations/README.md) · [tra sự cố theo triệu chứng](05_System_Design_And_Ops/03_Observability/manual/01_pipeline_operations.md).
+
 ## Chọn một tình huống để đọc
 
 | Câu hỏi | Đọc theo thứ tự | Điều cần phân biệt |
@@ -14,6 +16,8 @@ Bắt đầu từ **một quyết định cần dữ liệu**. Chọn đối tư
 | Tổng khách trả phí đứng yên, có mất khách không? | [Hai mốc thuê bao](00_Business_And_Insight/manual/02_business_domains.md) → [SQL giao hai tập](01_Foundation/02_SQL/manual/06_sql_case_and_reconciliation.md) → [cohort D7](01_Foundation/02_SQL/manual/07_ordered_funnel_and_cohorts.md) | Khách mới có thể bù vào số khách rời đi |
 | Có bao nhiêu kiện đến hạn giao đúng giờ? | [Mốc cam kết](00_Business_And_Insight/manual/02_business_domains.md) → [giữ đủ mẫu số](04_Data_Processing/01_dbt/manual/06_sales_elt_case.md) → [điều phối khi đến muộn](03_Orchestration_And_Deployment/01_Airflow/manual/05_elt_case.md) | Thiếu bản ghi giao thành công khác với thiếu cả lô dữ liệu |
 | Người dùng có so sánh laptop sau khi xem? | [LapLapTech từ domain tới dashboard](07_LapLapTech_Pipeline/README.md) → [case mô phỏng](05_System_Design_And_Ops/cases/product_funnel.md) → [bàn giao kết quả](05_System_Design_And_Ops/04_BI_And_Semantics/manual/01_dashboard_and_decisions.md) | Có cả hai sự kiện chưa chứng minh đúng thứ tự hay có mua hàng |
+| Giá tăng mà phí giao thức giảm, số liệu đã đủ chưa? | [Stock_Prediction](08_Stock_Prediction/README.md) → [kiểm tra hai kỳ phí](08_Stock_Prediction/02_Business_Questions_And_Insights/README.md) → [đối soát Silver](08_Stock_Prediction/07_Quality_And_Recovery/README.md) | Tổng một phần, giá trị 0 và chỉ số thiếu có ý nghĩa khác nhau |
+| Vì sao hai dự án cùng dùng Python và dbt lại chọn kiến trúc khác nhau? | [So sánh LapLapTech và Stock_Prediction](05_System_Design_And_Ops/cases/laplaptech_vs_stock_prediction.md) | Giao dịch công bố 12 bảng và khả năng tái hiện dữ liệu tại giờ chốt giải quyết hai nhu cầu khác nhau |
 | Nên dùng SQL, ML hay trợ lý AI? | [Cách chọn theo câu hỏi](06_AI_ML_For_DE/README.md) → [bốn kiến trúc tham khảo](06_AI_ML_For_DE/cases/01_platform_comparison.md) → [trợ lý laptop](06_AI_ML_For_DE/cases/02_laptop_assistant.md) | Kết quả đã ghi nhận, dự đoán và tác động của can thiệp cần bằng chứng riêng |
 
 ## Core · từ nhu cầu đến số liệu dùng được
@@ -52,6 +56,7 @@ Sơ đồ dùng ELT cho phần dữ liệu được phép lưu ở đích. Khi c
 | [05 · Thiết kế và vận hành](05_System_Design_And_Ops/README.md) | Chất lượng, lineage, quản trị, quan sát, BI, chi phí, khôi phục và case dự án |
 | [06 · AI/ML cho DE](06_AI_ML_For_DE/README.md) | Toán và dữ liệu, đánh giá ML, feature và nhãn, deep learning, MLOps, RAG, agent và MCP |
 | [07 · Case study LapLapTech](07_LapLapTech_Pipeline/README.md) | Domain, insight, 12 bảng Gold, lựa chọn stack, kiến trúc, ELT, phục hồi và điều kiện thay đổi |
+| [08 · Case study Stock_Prediction](08_Stock_Prediction/README.md) | Crypto & DeFi, nến và snapshot, đối soát liên sàn, Parquet, DuckDB, Silver và [so sánh với LapLapTech](05_System_Design_And_Ops/cases/laplaptech_vs_stock_prediction.md) |
 
 ## Advanced · mở đúng nhánh khi gặp giới hạn
 
