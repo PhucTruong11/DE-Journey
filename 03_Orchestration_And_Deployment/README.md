@@ -1,5 +1,7 @@
 # Orchestration và deployment cho DE
 
+**Vận hành** · [Tra một lần chạy từ Airflow tới artifact dbt](01_Airflow/manual/06_airflow_dbt_release.md) · [Từ cảnh báo đến khôi phục](../05_System_Design_And_Ops/03_Observability/manual/01_pipeline_operations.md)
+
 | Chủ đề | Vai trò | Đọc |
 | --- | --- | --- |
 | Airflow | DAG/tasks, assets/events, dependencies, logical intervals, retry/backfill và run state | [Airflow](01_Airflow/manual/README.md) |

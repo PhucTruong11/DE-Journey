@@ -1,5 +1,7 @@
 # dbt — resource system từ SQL model đến history, tests và execution
 
+**Vận hành** · [Tra một lần chạy từ Airflow tới artifact dbt](../../../03_Orchestration_And_Deployment/01_Airflow/manual/06_airflow_dbt_release.md) · [Ca trực Stock_Prediction](../../../08_Stock_Prediction/09_Operations/README.md)
+
 dbt tổ chức transformation resources, dependencies, tests và metadata.
 Với SQL models, SQL được thực thi bởi target engine qua adapter.
 Ingestion dữ liệu nghiệp vụ thuộc loader; seed là cơ chế riêng để load reference CSV nhỏ được quản lý cùng project.
