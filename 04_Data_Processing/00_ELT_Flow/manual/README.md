@@ -1,6 +1,8 @@
 # ELT · từ hợp đồng nguồn đến bản dữ liệu được duyệt
 
-Đọc [Business và insight](../../../00_Business_And_Insight/README.md) để chọn câu hỏi và grain. Các chương 02–11 dưới đây nối tiếp hai bước nghiệp vụ 00–01.
+**Vận hành** · [Từng bước từ nguồn đến bản công bố](12_stack_handoffs.md)
+
+Đọc [Business và insight](../../../00_Business_And_Insight/README.md) để chọn câu hỏi và grain. Các chương 02–12 nối tiếp hai bước nghiệp vụ 00–01.
 
 ```mermaid
 flowchart LR

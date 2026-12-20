@@ -1,5 +1,7 @@
 # Spark · thứ tự học compute phân tán cho DE
 
+**Vận hành** · [PySpark → Iceberg → Trino](05_lakehouse_execution.md)
+
 Spark là compute engine để xử lý datasets bằng SQL/DataFrame và các APIs phù hợp. Học cách thực thi, schema/grain, data movement, recovery và case; không học toàn bộ RDD/MLlib/GraphX hoặc mọi tuning option.
 
 ## Spark, Spark SQL và PySpark

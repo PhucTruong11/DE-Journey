@@ -1,5 +1,7 @@
 # Observability · Loki, Grafana và metrics cho DE
 
+**Vận hành** · [Từ cảnh báo đến khôi phục](01_pipeline_operations.md)
+
 **Đọc trước:** [system architecture](../../manual/README.md), [run/release state](../../../04_Data_Processing/00_ELT_Flow/manual/06_metadata_quality_operations.md), [Airflow recovery](../../../03_Orchestration_And_Deployment/01_Airflow/manual/03_scheduling_and_recovery.md).
 **Mục tiêu:** biết flow đang trễ/sai ở đâu, tìm đúng run/input/release và phân biệt hạ tầng khỏe với dữ liệu đúng.
 Đây là architecture tham chiếu; không chạy một stack giám sát trong repo học tập.

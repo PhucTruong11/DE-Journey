@@ -1,5 +1,7 @@
 # Airflow — hiểu control plane trước khi đọc DAG
 
+**Vận hành** · [Tra một lần chạy từ Airflow tới artifact dbt](06_airflow_dbt_release.md)
+
 Airflow điều phối workflows có dependencies, lịch, trạng thái thực thi và recovery.
 Nó gọi Python ingestion, dbt, SQL hoặc Spark jobs; không thay các engine xử lý và không phải data warehouse.
 

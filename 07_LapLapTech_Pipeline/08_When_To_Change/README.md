@@ -53,3 +53,5 @@ Ví dụ phân bổ 15 phút tính từ khi nguồn nhận gồm 2 phút nguồn
 **Kết luận cho câu hỏi về nút so sánh.** Bước hợp lý đầu tiên là kiểm tracking và dựng chỉ số có thứ tự trên Silver. Nếu nhu cầu vẫn là phân tích theo ngày, công việc này chưa đòi đổi PostgreSQL, Airflow hay thêm luồng sự kiện.
 
 [Roadmap của dự án](https://github.com/PhucTruong11/laplaptech_pipeline/blob/e6ac781cab0fa3ba0f25ddadbf907a428231f8b3/docs/plans/roadmap.md) · [Khung chọn stack](../../05_System_Design_And_Ops/manual/06_selecting_a_stack.md) · [Mục lục LapLapTech](../README.md)
+
+[Tiếp theo · 09 · Ca vận hành và SQL kiểm tra](../09_Operations/README.md)

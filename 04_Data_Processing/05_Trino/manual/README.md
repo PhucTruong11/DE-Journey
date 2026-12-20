@@ -1,5 +1,7 @@
 # Trino · SQL query engine trong kiến trúc DE
 
+**Vận hành** · [PySpark → Iceberg → Trino](../../02_Spark/manual/05_lakehouse_execution.md)
+
 Trino là distributed SQL query engine, truy cập dữ liệu qua connectors và có thể query nhiều nguồn trong một câu SQL. Học sau SQL/grain và storage/table formats; đọc cạnh [Spark/PySpark](../../02_Spark/manual/README.md) để hiểu vai trò compute. Tài liệu này mô tả thiết kế tham chiếu, không phải cluster đã cài trong repo.
 
 ## 1. Input → compute → output

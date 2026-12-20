@@ -1,5 +1,7 @@
 # Kafka · event log, transport và replay
 
+**Vận hành** · [Kafka → Flink và kết quả đến muộn](../../06_Flink/manual/01_trade_window_recovery.md)
+
 Kafka là nền tảng event streaming. Trong sơ đồ này, **Kafka broker** giữ/phân phối records; consumer hoặc processing engine áp business logic. Kafka Streams là thư viện xử lý riêng trong ecosystem. [Kafka introduction](https://kafka.apache.org/intro/).
 
 ## Vai trò và input/output

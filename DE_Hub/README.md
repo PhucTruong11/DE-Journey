@@ -13,6 +13,18 @@
 
 **Theo một dự án từ đầu đến cuối** → [LapLapTech](../07_LapLapTech_Pipeline/README.md) → [chốt câu hỏi](../07_LapLapTech_Pipeline/02_Business_Questions_And_Insights/README.md) → [chọn grain](../07_LapLapTech_Pipeline/03_Grain_And_Metrics/README.md) → [lý do chọn stack](../07_LapLapTech_Pipeline/04_Tech_Stack/README.md) → [kiến trúc](../07_LapLapTech_Pipeline/05_System_Architecture/README.md) → [điều kiện thay đổi](../07_LapLapTech_Pipeline/08_When_To_Change/README.md).
 
+**Theo một nến từ API đến Silver** → [Stock_Prediction](../08_Stock_Prediction/README.md) → [phạm vi phân tích](../08_Stock_Prediction/01_Domain/README.md) → [grain và SQL](../08_Stock_Prediction/03_Grain_And_Metrics/README.md) → [kiến trúc lake](../08_Stock_Prediction/05_System_Architecture/README.md) → [nạp tăng dần](../08_Stock_Prediction/06_Ingestion_And_Modeling/README.md) → [đối soát](../08_Stock_Prediction/07_Quality_And_Recovery/README.md).
+
+**Đặt hai dự án cạnh nhau** → [từ câu hỏi nghiệp vụ đến quyết định chọn PostgreSQL hoặc Parquet và DuckDB](../05_System_Design_And_Ops/cases/laplaptech_vs_stock_prediction.md).
+
+## Đọc theo luồng vận hành
+
+| Muốn hiểu | Đọc theo thứ tự |
+| --- | --- |
+| Core · một lượt chạy | [Từ nguồn tới người đọc](../04_Data_Processing/00_ELT_Flow/manual/12_stack_handoffs.md) → [Airflow, Docker và dbt](../03_Orchestration_And_Deployment/01_Airflow/manual/06_airflow_dbt_release.md) → [kiểm độ trễ và sự cố](../05_System_Design_And_Ops/03_Observability/manual/01_pipeline_operations.md) |
+| Cùng quy trình, hai domain | [Phiên-ngày và phiên Gold](../07_LapLapTech_Pipeline/09_Operations/README.md) ↔ [Nến đóng, receipt và độ phủ phí](../08_Stock_Prediction/09_Operations/README.md) |
+| Advanced · khi yêu cầu thay đổi | [Spark ghi bảng, Trino đọc cùng snapshot](../04_Data_Processing/02_Spark/manual/05_lakehouse_execution.md) · [Kafka và Flink sửa cửa sổ trễ](../04_Data_Processing/06_Flink/manual/01_trade_window_recovery.md) |
+
 ## 00 · Quyết định, chỉ số và kiến trúc
 
 1. [Focus question và insight](../00_Business_And_Insight/manual/00_focus_question_and_insight.md): ai quyết định gì, thông tin cần tìm và điều chưa biết.

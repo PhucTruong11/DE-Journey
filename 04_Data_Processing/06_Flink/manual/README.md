@@ -1,5 +1,7 @@
 # Apache Flink · stateful stream processing
 
+**Vận hành** · [Kafka → Flink và kết quả đến muộn](01_trade_window_recovery.md)
+
 **Vai trò:** engine xử lý computations có state trên bounded/unbounded streams. Học sau [Kafka/events](../../03_Kafka/manual/README.md), [event time/watermark/checkpoint](../../00_ELT_Flow/manual/09_incremental_state_and_late_data.md) và grain/key của case.
 
 | Input | Trách nhiệm | Output |
