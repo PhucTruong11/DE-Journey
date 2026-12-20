@@ -1,5 +1,7 @@
 # Thiết kế và vận hành hệ thống dữ liệu
 
+**Vận hành** · [Từ cảnh báo đến khôi phục](03_Observability/manual/01_pipeline_operations.md) · [Ca trực LapLapTech](../07_LapLapTech_Pipeline/09_Operations/README.md) · [Ca trực Stock_Prediction](../08_Stock_Prediction/09_Operations/README.md)
+
 Một pipeline phục vụ được người dùng khi kết quả đúng phạm vi, đúng thời điểm và có thể giải thích hoặc phục hồi. Đọc lần lượt ba phần dưới đây khi thiết kế mới. Khi có sự cố, tra [công nghệ theo triệu chứng](manual/04_stack_decisions.md).
 
 **Nếu đang chọn stack cho dự án mới**, bắt đầu từ [nghiên cứu domain](../00_Business_And_Insight/manual/05_domain_discovery.md) → [lọc phương án và tính chi phí](manual/06_selecting_a_stack.md) → [so sánh bốn phương án cho dữ liệu laptop](cases/stack_tradeoffs.md) → [xác định khi nào cần streaming](cases/dispatch_and_reporting.md).
@@ -27,6 +29,8 @@ Một pipeline phục vụ được người dùng khi kết quả đúng phạm
 ## 3. Tách bằng chứng dự án khỏi phương án thiết kế
 
 [Case study LapLapTech](../07_LapLapTech_Pipeline/README.md) phân tích từ domain đến công bố Gold và thời điểm cần đổi stack theo mã nguồn ở commit `e6ac781`.
+
+[Case study Stock_Prediction](../08_Stock_Prediction/README.md) theo dữ liệu Crypto & DeFi từ API tới Silver ở commit `b23dc73`. [So sánh hai dự án](cases/laplaptech_vs_stock_prediction.md) giải thích vì sao cùng một yêu cầu nạp bù và cùng công cụ dbt lại có cách xử lý khác nhau.
 
 [Kiến trúc LapLapTech đã lưu](cases/laplaptech_pipeline.md) ghi nhận mô hình tại thời điểm lưu. [Luồng xem và so sánh laptop](cases/product_funnel.md) dùng sự kiện giả lập để đánh giá một phương án phân tích. [Trợ lý phân tích laptop](../06_AI_ML_For_DE/cases/02_laptop_assistant.md) mở rộng cùng bộ sự kiện để phân biệt kết quả SQL, dự đoán và tác động của can thiệp. Các tài liệu này không mô tả trạng thái chạy hiện tại.
 
