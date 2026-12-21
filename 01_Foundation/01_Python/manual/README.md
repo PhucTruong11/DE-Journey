@@ -1,4 +1,4 @@
-# Python cho Data Engineering · đọc theo 01 → 04
+# Python cho Data Engineering · đọc theo 01 → 05
 
 Theo dõi một trang dữ liệu từ lúc nhận đến lúc được xác nhận đã lưu. Khi cần kiểm tra cách parse, xem [Python JSON](https://docs.python.org/3/library/json.html) và [Python CSV](https://docs.python.org/3/library/csv.html), đối chiếu 14/12/2026.
 
@@ -12,6 +12,7 @@ Python nối source với raw, kiểm soát I/O và trạng thái ingestion. Hư
 | 02 | [JSON, CSV, Parquet và I/O](02_data_io_and_reliability.md) | Đọc/ghi đúng contract, giới hạn memory, tiền/thời gian và hành vi HTTP |
 | 03 | [State và recovery](03_state_and_recovery.md) | Cursor, ties, commit, idempotency, retry, replay và run metadata |
 | 04 | [Case ingestion orders API](04_ingestion_case.md) | Ghép các concept thành API → raw → target SQL, có input/output và failure cases |
+| 05 | [Giới hạn tài nguyên và retry](05_bounded_ingestion_and_retries.md) | Bộ nhớ, quota chung, ghi mất phản hồi và xác nhận trang liên tục |
 
 Đọc theo thứ tự này vì code gọi nguồn chỉ là một phần của ingestion: record semantics quyết định parsing, parsing ảnh hưởng raw contract, còn recovery quyết định dữ liệu có bị mất/trùng khi chạy lại hay không.
 
