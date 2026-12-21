@@ -4,6 +4,8 @@ Bắt đầu từ **một quyết định cần dữ liệu**. Chọn đối tư
 
 **[Lộ trình Core và Advanced](DE_Hub/README.md)** · [Tra theo triệu chứng và công nghệ](05_System_Design_And_Ops/manual/04_stack_decisions.md) · [Bản đồ nguồn](DE_Hub/sources.md)
 
+**[Luyện phỏng vấn DE](09_DE_Interview/README.md)** · [Viết SQL và Python](09_DE_Interview/10_live_coding.md) · [Bảo vệ hai dự án](09_DE_Interview/08_projects.md) · [Ba buổi phỏng vấn mô phỏng](09_DE_Interview/11_mock_interviews.md)
+
 **Theo một lượt chạy** → [Input, output và điểm kiểm tra từng bước](04_Data_Processing/00_ELT_Flow/manual/12_stack_handoffs.md) → [ca trực LapLapTech](07_LapLapTech_Pipeline/09_Operations/README.md) · [ca trực Stock_Prediction](08_Stock_Prediction/09_Operations/README.md) · [tra sự cố theo triệu chứng](05_System_Design_And_Ops/03_Observability/manual/01_pipeline_operations.md).
 
 ## Chọn một tình huống để đọc
@@ -57,6 +59,7 @@ Sơ đồ dùng ELT cho phần dữ liệu được phép lưu ở đích. Khi c
 | [06 · AI/ML cho DE](06_AI_ML_For_DE/README.md) | Toán và dữ liệu, đánh giá ML, feature và nhãn, deep learning, MLOps, RAG, agent và MCP |
 | [07 · Case study LapLapTech](07_LapLapTech_Pipeline/README.md) | Domain, insight, 12 bảng Gold, lựa chọn stack, kiến trúc, ELT, phục hồi và điều kiện thay đổi |
 | [08 · Case study Stock_Prediction](08_Stock_Prediction/README.md) | Crypto & DeFi, nến và snapshot, đối soát liên sàn, Parquet, DuckDB, Silver và [so sánh với LapLapTech](05_System_Design_And_Ops/cases/laplaptech_vs_stock_prediction.md) |
+| [09 · Luyện phỏng vấn DE](09_DE_Interview/README.md) | 72 câu theo chủ đề, 72 câu hỏi tiếp, 6 bài viết code và 3 buổi mô phỏng có thang điểm |
 
 ## Advanced · mở đúng nhánh khi gặp giới hạn
 

@@ -2,6 +2,8 @@
 
 [Thư viện](../README.md) · [Nguồn và chủ đề được chọn](sources.md) · [Tra theo lỗi từng công nghệ](../05_System_Design_And_Ops/manual/04_stack_decisions.md)
 
+[Luyện phỏng vấn theo chủ đề](../09_DE_Interview/README.md) · [Tự kiểm tra SQL và Python](../09_DE_Interview/10_live_coding.md) · [Thiết kế và bảo vệ kiến trúc](../09_DE_Interview/11_mock_interviews.md)
+
 **Core 00–05** theo một lô dữ liệu đến khi người dùng đọc được kết quả. **Advanced 06 và các nhánh** dành cho trường hợp phải xử lý lịch sử, tải lớn, nhiều consumer hoặc cần bằng chứng mạnh hơn cho quyết định. Các bước ở đây là thứ tự đọc, độc lập với số thư mục. [Nhánh AI/ML](../06_AI_ML_For_DE/README.md) có thể đọc ngay sau Core. [Tra cứu riêng phần nghiệp vụ và insight](../00_Business_And_Insight/README.md).
 
 | Muốn lần theo một ví dụ | Điểm vào | Điểm đối chiếu |
