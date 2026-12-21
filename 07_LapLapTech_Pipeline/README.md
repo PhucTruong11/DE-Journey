@@ -1,5 +1,7 @@
 # LapLapTech · từ câu hỏi sản phẩm đến 12 bảng Gold
 
+[Luyện bảo vệ dự án · Q57, Q59, Q61, Q63–64](../09_DE_Interview/08_projects.md) · [Phỏng vấn mô phỏng về nút so sánh](../09_DE_Interview/11_mock_interviews.md)
+
 **Có nên sửa nút so sánh laptop?** Dashboard cho thấy bao nhiêu phiên trong ngày đã xem chi tiết và mở trang so sánh. Để biết nút có hiệu quả hay không, còn cần biết người dùng nào đã thấy nút, thứ tự hành động và điều gì xảy ra nếu giữ giao diện cũ. Khoảng cách giữa hai câu hỏi này quyết định dữ liệu phải thu, grain phải giữ và chỗ đáng đầu tư vào pipeline.
 
 Case study bám theo [mã nguồn LapLapTech ở commit e6ac781](https://github.com/PhucTruong11/laplaptech_pipeline/blob/e6ac781cab0fa3ba0f25ddadbf907a428231f8b3/README.md), đối chiếu với checkout local cùng commit. Đây là pipeline học DE phục vụ phân tích sản phẩm. Những vai trò như Product, nội dung và vận hành là cách phân tích đề xuất cho dự án, chưa phải tuyên bố về cơ cấu hay mục tiêu thương mại của doanh nghiệp.

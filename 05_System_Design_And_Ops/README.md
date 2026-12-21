@@ -14,6 +14,7 @@ Một pipeline phục vụ được người dùng khi kết quả đúng phạm
 | Batch ELT, event và lakehouse phối hợp thế nào? | [Các sơ đồ tham chiếu](manual/01_reference_architectures.md) |
 | Khi nào cần thêm engine, catalog hoặc feature store? | [Chọn nhánh theo yêu cầu](manual/02_extensions_and_learning_order.md) |
 | Tải đỉnh, chi phí và thời gian khôi phục là bao nhiêu? | [Ước tính và chọn SLO](manual/03_design_review.md) |
+| Khi nào xử lý hết dữ liệu tồn và làm sao chuyển kho an toàn? | [Tính tải, diễn tập phục hồi và đổi kho](manual/07_capacity_recovery_and_migration.md) |
 | Làm sao ngăn worker cũ ghi đè bản mới? | [Phục hồi phân tán và quyền công bố](manual/05_distributed_recovery.md) |
 
 ## 2. Theo dõi từ nguồn đến người dùng

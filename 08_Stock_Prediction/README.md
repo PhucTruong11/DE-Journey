@@ -1,5 +1,7 @@
 # Crypto & DeFi · từ một nến đóng đến quyết định công bố báo cáo
 
+[Luyện bảo vệ dự án · Q58, Q60, Q62–64](../09_DE_Interview/08_projects.md) · [Phỏng vấn mô phỏng về lịch sử và chuyển kho](../09_DE_Interview/11_mock_interviews.md)
+
 **Giá tăng mà phí của giao thức lại giảm. Có nên đưa tài sản này vào danh sách cần nghiên cứu?** Trước khi tính điểm, hãy kiểm tra hai con số có cùng phạm vi, cùng kỳ và đã được biết tại thời điểm lập báo cáo chưa. Nếu nguồn chỉ trả phí của một phần giao thức, việc cần làm đầu tiên là xác minh độ phủ.
 
 [Stock_Prediction](https://github.com/PhucTruong11/crypto-quantamental-pipeline/blob/b23dc7354b993ba850e974d13e18259f7416b8ec/README.md) là dự án **Crypto & DeFi Quantamental Lakehouse** cho 50 tài sản thuộc 5 nhóm. Mục tiêu là ghép giá và khối lượng trên thị trường với hoạt động của chain hoặc giao thức. Tên thư mục dễ gợi liên tưởng đến mô hình dự báo cổ phiếu. Phần đã triển khai ở đây là pipeline dữ liệu.
