@@ -49,3 +49,30 @@ Nạp bù mất 30 phút. Tổng thời gian có dự phòng là 30 + 25 + 10 + 
 **Hỏi sâu.** Nếu hệ mới đã nhận ghi riêng, chuyển kết nối về hệ cũ ngay có thể mất hóa đơn. Cần kế hoạch giữ thay đổi, đồng bộ ngược và kiểm lại số dư. Xác định trước thời điểm cuối còn có thể quay lại trong 20 phút.
 
 </details>
+
+## Vòng 3 · Live coding · 40 phút
+
+### SQL · 22 phút · Tìm hóa đơn không thể chuyển
+
+Dữ liệu `(hóa đơn, công ty, mã khách)` là (I1,A,01), (I2,B,01), (I3,A,02). Mapping có A/01 → X, B/01 → Y và B/01 → Z. Trả dòng không có đúng một bản mapping. Kỳ vọng I2 khớp 2, I3 khớp 0. Hai dòng mapping giống hệt cũng là lỗi theo hợp đồng.
+
+<details>
+<summary>Truy vấn DuckDB và lỗi dễ mắc</summary>
+
+```sql
+WITH invoices(inv, company, code) AS (
+  VALUES ('I1','A','01'), ('I2','B','01'), ('I3','A','02')
+), mapping(company, code, target_id) AS (
+  VALUES ('A','01','X'), ('B','01','Y'), ('B','01','Z')
+)
+SELECT i.company, i.inv, COUNT(m.company) AS matches
+FROM invoices i LEFT JOIN mapping m
+  ON i.company = m.company AND i.code = m.code
+GROUP BY i.company, i.inv
+HAVING COUNT(m.company) <> 1 OR COUNT(m.target_id) <> 1
+ORDER BY i.inv
+```
+
+Dự kiến B/I2/2 rồi A/I3/0. Giả định khóa hóa đơn đã kiểm duy nhất. Đếm cột bên phải để thấy 0. Kiểm thêm target_id vì khớp một dòng có mã đích NULL vẫn không dùng được. Nếu mapping có nhiều phiên, cố định phiên đã duyệt trước khi nối.
+
+</details>
