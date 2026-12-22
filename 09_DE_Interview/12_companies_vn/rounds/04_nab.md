@@ -1,0 +1,36 @@
+# NAB · Rebuild a reliability report as of last Friday
+
+[Đề và nguồn tham khảo Q97–Q104](../04_nab.md) · [Hướng dẫn và thang điểm](README.md)
+
+**Buổi mô phỏng 90 phút.** Tự vẽ trước khi mở đáp án. Mọi SLA, số liệu và lựa chọn công nghệ trong bài là giả định luyện tập.
+
+## Vòng 1 · Kiến trúc dữ liệu · 25 phút
+
+**Interviewer.** “Leadership wants a daily change failure rate and an exact copy of what the board saw last Friday. Tickets may be linked to deployments a week later. How would you design the reporting system?”
+
+**Khi ứng viên hỏi lại**, một đợt triển khai được tính nếu đã đủ 24 giờ quan sát. Chỉ xét sự cố trong khoảng từ lúc triển khai đến trước giờ thứ 24, có liên kết được xác nhận và đã biết tại thời điểm chốt. Báo cáo ngày dùng lịch Sydney. Thời lượng được tính bằng giờ thực trôi qua.
+
+<details>
+<summary>Trả lời bằng tiếng Anh rồi đi qua kiến trúc</summary>
+
+“I would keep two outputs. The published report preserves what the board saw, including its data cutoff and metric version. A revised report reflects later evidence. I would count an eligible deployment once, even if five incidents were linked to it.”
+
+```mermaid
+flowchart LR
+  D["Deployment events"] --> A["Append-only history"]
+  T["Incident and link revisions"] --> A
+  A --> B["Select versions known at cutoff"]
+  B --> C["Eligible deployments and confirmed links"]
+  S["Service coverage by region"] --> G{"Coverage complete?"}
+  C --> G
+  G -->|Yes| M["SQL mart by service and day"]
+  G -->|No| X["Publish coverage warning"]
+  M --> P["Immutable board release"]
+  M --> R["Latest revised report"]
+```
+
+**Bảo vệ thiết kế.** Lưu fact deployment theo dịch vụ và ID triển khai, lịch sử liên kết theo cặp deployment–incident, phiên và giờ biết. Nếu liên kết bị thu hồi, chọn phiên mới nhất đã biết rồi kiểm trạng thái. Chốt phiên trách nhiệm dịch vụ theo thời gian. Lưu riêng kết quả đã gửi, bộ lọc, mốc đủ dữ liệu, ID đầu vào và phiên SQL.
+
+Với lịch báo cáo ngày, nạp theo lô vào kho SQL và dùng dbt kiểm quan hệ, tính duy nhất và điều kiện thời gian. Chỉ tách thêm đường streaming nếu cần cảnh báo vận hành tức thời. Hạn chế quyền đọc nội dung ticket, đưa các trường cần thiết đã duyệt vào mart.
+
+</details>
