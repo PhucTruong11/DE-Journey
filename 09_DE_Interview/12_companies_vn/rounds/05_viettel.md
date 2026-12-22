@@ -79,3 +79,43 @@ ORDER BY device, start_minute
 Bước trước phải sinh phút kỳ vọng từ inventory như Q107. Nếu tính từ log nhận được, thiết bị im lặng cả ngày có thể biến mất. Khi chia lô theo ngày, nối dải cuối hôm trước với dải đầu hôm sau nếu liên tục và cùng kỳ hoạt động.
 
 </details>
+
+### Python · 18 phút · Phát chuyển trạng thái
+
+Xử lý một thiết bị từ phút kích hoạt 0 tới hết phút 10. Có tín hiệu hiện hành ở phút 0, 3, 8, 8. Tại cùng phút, xử lý tín hiệu trước khi kiểm hết hạn. Chỉ phát OPEN một lần sau ba phút im lặng và CLOSE khi nhận lại. Mong đợi OPEN tại 6 và CLOSE tại 8. Thiết bị chưa từng gửi cũng phải được kiểm.
+
+<details>
+<summary>Lời giải mô phỏng đồng hồ và test</summary>
+
+```python
+def transitions(receipts: list[int], end: int) -> list[tuple[int, str]]:
+    """Mô phỏng từng phút từ lúc kích hoạt, chỉ dùng tín hiệu hiện hành."""
+    arrivals = set(receipts)
+    last = 0
+    opened = False
+    changes = []
+    for minute in range(end + 1):
+        if minute in arrivals:
+            last = minute
+            if opened:
+                changes.append((minute, "CLOSE"))
+                opened = False
+        elif minute - last >= 3 and not opened:
+            changes.append((minute, "OPEN"))
+            opened = True
+    return changes
+
+
+assert transitions([0, 3, 8, 8], 10) == [(6, "OPEN"), (8, "CLOSE")]
+assert transitions([], 10) == [(3, "OPEN")]
+assert transitions([3, 6], 8) == []
+assert transitions([4], 7) == [(3, "OPEN"), (4, "CLOSE"), (7, "OPEN")]
+```
+
+Thời gian trung bình O(n + T) cho n tín hiệu và T phút, bộ nhớ phụ O(n) ngoài kết quả. Với nhiều thiết bị, tránh quét mọi phút lịch sử. Đặt timer theo lần nhận cuối cộng ba phút và kiểm phiên timer trước khi mở phiếu. Nếu khởi động lại, đọc trạng thái và định danh sự cố đã lưu trước khi gửi.
+
+</details>
+
+**Câu chốt.** Ba phút im lặng chứng minh thiếu tín hiệu quan sát được. Để kết luận mất dịch vụ cần thêm bằng chứng độc lập, còn thời điểm mở phiếu phụ thuộc vào độ trễ thực của cả đường cảnh báo.
+
+[Chọn case khác](README.md) · [Ôn câu hỏi theo kỹ năng](../../README.md)
