@@ -4,7 +4,11 @@
 
 [Thư viện DE](../README.md) · [Lộ trình Core và Advanced](../DE_Hub/README.md) · [Viết SQL và Python](10_live_coding.md) · [Phỏng vấn mô phỏng](11_mock_interviews.md)
 
-## 72 câu chính và 72 câu đào sâu
+## 112 câu chính và 112 câu đào sâu
+
+Thư viện gồm 72 câu theo kỹ năng và [40 câu mô phỏng theo 5 công ty tại Việt Nam](12_companies_vn/README.md). Mỗi câu có một câu hỏi tiếp. Đề theo công ty được biên soạn từ nguồn công khai, chưa được xác nhận là câu hỏi tuyển dụng thực tế.
+
+### Theo kỹ năng · Q01–Q72
 
 Mỗi nhóm có 2 câu cơ bản, 3 câu ứng dụng và 3 câu chuyên sâu. Mở đáp án đầu để xem gợi ý và câu hỏi tiếp. Thử trả lời khi giả định thay đổi rồi bấm **Hỏi tiếp** để đối chiếu lần hai.
 
@@ -19,6 +23,20 @@ Mỗi nhóm có 2 câu cơ bản, 3 câu ứng dụng và 3 câu chuyên sâu. M
 | Q49–Q56 | [System design, độ tin cậy và chi phí](07_system_design_ops.md) | SLA, tải, phân quyền, đổi schema và chuyển kho |
 | Q57–Q64 | [Bảo vệ LapLapTech và Stock_Prediction](08_projects.md) | Bằng chứng từ hai case study, lookback và độ phủ |
 | Q65–Q72 | [AI/ML, giao tiếp và trách nhiệm](09_ml_behavior.md) | Rò rỉ dữ liệu tương lai, RAG, bất đồng và báo sự cố |
+
+### Theo công ty · Q73–Q112
+
+**[Luyện 3 vòng theo từng công ty](12_companies_vn/rounds/README.md)** · 5 case có sơ đồ kiến trúc, tình huống system design, 5 bài SQL và 5 bài Python mới. Có lời giải, cách trả lời và phiếu chấm từng vòng.
+
+| Câu | Bộ đề mô phỏng | Nội dung nổi bật |
+| --- | --- | --- |
+| Q73–Q80 | [MoMo](12_companies_vn/01_momo.md) | Đối soát ví điện tử, BigQuery và chuyển kho |
+| Q81–Q88 | [VNGGames](12_companies_vn/02_vnggames.md) | Retention D1, Spark và log người chơi |
+| Q89–Q96 | [FPT Software](12_companies_vn/03_fpt_software.md) | Chuyển dữ liệu, kiểm thử nghiệm thu và trao đổi với khách hàng |
+| Q97–Q104 | [NAB Innovation Centre Vietnam](12_companies_vn/04_nab.md) | Chỉ số vận hành, lineage và phỏng vấn song ngữ |
+| Q105–Q112 | [Viettel](12_companies_vn/05_viettel.md) | Dữ liệu IoT, tải đỉnh và cảnh báo |
+
+[Luyện 45 phút theo công ty và so sánh cách xử lý cùng một sự cố](12_companies_vn/README.md)
 
 ## Chọn theo buổi sắp phỏng vấn
 
