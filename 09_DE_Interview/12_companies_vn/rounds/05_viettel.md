@@ -48,3 +48,34 @@ Tách luồng mới và lịch sử ngay khi phân loại được ở gateway h
 **Hỏi sâu.** Kiểm tra mỗi 60 giây có chắc mở phiếu đúng giây thứ 180? Không. Có thể trễ gần thêm 60 giây cộng độ trễ xử lý. Chốt sai số chấp nhận được và đo từ lúc hết hạn tới khi người trực nhìn thấy phiếu. Nếu cần chặt hơn, dùng timer theo hạn cụ thể và giám sát trễ.
 
 </details>
+
+## Vòng 3 · Live coding · 40 phút
+
+### SQL · 22 phút · Tìm khoảng thiếu liên tục
+
+Đã biết các phút thiếu của A là 1, 2, 2, 3, 5, 6, 7, 8 và B là 2, 4. Đầu vào là phút nguyên tính từ một mốc UTC cố định, có thể trùng. Trả các khoảng thiếu từ ba phút liên tiếp trở lên theo từng thiết bị. Kết quả dạng nửa mở phải là A [1,4) và A [5,9).
+
+<details>
+<summary>Truy vấn DuckDB và giải thích cách nhóm</summary>
+
+“Sau khi bỏ trùng, mỗi khi phút tăng đúng một đơn vị thì số thứ tự cũng tăng một. Hiệu của chúng giữ nguyên trong một dải liên tiếp.”
+
+```sql
+WITH missing(device, m) AS (
+  VALUES ('A',1),('A',2),('A',2),('A',3),('A',5),
+         ('A',6),('A',7),('A',8),('B',2),('B',4)
+), distinct_minutes AS (
+  SELECT DISTINCT device, m FROM missing
+), runs AS (
+  SELECT device, m,
+         m - ROW_NUMBER() OVER (PARTITION BY device ORDER BY m) AS grp
+  FROM distinct_minutes
+)
+SELECT device, MIN(m) AS start_minute, MAX(m) + 1 AS end_exclusive
+FROM runs GROUP BY device, grp HAVING COUNT(*) >= 3
+ORDER BY device, start_minute
+```
+
+Bước trước phải sinh phút kỳ vọng từ inventory như Q107. Nếu tính từ log nhận được, thiết bị im lặng cả ngày có thể biến mất. Khi chia lô theo ngày, nối dải cuối hôm trước với dải đầu hôm sau nếu liên tục và cùng kỳ hoạt động.
+
+</details>
