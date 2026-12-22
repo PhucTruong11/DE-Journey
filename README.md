@@ -59,7 +59,7 @@ Sơ đồ dùng ELT cho phần dữ liệu được phép lưu ở đích. Khi c
 | [06 · AI/ML cho DE](06_AI_ML_For_DE/README.md) | Toán và dữ liệu, đánh giá ML, feature và nhãn, deep learning, MLOps, RAG, agent và MCP |
 | [07 · Case study LapLapTech](07_LapLapTech_Pipeline/README.md) | Domain, insight, 12 bảng Gold, lựa chọn stack, kiến trúc, ELT, phục hồi và điều kiện thay đổi |
 | [08 · Case study Stock_Prediction](08_Stock_Prediction/README.md) | Crypto & DeFi, nến và snapshot, đối soát liên sàn, Parquet, DuckDB, Silver và [so sánh với LapLapTech](05_System_Design_And_Ops/cases/laplaptech_vs_stock_prediction.md) |
-| [09 · Luyện phỏng vấn DE](09_DE_Interview/README.md) | 72 câu theo chủ đề, 72 câu hỏi tiếp, 6 bài viết code và 3 buổi mô phỏng có thang điểm |
+| [09 · Luyện phỏng vấn DE](09_DE_Interview/README.md) | 72 câu kỹ năng, [40 câu theo công ty](09_DE_Interview/12_companies_vn/README.md), 112 câu hỏi tiếp, 6 bài coding, 3 buổi theo cấp độ và [5 case kiến trúc, system design và coding](09_DE_Interview/12_companies_vn/rounds/README.md) |
 
 ## Advanced · mở đúng nhánh khi gặp giới hạn
 
