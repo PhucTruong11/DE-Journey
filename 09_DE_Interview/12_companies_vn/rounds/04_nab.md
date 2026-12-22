@@ -49,3 +49,35 @@ Trước khi bù, 6% là của Đông. Lấy 3/100 thành 3% tương đương gi
 **Hỏi sâu.** Làm sao ngăn tái diễn? Dùng danh sách nguồn kỳ vọng có phiên, mốc hoàn tất độc lập và kiểm theo vùng. Giữ mẫu số của kỳ thiếu để hiển thị độ phủ. Thử tắt riêng nguồn Tây trên dữ liệu giả và xác minh dashboard không hiển thị màu xanh cho toàn hệ thống.
 
 </details>
+
+## Vòng 3 · Live coding · 40 phút
+
+### SQL · 22 phút · Which deployments were known to have failed?
+
+Dùng số giờ từ cùng mốc UTC. D1 và D2 triển khai ở giờ 0, D3 ở giờ 10. D1 có sự cố giờ 7 nhưng chỉ biết từ giờ 28. D2 có sự cố đúng giờ 24, biết ngay lúc đó. D3 có sự cố giờ 11, biết giờ 12. Các liên kết đều đã xác nhận, chưa có thu hồi. Trả số đợt đủ tuổi và số đợt có sự cố ở giờ 24 và 36. Kỳ vọng `(24,2,0)` và `(36,3,2)`.
+
+<details>
+<summary>Reasoning and DuckDB solution</summary>
+
+“I apply two clocks. The incident must fall inside the observation window, and the link must be known by the cutoff. The deployment also needs a full day of observation.”
+
+```sql
+WITH deploy(id, started) AS (VALUES ('D1',0),('D2',0),('D3',10)),
+links(id, happened, known) AS (
+  VALUES ('D1',7,28),('D2',24,24),('D3',11,12)
+), cuts(t) AS (VALUES (24),(36)),
+eligible AS (
+  SELECT c.t, d.id, d.started
+  FROM cuts c JOIN deploy d ON d.started + 24 <= c.t
+)
+SELECT e.t, COUNT(DISTINCT e.id) AS eligible_count,
+       COUNT(DISTINCT l.id) AS affected_count
+FROM eligible e LEFT JOIN links l ON e.id = l.id
+  AND l.happened >= e.started AND l.happened < e.started + 24
+  AND l.known <= e.t
+GROUP BY e.t ORDER BY e.t
+```
+
+D2 ở đúng biên phải nên không tính. Đặt điều kiện liên kết trong ON để giữ cả đợt không có sự cố. Nếu ID chỉ duy nhất trong một dịch vụ, cần thêm service_id vào khóa JOIN và phép đếm.
+
+</details>
