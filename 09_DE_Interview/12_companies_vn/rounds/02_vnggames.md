@@ -75,3 +75,47 @@ SELECT player, score FROM totals ORDER BY score DESC, player LIMIT 2
 “Em giữ player trong khóa trận vì A và B cùng chơi M1. Em chọn phiên cao nhất, không chọn điểm cao nhất.” Nếu muốn hai mức điểm cao nhất, dùng `DENSE_RANK` theo điểm rồi lọc hạng ≤ 2. Khi đó C cũng được chọn.
 
 </details>
+
+### Python · 18 phút · Gộp top K từ các phần đã sắp
+
+Mỗi danh sách chứa `(điểm, ID)` đã sắp theo điểm giảm, ID tăng. Mỗi người nằm đúng một phần. Không sắp lại toàn bộ đầu vào. Với hai phần [(12,B),(7,A)] và [(12,C),(9,D)] cùng K=3, trả B, C, D.
+
+<details>
+<summary>Gợi ý cấu trúc dữ liệu và lời giải</summary>
+
+Chỉ so phần tử đầu chưa lấy của mỗi phần. Lấy người tốt nhất rồi thêm người kế tiếp từ đúng phần đó.
+
+```python
+from heapq import heappop, heappush
+
+
+def top_k(parts: list[list[tuple[int, str]]], k: int) -> list[str]:
+    """Gộp các bảng điểm rời nhau bằng một heap."""
+    heap = []
+    for i, part in enumerate(parts):
+        if part:
+            score, uid = part[0]
+            heappush(heap, (-score, uid, i, 0))
+    result = []
+    while heap and len(result) < k:
+        _, uid, i, j = heappop(heap)
+        result.append(uid)
+        if j + 1 < len(parts[i]):
+            score, nxt = parts[i][j + 1]
+            heappush(heap, (-score, nxt, i, j + 1))
+    return result
+
+
+p = [[(12, "B"), (7, "A")], [(12, "C"), (9, "D")]]
+assert top_k(p, 3) == ["B", "C", "D"]
+assert top_k([[], [(0, "X")]], 4) == ["X"]
+assert top_k(p, 0) == []
+```
+
+Với P phần, thời gian O((P + K) log(P + 1)), bộ nhớ phụ O(P) ngoài kết quả. Nếu chỉ có các phần chưa sắp, phải tính và sắp top cục bộ hoặc thay thuật toán.
+
+</details>
+
+**Câu chốt.** Nếu điểm trên màn hình thay đổi sau khi khóa giải, em xác định đó là sửa dữ liệu hay thay quy tắc. Em giữ kết quả đã duyệt, lập danh sách thay đổi theo trận và xin quyết định trước khi trao thưởng.
+
+[Chọn case khác](README.md) · [Ôn câu hỏi theo kỹ năng](../../README.md)
