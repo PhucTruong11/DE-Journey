@@ -34,3 +34,18 @@ flowchart LR
 Chọn Python để đọc file theo khối, SQL để kiểm quan hệ và đối chiếu công nợ theo công ty, khách và tiền tệ. Dùng Airflow khi cần quản lý phụ thuộc, retry và hạn giao nhiều lô. Chỉ thêm Spark nếu đo cho thấy khối lượng vượt thời hạn ở phương án đơn giản.
 
 </details>
+
+## Vòng 2 · System design và sự cố · 25 phút
+
+**Đổi giả định.** File CRM chốt lúc 00:00, ERP tiếp tục phát sinh hóa đơn tới 02:00. 01:40 có khách mới. Sau khi ngừng ghi còn 180.000 thay đổi ERP, đích nhận 100 dòng/s, kiểm mất 25 phút, đổi ứng dụng 10 phút. Cửa sổ 90 phút, cần dành 20 phút quay lại. Có đồng ý chuyển?
+
+<details>
+<summary>Phân biệt đủ thời gian với đủ dữ liệu</summary>
+
+Nạp bù mất 30 phút. Tổng thời gian có dự phòng là 30 + 25 + 10 + 20 = 85 phút. Còn 5 phút cho mọi chi phí chưa tính. Tại 02:00 chưa có khách tạo lúc 01:40 trong CRM snapshot nên chưa thể cam kết.
+
+**Phương án.** Đóng thay đổi danh mục từ trước snapshot nếu nghiệp vụ đồng ý, hoặc yêu cầu bản xuất bổ sung có kiểm soát. Nếu không có, hoãn nhóm phụ thuộc. Kiểm khóa mồ côi, số dư theo khách và tiền tệ, số dòng bị từ chối và dữ liệu phát sinh sau mốc. Diễn tập trước khi ký lịch.
+
+**Hỏi sâu.** Nếu hệ mới đã nhận ghi riêng, chuyển kết nối về hệ cũ ngay có thể mất hóa đơn. Cần kế hoạch giữ thay đổi, đồng bộ ngược và kiểm lại số dư. Xác định trước thời điểm cuối còn có thể quay lại trong 20 phút.
+
+</details>
