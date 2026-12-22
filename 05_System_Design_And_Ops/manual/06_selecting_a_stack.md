@@ -22,6 +22,11 @@
 ## 2. Tách các lựa chọn độc lập
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart TD
   A["Thời điểm dữ liệu có ở nguồn"] --> B{"Đủ sớm để hành động?"}
   B -->|Không| C["Đổi nguồn hoặc thống nhất lại thời hạn"]

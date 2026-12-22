@@ -5,6 +5,11 @@
 ## Hai nhánh cùng xuất phát từ Silver event
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart TD
   E["Event · id"] --> S["session_id × ngày VN"]
   S --> K["KPI theo ngày"]

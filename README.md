@@ -25,6 +25,11 @@ Bắt đầu từ **một quyết định cần dữ liệu**. Chọn đối tư
 ## Core · từ nhu cầu đến số liệu dùng được
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart TD
   B["Quyết định, người dùng và hạn chót"] --> Q["Chỉ số, đối tượng, grain và mốc thời gian"]
   Q --> S["Quyền đọc, dữ liệu cần lấy và bằng chứng đủ nguồn"]

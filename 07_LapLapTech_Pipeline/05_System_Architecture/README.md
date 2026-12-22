@@ -3,6 +3,11 @@
 ## Hai luồng cần đọc riêng
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart TB
   subgraph Control["Điều phối · Airflow dùng chung"]
     DAG["DAG và manifest phát hành"] --> CO["Cosmos dựng phụ thuộc model"]
@@ -43,6 +48,11 @@ Nét đứt chỉ bước gọi hoặc điều khiển. ClickHouse cung cấp d�
 [DAG chính](https://github.com/PhucTruong11/laplaptech_pipeline/blob/e6ac781cab0fa3ba0f25ddadbf907a428231f8b3/infra/laplaptech/dags/laplaptech_pipeline.py#L93-L132) khai báo 07:00 và 19:00 theo giờ Việt Nam, `catchup=False`, một active run và khởi tạo ở trạng thái pause. Mốc lịch là lúc dự kiến bắt đầu. Lúc có thể đọc số còn phụ thuộc máy, nguồn, thời gian chờ, build, kiểm tra, commit và cache. Giới hạn đồng thời phụ thuộc manifest và slot còn trống.
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart LR
   I["ingest"] --> F["freshness"]
   F --> M["transform · 31 model theo DAG dbt"]
@@ -65,6 +75,10 @@ flowchart LR
 Giả sử Gold đang phục vụ bản R1, R2 vừa xây xong bảng KPI ngày nhưng đang lỗi ở bảng hãng. Nếu dashboard đọc thẳng các bảng trong lúc xây, người dùng có thể gặp hai thời điểm khác nhau. Mã [publication_stage và publish_gold](https://github.com/PhucTruong11/laplaptech_pipeline/blob/e6ac781cab0fa3ba0f25ddadbf907a428231f8b3/scripts/run_airflow_stage.py#L225-L282) giải quyết bằng một giao dịch tại bước công bố.
 
 ```mermaid
+---
+config:
+  look: classic
+---
 sequenceDiagram
   participant D as Dashboard
   participant G as public_gold

@@ -17,6 +17,11 @@ Giả sử trưởng kênh web nói “doanh thu giảm, xem lại pipeline”. 
 | Hành động | Hoãn phân bổ nếu thiếu nguồn, phân tích theo kênh khi đã đủ | Ra quyết định từ một bản phát hành dở dang |
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart TD
   A["Quyết định và thời hạn"] --> B{"Đang đo gì?"}
   B -->|Giao dịch| C["Một dòng cho mỗi line hoặc refund"]
@@ -62,6 +67,11 @@ Nếu muốn dùng tập tài khoản rời đi để hỗ trợ chăm sóc khá
 Trưởng ca cần tỷ lệ giao đúng hẹn của các kiện có hạn giao trong ngày D. Đóng mẫu tại 00:00 hôm sau theo giờ Việt Nam, loại kiện hủy hợp lệ trước hạn theo quy ước. Khóa là nhà vận chuyển × mã kiện. Giữ deadline đã cam kết, không thay bằng deadline được gia hạn sau khi trễ.
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart LR
   P["Lịch hẹn theo kiện"] --> K["Tập kiện đến hạn"]
   S["Các lần quét"] --> V["Loại trùng và chọn lần giao thành công đầu tiên"]

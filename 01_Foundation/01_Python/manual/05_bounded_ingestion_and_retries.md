@@ -5,6 +5,11 @@ Một endpoint cho tải theo ngày. Có thể đọc bốn khoảng giờ độ
 ## 1. Chọn đơn vị song song trước khi tạo worker
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart LR
   A["Cố định cutoff và phiên nguồn"] --> B["Lập danh sách khoảng độc lập"]
   B --> C["Bộ cấp lượt gọi chung"]

@@ -18,6 +18,11 @@ Trong huấn luyện, một batch đi qua mạng để tạo dự đoán, tính 
 ## Từ văn bản tới LLM
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart LR
   D["Đoạn văn đã kiểm quyền"] --> T["Tokenizer thành dãy ID"]
   T --> E["Vector token và vị trí"]

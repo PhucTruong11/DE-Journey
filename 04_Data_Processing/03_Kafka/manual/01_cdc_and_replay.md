@@ -5,6 +5,11 @@ API chỉ trả đơn đang tồn tại. Một đơn đã xóa sẽ biến mất
 ## Cắt từ snapshot sang log
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart TD
   A["Một điểm nhất quán của nguồn"] --> B["Snapshot ban đầu"]
   A --> C["Log thay đổi được giữ từ điểm nối"]

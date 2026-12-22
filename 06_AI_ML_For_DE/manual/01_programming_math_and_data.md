@@ -31,6 +31,11 @@ Với trọng số minh họa `w = [0.05, −0.2, 0.7]` và hệ số chặn `b 
 ## 1C · Từ SQL sang mảng
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart LR
   A["Booking và sự kiện có phiên bản"] --> B["SQL chọn dữ liệu biết tại T"]
   B --> C["Bảng có khóa và cột định kiểu"]

@@ -16,6 +16,11 @@
 “I would keep two outputs. The published report preserves what the board saw, including its data cutoff and metric version. A revised report reflects later evidence. I would count an eligible deployment once, even if five incidents were linked to it.”
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart LR
   D["Deployment events"] --> A["Append-only history"]
   T["Incident and link revisions"] --> A

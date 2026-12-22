@@ -9,6 +9,11 @@
 Bản này tách [case gốc](https://github.com/PhucTruong11/crypto-quantamental-pipeline/blob/b23dc7354b993ba850e974d13e18259f7416b8ec/docs/case-study/README.md) thành tám chương, bổ sung chương 09 về vận hành và cập nhật theo [kiến trúc ở commit `b23dc73`](https://github.com/PhucTruong11/crypto-quantamental-pipeline/blob/b23dc7354b993ba850e974d13e18259f7416b8ec/docs/architecture.md). Chương 06 và 07 đi sâu vào Silver đã có mã sau lần phân tích đầu tiên.
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart TD
   A["01 · Tài sản, sàn, giao thức"] --> B["02 · Báo cáo nào có thể công bố?"]
   B --> C["03 · Khóa, cửa sổ và mẫu số"]

@@ -35,6 +35,11 @@ Cùng số trung bình 10 phút, tập `[10,10,10,10,10]` và `[1,1,1,1,46]` có
 ## Advanced · thiết kế dữ liệu cho A/B
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart TD
   U["Tập đủ điều kiện trước thử nghiệm"] --> A["Gán ngẫu nhiên theo account"]
   A --> X["Ghi nhận lần hiển thị và phiên bản"]

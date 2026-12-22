@@ -7,6 +7,11 @@ Giả sử nhóm sản phẩm hỏi “phiên nào xem chi tiết rồi mua?”.
 Theo [schema xuất GA4](https://support.google.com/analytics/answer/7029846?hl=en), `event_date` theo ngày của múi giờ đã cấu hình, `event_timestamp` tính bằng microsecond UTC khi Analytics nhận. Nhiều sự kiện có thể trùng timestamp. Lưu thêm thời điểm pipeline nhận bản xuất và ngày nghiệp vụ đã quy đổi. Chỉ dùng thứ tự nhận để trả lời câu hỏi về thứ tự nhận.
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart TD
   S["Bảng ngày đã chọn"] --> E["Một dòng mỗi sự kiện trong bản xuất"]
   E --> P["Tách tham số cần dùng và kiểm key lặp"]

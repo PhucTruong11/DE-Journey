@@ -18,6 +18,11 @@
 Một sự kiện có `event_at` là thời điểm xảy ra, `ingested_at` là lúc pipeline nhận và `available_at` là lúc dữ liệu đã qua kiểm, có thể được hệ thống dự đoán truy xuất. Khi phục vụ bằng snapshot, mốc cuối thường là lúc snapshot được công bố. Chọn đồng hồ theo đúng đường phục vụ.
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart TD
   S["Danh sách dòng hàng và T"] --> X["Một vector feature tại T"]
   H["Lịch sử feature có mốc khả dụng"] --> X

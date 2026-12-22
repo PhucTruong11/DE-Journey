@@ -17,6 +17,10 @@ Ví dụ mốc đọc tiếp của hai phân vùng đơn là `{p0: 43, p1: 18}`.
 ## 2. Một lần ghi thành công, hai lần nhận
 
 ```mermaid
+---
+config:
+  look: classic
+---
 sequenceDiagram
     participant S as Nguồn
     participant R as Bộ chuyển tiếp

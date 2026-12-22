@@ -14,6 +14,11 @@
 <summary>Mở sơ đồ và cách thuyết trình</summary>
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart LR
   A["Callback đối tác"] --> B["Kafka · giữ từng lần nhận"]
   B --> C["Xử lý theo payment_id"]

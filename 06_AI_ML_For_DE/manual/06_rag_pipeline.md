@@ -5,6 +5,11 @@ Một chính sách cho đổi hàng trong 7 ngày, phiên bản kế tiếp cho 
 **Retrieval-augmented generation (RAG)** tìm bằng chứng bên ngoài rồi đưa vào ngữ cảnh để mô hình sinh câu trả lời. Có hai pipeline với nhịp cập nhật khác nhau. Một bên tạo chỉ mục, bên còn lại truy vấn nó. [Tổng quan RAG](https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview).
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart TD
   subgraph I["Khi nguồn thay đổi"]
     D["Văn bản, bảng, PDF"] --> P["Trích xuất và giữ cấu trúc"]

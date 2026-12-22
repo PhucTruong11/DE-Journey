@@ -16,6 +16,11 @@ Mỗi hàng là một quy trình với grain riêng. Mỗi cột là một chi�
 Cùng dimension ngày có thể đóng vai trò ngày đặt, hoàn hoặc chốt. Mã `campaign_id` của hai nền tảng phải có phạm vi hoặc được ánh xạ sang khóa chung. Khi so chi với thuần theo ngày, gộp từng fact về **shop × ngày đã chọn × chiến dịch × tiền tệ** rồi mới ghép, giữ cả chiến dịch có chi và chưa có đơn. Không gắn toàn bộ chi từng ngày cho từng khách.
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart LR
   L["Line và hoàn đã đối chiếu"] --> O["Thuần theo đơn"]
   B["Bridge đơn và chiến dịch có trọng số"] --> A["Phân bổ theo quy tắc đã duyệt"]

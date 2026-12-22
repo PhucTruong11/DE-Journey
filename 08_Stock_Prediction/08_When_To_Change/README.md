@@ -3,6 +3,11 @@
 Bước có giá trị gần nhất là hoàn thiện một đường đọc từ nến Binance và đối chiếu OKX đến báo cáo ngày có độ phủ. Với câu hỏi phân kỳ giá và phí, cần thêm lịch sử snapshot đúng thời điểm. Thêm tài nguyên tính toán không thể tạo lại một giá trị nguồn chưa từng được thu.
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart TD
   A["Báo cáo không đáp ứng yêu cầu"] --> B{"Vướng ở đâu?"}
   B -->|Thiếu bằng chứng| C["Sửa mapping, hợp đồng và lịch sử"]

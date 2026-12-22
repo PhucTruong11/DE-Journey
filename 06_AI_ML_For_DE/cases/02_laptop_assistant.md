@@ -9,6 +9,11 @@
 ## Tách yêu cầu theo bằng chứng
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart TD
   Q["Câu hỏi từ Product"] --> T{"Cần biết điều gì?"}
   T -->|Định nghĩa| D["Tìm hợp đồng metric đúng phiên bản"]

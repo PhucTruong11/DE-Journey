@@ -14,6 +14,11 @@
 Dùng khoảng nửa mở ở cả hai trục. Trong ví dụ đơn giản, mỗi ngày có tối đa một lần đổi tại đầu ngày. Khi nguồn thay đổi trong ngày, dùng timestamp có múi giờ và quy tắc sắp xếp phiên bản cùng thời điểm.
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart TD
   A["01/05 · tin rằng Bắc có hiệu lực từ 01/05"] --> B["12/05 · báo cáo đơn ngày 10 thuộc Bắc"]
   B --> C["15/05 · nhận đính chính hiệu lực 08/05"]

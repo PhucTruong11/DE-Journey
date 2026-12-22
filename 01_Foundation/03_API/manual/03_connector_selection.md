@@ -12,6 +12,11 @@
 | Báo cáo API đã tổng hợp | Thay lại nhóm ngày × kênh cho phạm vi đã chốt | Không thể phục hồi event từ tổng. Khi nhóm biến mất, chỉ upsert các nhóm còn lại sẽ giữ số cũ |
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart LR
   S["Nguồn và quyền đọc"] --> E["Trích theo cửa sổ đã chốt"]
   E --> L["Landing theo batch và lần nhận"]

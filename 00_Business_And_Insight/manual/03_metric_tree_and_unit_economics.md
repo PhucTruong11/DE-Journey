@@ -9,6 +9,11 @@ Một shop, VND, hai kỳ A và B dài 28 ngày, mỗi kỳ có bốn lần mỗ
 Chỉ số này tên `net_sales_d14`. [Báo cáo điều chỉnh đến hiện tại](02_business_domains.md) có thể tính cả khoản hoàn phát sinh 20 ngày sau mua. Hai báo cáo có thể cùng đúng và khác số. Đặt tên rõ trên biểu đồ.
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart TD
   N["Doanh số thuần D14"] --> G["Tiền hàng sau giảm giá"]
   N --> R["Trừ tiền đã hoàn trong 14 ngày"]

@@ -5,6 +5,11 @@ Analyst đã trả lời “A trước B” bằng [một câu SQL](../../../01_
 ## Core · chia theo grain và trách nhiệm
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart LR
   S["Nguồn đã đăng ký"] --> E["stg_events"]
   E --> I["int_session_steps"]

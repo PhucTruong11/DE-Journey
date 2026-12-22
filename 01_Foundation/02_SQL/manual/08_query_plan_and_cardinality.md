@@ -5,6 +5,11 @@ Một báo cáo ngày chỉ trả 200 dòng nhưng quét 12 triệu event. Thêm
 ## 1. Đọc plan theo hai chiều
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart BT
   A["Scan event · lọc tenant và ngày"] --> B["Join mapping"]
   M["Scan dimension · vùng hiệu lực"] --> B

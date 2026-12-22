@@ -5,6 +5,11 @@ Một analyst cần tính lại net sales ngày 20 trên laptop. Python đã lư
 ## Kiến trúc một máy
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart LR
   A["Python đọc từng trang"] --> B["File riêng cho từng lần nhận"]
   B --> C["Manifest đầu vào đã chốt"]

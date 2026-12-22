@@ -18,6 +18,11 @@ Hai hàng đầu bám theo mã dự án. Những hàng sau là bài thiết kế
 ## Một lô đi qua hệ thống như thế nào?
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart TD
   Q["0 · Ai quyết định, cần số nào, vào lúc nào?"] --> K["1 · Chốt grain, khóa, cửa sổ và nguồn"]
   K --> P["2 · Python đọc API, file hoặc database"]
@@ -71,6 +76,10 @@ Ví dụ minh họa xuyên suốt là báo cáo sáng về phiên xem laptop. Ng
 Tách **đã lưu**, **đã kiểm** và **đã công bố**. Cách triển khai đề xuất là mỗi lần thử ghi log riêng, mỗi lô hợp lệ giữ một định danh cố định và mỗi lần công bố tạo một phiên. Đổi con trỏ đọc chỉ khi ứng viên còn hợp lệ. Sau đó dùng đúng quyền người xem để kiểm ngày, tử, mẫu và thời điểm cache được tạo.
 
 ```mermaid
+---
+config:
+  look: classic
+---
 sequenceDiagram
   participant A as Điều phối
   participant W as Worker

@@ -24,6 +24,11 @@ Kho mã tham chiếu https://github.com/PhucTruong11/laplaptech_pipeline
 ## Kiến trúc đã khai báo
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart LR
     n0["Catalog + clickstream<br/>ClickHouse"]
     n1["Extract + validate + load<br/>Python · pandas · SQLAlchemy"]

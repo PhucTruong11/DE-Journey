@@ -159,6 +159,11 @@ Asset graph cung cấp quan hệ dữ liệu giữa workflows; task graph cho bi
 Lô giao vận ngày D đã chốt danh sách kiện nhưng chỉ nhận một trong hai phân vùng quét. Lần chạy kế tiếp đi qua nửa đêm. Nếu task lấy ngày hiện tại để tìm file, nó có thể trộn danh sách D với lần quét D+1. Đóng gói ngày nghiệp vụ, timezone, danh sách partition mong đợi và ID snapshot thành một hợp đồng đầu vào. Dùng lại hợp đồng khi retry.
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart LR
   A["Kỳ D và manifest kỳ vọng"] --> B{"Đủ hai phân vùng?"}
   B -->|Chưa| C["Giữ release cũ và ghi partition thiếu"]

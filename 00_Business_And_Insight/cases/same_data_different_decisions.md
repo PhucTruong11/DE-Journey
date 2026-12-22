@@ -67,6 +67,11 @@ Trong [Form 10-K năm 2024 của Airbnb](https://www.sec.gov/Archives/edgar/data
 Một khách đặt **một phòng** ngày 28/05, ở từ 10/06 tới trước 13/06. Ngày 02/06 khách bỏ đêm cuối. Hai đêm còn lại thực tế được bán và sử dụng. Chỉ xét lưu trú trong ví dụ, theo lịch địa phương của khách sạn.
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart LR
   B["B1 · đặt 3 đêm ngày 28/05"] --> A["Sửa còn 2 đêm ngày 02/06"]
   B --> E["Hoạt động tháng 5 cộng 3"]

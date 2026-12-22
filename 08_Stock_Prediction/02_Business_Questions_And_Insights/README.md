@@ -5,6 +5,11 @@
 Đây là cách thiết kế báo cáo đề xuất. Trong lần nghiệm thu 05/12 chỉ có một snapshot DefiLlama mỗi mã nên ta mới kiểm tra được độ phủ của kỳ hiện tại. Muốn tính chênh lệch cần có thêm lần quan sát tương ứng của tuần trước.
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart TD
   A["Chọn tài sản, hai kỳ và giờ chốt T"] --> B{"Có hai nến ngày đóng đúng kỳ?"}
   B -->|Thiếu| X["Ghi lý do thiếu giá"]

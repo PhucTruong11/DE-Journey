@@ -31,6 +31,11 @@ Trước khi dùng xác suất hủy để ra quyết định, xem [vì sao nề
 ## Bản đồ kiến thức
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart TD
   P["01a · Python, OOP, cấu trúc dữ liệu, Git"] --> D["01c · SQL, NumPy, pandas và dữ liệu có kiểu"]
   M["01b · Vector, xác suất và thống kê"] --> D
