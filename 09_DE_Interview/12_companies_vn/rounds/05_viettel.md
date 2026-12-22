@@ -33,3 +33,18 @@ flowchart LR
 Có thể dùng worker kiểm định kỳ và bảng trạng thái có index theo hạn kế tiếp nếu quy mô cho phép. Khi số timer và tốc độ sự kiện tăng, cân nhắc Flink với trạng thái theo khóa. Cơ chế tạo phiếu cần lưu trạng thái sự cố và yêu cầu gửi bền vững cùng nhau. Khi gateway mất kết nối, nhóm cảnh báo theo gateway và giữ danh sách thiết bị ảnh hưởng. Gói cũ chỉ sửa báo cáo lịch sử.
 
 </details>
+
+## Vòng 2 · System design và sự cố · 25 phút
+
+**Đổi giả định.** 12.000 thiết bị cùng gửi bù 6 giờ, mỗi phút một gói. Toàn hệ thống vẫn có 2.000 gói mới/s. Đích ghi được 8.000/s. Muốn xử lý bù trong 10 phút mà cảnh báo không chậm. Có đủ không?
+
+<details>
+<summary>Tính tải, tách hàng đợi và xử lý sự cố</summary>
+
+Tồn 12.000 × 360 = 4.320.000 gói. Dành 2.000/s cho dữ liệu mới chỉ còn tối đa 6.000/s để bù, nên cần ít nhất 720 giây = 12 phút. Mục tiêu 10 phút yêu cầu 7.200/s để bù, tổng ít nhất **9.200/s** trước dự phòng. Đo thêm lưu lượng dồn trong từng giây.
+
+Tách luồng mới và lịch sử ngay khi phân loại được ở gateway hoặc đầu vào. Dành quota ghi cho tín hiệu mới, giới hạn tốc độ bù. Nếu một partition FIFO đã bị chặn bởi log cũ, chỉ thêm hàng đợi sau consumer chưa giải quyết được điểm nghẽn. Theo dõi tuổi bản tin hiện hành, thời gian chờ timer và tỷ lệ phiếu lặp.
+
+**Hỏi sâu.** Kiểm tra mỗi 60 giây có chắc mở phiếu đúng giây thứ 180? Không. Có thể trễ gần thêm 60 giây cộng độ trễ xử lý. Chốt sai số chấp nhận được và đo từ lúc hết hạn tới khi người trực nhìn thấy phiếu. Nếu cần chặt hơn, dùng timer theo hạn cụ thể và giám sát trễ.
+
+</details>
