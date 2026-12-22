@@ -76,3 +76,46 @@ ORDER BY i.inv
 Dự kiến B/I2/2 rồi A/I3/0. Giả định khóa hóa đơn đã kiểm duy nhất. Đếm cột bên phải để thấy 0. Kiểm thêm target_id vì khớp một dòng có mã đích NULL vẫn không dùng được. Nếu mapping có nhiều phiên, cố định phiên đã duyệt trước khi nối.
 
 </details>
+
+### Python · 18 phút · Hóa đơn trùng qua nhiều file đã sắp
+
+Hai nguồn xuất danh sách khóa `(công ty, mã hóa đơn)` đã sắp tăng theo cùng quy tắc. Trả lặp từng khóa xuất hiện ít nhất hai lần, mỗi khóa chỉ trả một lần. Mã phải giữ số 0 đầu. Dữ liệu lớn hơn RAM.
+
+<details>
+<summary>Hướng trả lời và lời giải theo iterator</summary>
+
+“Em trộn hai dòng dữ liệu đã sắp rồi chỉ giữ khóa ngay trước và cờ đã báo. Nếu file chưa sắp, em phải thêm bước sắp xếp ngoài hoặc chia theo khóa trước.”
+
+```python
+from collections.abc import Iterable, Iterator
+from heapq import merge
+
+Key = tuple[str, str]
+
+
+def duplicates(left: Iterable[Key], right: Iterable[Key]) -> Iterator[Key]:
+    """Phát đúng một lần cho mỗi nhóm có ít nhất hai dòng."""
+    previous = None
+    emitted = False
+    for key in merge(left, right):
+        if key != previous:
+            previous = key
+            emitted = False
+        elif not emitted:
+            yield key
+            emitted = True
+
+
+a, b, c = ("A", "01"), ("A", "02"), ("B", "01")
+assert list(duplicates([a, b, b], [a, b, c])) == [a, b]
+assert list(duplicates([a], [c])) == []
+assert list(duplicates([], [c, c, c])) == [c]
+```
+
+Hai luồng cố định cho thời gian O(n + m), bộ nhớ phụ O(1) khi đọc và ghi tuần tự. Trong vận hành cần lưu ID file và vị trí dòng để chủ dữ liệu truy vết. Nếu một nguồn dùng thứ tự số và nguồn kia dùng thứ tự chuỗi, phải thống nhất trước.
+
+</details>
+
+**Câu chốt với khách hàng.** “The transfer fits the window on paper, but the customer snapshot is two hours behind the invoice cutoff. I would hold the affected invoices until we can verify the missing customer records and reconcile balances.”
+
+[Chọn case khác](README.md) · [Ôn câu hỏi theo kỹ năng](../../README.md)
