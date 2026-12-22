@@ -3,6 +3,11 @@
 Bài toán hiện tại có hai kiểu tải khác nhau. Phiên nạp đầu đọc lịch sử dài, còn những lượt sau thường sửa một vài ngày gần đây. Chi phí của việc cập nhật một phân vùng, kiểm chứng và phát lại quan trọng hơn số dòng tổng cộng.
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart LR
   A["API phân trang, định dạng khác nhau"] --> B["Python và HTTPX"]
   B --> C["Raw · JSONL.gz"]

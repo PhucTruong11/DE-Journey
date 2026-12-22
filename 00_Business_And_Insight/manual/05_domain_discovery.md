@@ -7,6 +7,11 @@ Hai công ty cùng bán laptop. Bên sở hữu hàng cần biết nên nhập t
 ## 1. Tìm hiểu ai tạo giá trị và ai gánh hậu quả
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart TD
   A["Công ty cung cấp gì, cho ai?"] --> B["Ai trả tiền, ai giữ hàng, ai chịu phí khi lỗi?"]
   B --> C["Một quyết định có người chịu trách nhiệm và hạn chót"]

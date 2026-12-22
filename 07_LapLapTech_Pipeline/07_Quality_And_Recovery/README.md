@@ -16,6 +16,11 @@
 ## Bản đồ xử lý khi Today bằng 0
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart TD
   A["Overview · Today = 0"] --> B{"Đúng ngày VN và đã có lịch đọc?"}
   B -->|Chưa| C["Ghi rõ ngày chưa đủ và giờ cập nhật"]

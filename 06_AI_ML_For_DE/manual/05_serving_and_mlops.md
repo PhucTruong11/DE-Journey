@@ -13,6 +13,11 @@
 Một dịch vụ có thể chỉ đọc bảng điểm batch. Hỏi rõ điểm được **tính lúc nào** và **đọc lúc nào**. API phản hồi nhanh vẫn có thể trả điểm của hôm qua.
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart LR
   D["Snapshot dữ liệu và nhãn"] --> T["Train và đánh giá"]
   T --> G{"Đạt ngưỡng đã chốt?"}

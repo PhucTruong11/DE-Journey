@@ -3,6 +3,11 @@
 Tại 00:00 UTC có thể có đồng thời một dòng Binance 1h, một dòng Binance 1d và một dòng OKX 1d cho BTC. Nếu nối cả ba với một snapshot ngày, tổng phí có thể tăng gấp ba. Xác định một dòng đại diện cho điều gì trước khi chọn khóa.
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart LR
   A["Binance 1h"] --> B["24 giờ đủ → OHLCV ngày"]
   B -->|So cùng sàn| C["Binance 1d"]

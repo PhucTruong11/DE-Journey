@@ -16,6 +16,11 @@ Nguồn là ClickHouse qua client Python. Không có bước bắt buộc gọi 
 ## 2. Từ block đến ID duy nhất
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart TD
   A["ClickHouse · SELECT theo mốc nhận"] --> B["Đọc block và chuẩn hóa"]
   B --> S["COPY vào staging trong giao dịch"]

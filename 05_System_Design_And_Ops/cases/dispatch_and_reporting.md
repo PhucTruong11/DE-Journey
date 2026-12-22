@@ -42,6 +42,11 @@ Tại 16:15, nếu danh sách còn [45 kiện cho 3 người](../../00_Business_
 Ngay cả khi bỏ thời gian chờ lượt đọc, riêng bước đầu của đường 2 đã dự trù 40 giây. Trước khi chọn broker, cần xác nhận thiết bị có thể đẩy sự kiện sớm hơn. Giả sử nguồn mới giao trong 5 giây, hệ thống còn 25 giây để tính và chuyển cảnh báo.
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart LR
   E["Máy quét và nguồn cam kết"] --> Q["Luồng sự kiện có khóa"]
   Q --> A["Lưu bản gốc để replay"]

@@ -13,6 +13,11 @@ Giả định 2 triệu sự kiện/ngày, 600 byte mỗi sự kiện trước n
 ## Chọn nhánh theo điểm nghẽn
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart TD
   A["Câu hỏi và hạn ra quyết định"] --> B{"Có được lưu raw ở đích?"}
   B -->|Không| C["ETL lọc và biến đổi trước load"]
@@ -40,6 +45,11 @@ ELT hữu ích khi đích đủ compute, cho phép giữ input và có nhiều c
 ## Tách trách nhiệm vận hành
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart LR
   subgraph DATA["Dữ liệu"]
     A["Input đã chốt"] --> B["Candidate r18"] --> C{"Gate"} -->|Đạt| D["active = r18"]

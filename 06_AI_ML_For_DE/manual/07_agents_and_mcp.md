@@ -18,6 +18,10 @@ Một **workflow** xác định trước các bước và nhánh. **Agent** dùn
 [Model Context Protocol (MCP)](https://modelcontextprotocol.io/docs/learn/architecture) mô tả cách ứng dụng kết nối nguồn ngữ cảnh và công cụ. Host là ứng dụng điều phối. Mỗi client quản lý kết nối với một server. Server có thể cung cấp tài nguyên đọc (resources), mẫu tương tác (prompts) và thao tác gọi được (tools). Giao tiếp giữa các agent chuyên trách là một bài toán riêng, ví dụ A2A trong [case ví điện tử](../cases/01_platform_comparison.md).
 
 ```mermaid
+---
+config:
+  look: classic
+---
 sequenceDiagram
   participant U as Người hỏi
   participant H as Host và bộ kiểm quyền

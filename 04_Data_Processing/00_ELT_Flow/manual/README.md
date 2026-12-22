@@ -5,6 +5,11 @@
 Đọc [Business và insight](../../../00_Business_And_Insight/README.md) để chọn câu hỏi và grain. Các chương 02–12 nối tiếp hai bước nghiệp vụ 00–01.
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart LR
     Q[Question và grain] --> S[Nguồn dữ liệu]
     S --> E[Extract]

@@ -60,6 +60,11 @@ Trong [nghiệm thu 05/12](../../08_Stock_Prediction/07_Quality_And_Recovery/REA
 ## 4. Kiến trúc và ranh giới công bố
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart TB
   subgraph L["LapLapTech · phục vụ dashboard"]
     direction TB

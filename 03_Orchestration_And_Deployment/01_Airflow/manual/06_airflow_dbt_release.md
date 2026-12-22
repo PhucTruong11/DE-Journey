@@ -7,6 +7,11 @@ Một dashboard dùng kết quả của 12 model Gold. Lúc 07:00 hệ thống b
 ## 1. Ai ra quyết định ở mỗi bước?
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart TD
   G["Git · SQL, YAML, macro, dependency"] --> C["CI · test trên dữ liệu cô lập"]
   C --> I["Release · image và manifest tương thích"]

@@ -7,6 +7,11 @@
 Case study bám theo [mã nguồn LapLapTech ở commit e6ac781](https://github.com/PhucTruong11/laplaptech_pipeline/blob/e6ac781cab0fa3ba0f25ddadbf907a428231f8b3/README.md), đối chiếu với checkout local cùng commit. Đây là pipeline học DE phục vụ phân tích sản phẩm. Những vai trò như Product, nội dung và vận hành là cách phân tích đề xuất cho dự án, chưa phải tuyên bố về cơ cấu hay mục tiêu thương mại của doanh nghiệp.
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart TD
   A["01 · Người dùng tìm và so sánh laptop"] --> B["02 · Quyết định và dữ kiện còn thiếu"]
   B --> C["03 · Đơn vị đo, nguồn và khóa"]

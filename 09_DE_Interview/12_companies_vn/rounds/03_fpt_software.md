@@ -14,6 +14,11 @@
 <summary>Vẽ hai cách thu dữ liệu và điểm dừng nghiệp vụ</summary>
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart LR
   A["CRM · file đủ theo ngày"] --> R["Raw · checksum và mã lô"]
   B["ERP · snapshot và CDC"] --> R

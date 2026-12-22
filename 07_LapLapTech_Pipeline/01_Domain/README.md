@@ -14,6 +14,11 @@ Theo [mô tả nguồn](https://github.com/PhucTruong11/laplaptech_pipeline/blob
 | So sánh | Sự kiện × laptop được nhắc | ID đơn hoặc danh sách ID, lựa chọn sắp xếp | Click nào đúng là bấm nút? Trang so sánh có thể mở trực tiếp qua link không? |
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart LR
   Q["Từ khóa tìm kiếm"] -.-> D["Trang chi tiết"]
   L["Link trực tiếp"] -.-> C["Trang so sánh"]

@@ -7,6 +7,10 @@
 ## 1. Tách luồng metadata khỏi luồng dữ liệu
 
 ```mermaid
+---
+config:
+  look: classic
+---
 sequenceDiagram
   participant D as Spark driver
   participant C as Lakekeeper

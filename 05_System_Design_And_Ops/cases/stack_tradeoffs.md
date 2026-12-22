@@ -27,6 +27,11 @@ Giữ cùng câu hỏi “bao nhiêu phiên có so sánh sau khi xem laptop?” 
 Theo [case study đối chiếu mã nguồn e6ac781](../../07_LapLapTech_Pipeline/README.md), ClickHouse là **nguồn**. Python nạp PostgreSQL, dbt dựng model, Airflow điều phối. Raw commit từng bảng. Ở bước công bố, runtime đối soát ứng viên rồi thay nội dung 12 bảng phục vụ trong một giao dịch. Asset là thông tin về kết quả task. Xem [cơ chế bảo vệ reader](../../07_LapLapTech_Pipeline/05_System_Architecture/README.md) và [bản lưu trước thay đổi](laplaptech_pipeline.md).
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart LR
   subgraph Known["Luồng ELT"]
     C["ClickHouse"] --> P["Python"] --> R["PostgreSQL raw"]

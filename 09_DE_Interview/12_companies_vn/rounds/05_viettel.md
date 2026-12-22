@@ -14,6 +14,11 @@
 <summary>Mở sơ đồ và giải thích ba đồng hồ</summary>
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart LR
   A["Thiết bị và gateway"] --> K["Kafka · theo thiết bị"]
   K --> V{"Tin hiện hành hợp lệ?"}

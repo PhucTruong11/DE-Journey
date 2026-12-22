@@ -5,6 +5,11 @@
 ## 1. Bắt đầu từ điểm đọc
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart TD
   A["Người dùng thấy dữ liệu cũ"] --> B{"Reader trực tiếp thấy đúng phiên?"}
   B -->|Có| C["Kiểm cache, bộ lọc, thời gian và quyền BI"]

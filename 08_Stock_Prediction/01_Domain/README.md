@@ -3,6 +3,11 @@
 Người đọc báo cáo muốn hiểu hoạt động của một hệ sinh thái có thay đổi cùng giá token hay không. Người phụ trách dữ liệu cần biết trước **giá của cặp nào, trên sàn nào, so với hoạt động của thực thể nào**. Sai một trong ba điều này vẫn có thể cho ra một biểu đồ rất đẹp.
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart LR
   U["Danh mục theo symbol"] --> B["binance_symbol"]
   U --> O["okx_inst_id nếu có"]

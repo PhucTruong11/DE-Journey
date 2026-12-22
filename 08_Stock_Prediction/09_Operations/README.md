@@ -7,6 +7,11 @@ Mốc mã [b23dc73](https://github.com/PhucTruong11/crypto-quantamental-pipeline
 ## Lần theo một khóa
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart TD
   P["Cần BTC tại cutoff 11:00 UTC"] --> I{"Cần dữ liệu nào?"}
   I -->|Giờ| B["Binance 1h · giờ mở cuối 10:00"]

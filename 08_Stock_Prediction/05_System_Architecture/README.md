@@ -3,6 +3,11 @@
 **Một file đã xuất hiện trong Bronze có đủ để cập nhật dashboard?** Writer thay file riêng lẻ, audit kiểm tra tập dữ liệu và PostgreSQL ghi nhận tiến độ theo task. Ba mốc đó có thể khác nhau khi xảy ra lỗi.
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart TB
   subgraph Source["Nguồn"]
     B["Binance · giờ và ngày"]

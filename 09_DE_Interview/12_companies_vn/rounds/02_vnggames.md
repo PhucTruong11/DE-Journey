@@ -14,6 +14,11 @@
 <summary>Mở sơ đồ và câu trả lời mẫu</summary>
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart LR
   S["Máy chủ · kết quả đã xác nhận"] --> K["Kafka · khóa theo mùa và người chơi"]
   K --> F["Flink · phiên thắng của mỗi trận"]

@@ -151,6 +151,11 @@ Xem [điều kiện mở rộng và case tích hợp](02_extensions_and_learning
 Reverse ETL đưa một phần dữ liệu đã duyệt từ nền tảng phân tích sang hệ thống nghiệp vụ. Ví dụ này chỉ thiết kế việc cập nhật cờ nội bộ trong CRM. Việc liên hệ khách cần một quyết định riêng.
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart TD
   M["Mart thuê bao đã duyệt"] --> E["Account cần xem xét ở mốc chốt"]
   S["Trạng thái hiện tại, quyền và ánh xạ CRM"] --> G{"Đủ điều kiện và duy nhất?"}

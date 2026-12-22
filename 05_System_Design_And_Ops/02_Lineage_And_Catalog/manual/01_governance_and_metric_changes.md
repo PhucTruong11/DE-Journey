@@ -31,6 +31,11 @@ Một người có thể kiêm nhiều vai trò. Phải xác định ai chốt �
 ## Advanced · đổi định nghĩa không làm mất đường quay lại
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart TD
   A["Yêu cầu đổi định nghĩa"] --> B["Tra lineage và hỏi consumer ngoài catalog"]
   B --> C["Giữ v1 và dựng v2 tách biệt"]

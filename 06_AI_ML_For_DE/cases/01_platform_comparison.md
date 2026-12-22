@@ -16,6 +16,11 @@ Các liên kết trỏ đến phiên bản cố định của mã hoặc tài li
 Tài liệu mô tả lịch sử Delta ở đường offline, Feast để định nghĩa và truy xuất feature, Redis để đọc online. Đường Airflow nạp theo lô và đường Flink đẩy cập nhật có nhịp khác nhau. Tài liệu còn nêu phần xử lý sửa đổi lịch sử cần hoàn thiện. Khi đối chiếu phải xác định feature nào đi theo từng đường và đọc lại giá trị đã ghi.
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart LR
   D["Lịch sử Delta"] --> O["Dựng mẫu quá khứ"]
   D --> B["Nạp theo lô"]

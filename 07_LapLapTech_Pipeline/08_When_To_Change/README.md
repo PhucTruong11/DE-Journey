@@ -17,6 +17,11 @@
 Giả định một sự kiện có thể truy vấn ở nguồn lúc 07:01, ngay sau khi lượt sáng đã đọc xong. Nếu lượt kế tiếp bắt đầu 19:00 cùng ngày, riêng chờ lịch đã là 11 giờ 59 phút. Còn phải cộng thời gian nạp, biến đổi, kiểm, công bố và đọc lại. Điều này đủ loại lịch hiện tại nếu Product yêu cầu thấy sự kiện trong 15 phút.
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart TD
   A["Yêu cầu mới · thấy dữ liệu trong 15 phút"] --> B{"Nguồn có sẵn đủ sớm?"}
   B -->|Không| C["Đổi hợp đồng nguồn hoặc hạn ra quyết định"]

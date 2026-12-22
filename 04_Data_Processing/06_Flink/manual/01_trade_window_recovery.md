@@ -7,6 +7,11 @@
 Nếu chỉ cần nến 5 phút sau khi đóng, so chi phí lấy nến 5 phút từ nguồn có hỗ trợ với tự tổng hợp từng giao dịch. Nếu cần hiển thị thay đổi ngay trong cửa sổ hoặc tự kiểm logic giao dịch, nguồn phải cung cấp sự kiện đủ chi tiết, ID ổn định và cách lấy bù khi đứt kết nối.
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart LR
   A["Feed giao dịch"] --> P["Producer · kiểm hợp đồng"]
   P --> K["Kafka · phân vùng theo sàn và cặp"]

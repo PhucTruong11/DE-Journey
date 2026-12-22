@@ -7,6 +7,11 @@
 ## Lần từ tab Overview về nguồn
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart TD
   A["Overview · chọn ngày và bộ lọc"] --> B["Cache 300 giây hoặc đọc Gold"]
   B --> C["gold_daily_site_kpis · một ngày"]

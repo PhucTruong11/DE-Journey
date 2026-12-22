@@ -5,6 +5,11 @@
 Giả sử job hourly chốt lúc **11:00 UTC ngày 13/12/2026**, watermark Binance 1h của BTC là 07:00. Mốc này lưu **giờ mở** của nến cuối đã ghi nhận thành công. [Cấu hình](https://github.com/PhucTruong11/crypto-quantamental-pipeline/blob/b23dc7354b993ba850e974d13e18259f7416b8ec/config/pipeline.yaml) cho lookback 3 giờ. Khi không chỉ định đầu cửa sổ, [make_context](https://github.com/PhucTruong11/crypto-quantamental-pipeline/blob/b23dc7354b993ba850e974d13e18259f7416b8ec/src/ingestion/batch_runner.py) lấy giá trị nhỏ hơn giữa `watermark − lookback` và `end − step`.
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart LR
   A["04, 05, 06, 07 · đọc lại"] --> B["08, 09, 10 · ba nến mới"]
   B --> C["11:00 · biên phải loại trừ"]

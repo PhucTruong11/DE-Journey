@@ -40,6 +40,11 @@ Kiểm tuổi bản log lâu nhất cần đọc khi replay, gồm khoảng từ
 ## 4. Chuyển 40 bảng theo nhóm báo cáo
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart LR
   S["Nguồn có thứ tự thay đổi"] --> A["Snapshot nhất quán tại L"]
   S --> B["Giữ log từ ranh giới L"]

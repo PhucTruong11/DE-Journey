@@ -17,6 +17,11 @@
 ## 2. Qua từng lớp dữ liệu
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart TD
   C["Catalog theo phiên bản"] --> K["Một liên kết máy hợp lệ theo mốc đã chọn"]
   E["Event và thời điểm nhận"] --> R["Lô nhận có bằng chứng phạm vi"]

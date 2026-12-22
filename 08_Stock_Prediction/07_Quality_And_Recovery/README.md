@@ -15,6 +15,11 @@
 OKX chưa cấu hình CAKE, RUNE, FET. Với TAO có 207 ngày trước listing. Việc coi `50 × 365` là số dòng bắt buộc cho OKX sẽ tạo 1.302 cảnh báo thiếu sai. Ngày niêm yết đầu tiên có thể chỉ có một phần thời gian giao dịch.
 
 ```mermaid
+---
+config:
+  look: classic
+  htmlLabels: false
+---
 flowchart TD
   A["200 task dự kiến"] --> B["3 chưa cấu hình"]
   A --> C["197 OK và 197 watermark"]
