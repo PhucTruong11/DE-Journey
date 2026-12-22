@@ -32,3 +32,18 @@ flowchart LR
 Nhánh luồng giữ trạng thái theo khóa để cập nhật nhanh. Nhánh Spark tính lại từ Raw để phát hiện thiếu hoặc sai phiên. Dùng cùng tập vị trí log đã chốt cho hai ảnh, kiểm thêm danh sách trận kỳ vọng từ máy chủ. Khi tải nhỏ, thử bảng SQL có index theo mùa, điểm và ID với cập nhật giao dịch trước khi vận hành cụm stream.
 
 </details>
+
+## Vòng 2 · System design và sự cố · 25 phút
+
+**Đổi giả định.** Đỉnh 48.000 bản ghi/s. Mỗi partition chịu bền 3.000/s, yêu cầu chỉ dùng 80% năng lực. Một giải đấu chiếm 60% lưu lượng. Có nên chia theo giải? Làm sao gộp top 100?
+
+<details>
+<summary>Tính partition và bảo vệ thuật toán</summary>
+
+Cần ít nhất 48.000 / 2.400 = 20 partition khi tải chia đều. Một giải nóng có 28.800/s, nên chọn mỗi giải làm một khóa sẽ gây nghẽn. Chia theo người chơi trong mùa và đo p99 từng partition, dung lượng trạng thái và độ trễ tới màn hình. Con số 20 là cận dưới.
+
+Mỗi người chỉ thuộc một phần và mọi phần dùng cùng thứ tự toàn phần. Một người ngoài top 100 của phần mình đã có ít nhất 100 người đứng trước trên toàn hệ thống. Vì vậy chỉ cần hợp tối đa 2.000 ứng viên từ 20 phần tại cùng mốc rồi xếp lại. Mỗi phần vẫn cần lưu hoặc truy lại điểm ngoài top 100 khi người đứng đầu bị trừ điểm.
+
+**Hỏi sâu.** Nếu cùng người chơi có điểm ở nhiều phần theo server, chứng minh trên mất hiệu lực. Cộng về người chơi trước. Nếu thưởng cho mọi người đồng hạng 100 thì phải lấy thêm tất cả người bằng ngưỡng.
+
+</details>
