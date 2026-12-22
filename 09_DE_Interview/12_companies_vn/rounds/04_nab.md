@@ -81,3 +81,39 @@ GROUP BY e.t ORDER BY e.t
 D2 ở đúng biên phải nên không tính. Đặt điều kiện liên kết trong ON để giữ cả đợt không có sự cố. Nếu ID chỉ duy nhất trong một dịch vụ, cần thêm service_id vào khóa JOIN và phép đếm.
 
 </details>
+
+### Python · 18 phút · Calculate unique downtime
+
+Các khoảng gián đoạn một dịch vụ tính bằng phút, lấy đầu bỏ cuối. Cắt vào cửa sổ [0,60), gộp phần chồng rồi tính tổng thời gian gián đoạn. Mẫu [−5,5), [3,12), [8,9), [50,70) phải ra 22 phút. Từ chối khoảng đảo đầu cuối.
+
+<details>
+<summary>Walkthrough, solution and tests</summary>
+
+“After clipping, I sort by start time. I only add the part extending beyond the rightmost minute already covered. A nested interval cannot shorten that boundary.”
+
+```python
+def downtime(intervals: list[tuple[int, int]], lo: int, hi: int) -> int:
+    """Đếm tổng số phút gián đoạn duy nhất trong khoảng nửa mở."""
+    if hi < lo or any(end < start for start, end in intervals):
+        raise ValueError("invalid interval")
+    covered = lo
+    total = 0
+    for start, end in sorted(intervals):
+        right = min(end, hi)
+        total += max(0, right - max(start, covered))
+        covered = max(covered, right)
+    return total
+
+
+assert downtime([(-5, 5), (3, 12), (8, 9), (50, 70)], 0, 60) == 22
+assert downtime([(3, 4), (1, 3), (1, 3)], 1, 4) == 3
+assert downtime([], 0, 10) == 0
+```
+
+O(n log n) thời gian và O(n) bộ nhớ do sắp xếp. Nếu dữ liệu đã sắp theo giờ bắt đầu có thể duyệt một lần. Số phút có sự cố và tỷ lệ triển khai gặp sự cố là hai KPI riêng. Một đợt không làm gián đoạn dịch vụ vẫn có thể bị rollback.
+
+</details>
+
+**Câu chốt.** “I can reproduce the original report and explain the revised number deployment by deployment. I would keep the report ID visible so both audiences know which version they are reading.”
+
+[Chọn case khác](README.md) · [Ôn câu hỏi theo kỹ năng](../../README.md)
