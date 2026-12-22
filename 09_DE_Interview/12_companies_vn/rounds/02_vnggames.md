@@ -47,3 +47,31 @@ Mỗi người chỉ thuộc một phần và mọi phần dùng cùng thứ t�
 **Hỏi sâu.** Nếu cùng người chơi có điểm ở nhiều phần theo server, chứng minh trên mất hiệu lực. Cộng về người chơi trước. Nếu thưởng cho mọi người đồng hạng 100 thì phải lấy thêm tất cả người bằng ngưỡng.
 
 </details>
+
+## Vòng 3 · Live coding · 40 phút
+
+### SQL · 22 phút · Chọn phiên rồi xếp hạng
+
+Trong một mùa, các dòng `(player, match_id, version, points)` gồm A/M1/v1/10, A/M1/v2/7, A/M2/v1/3, B/M1/v1/10, C/M3/v1/8. Bị yêu cầu trả đúng hai người. Mong đợi A rồi B cùng 10 điểm. Mỗi phiên có giá trị duy nhất.
+
+<details>
+<summary>Truy vấn DuckDB và cách phân biệt hai kiểu xếp hạng</summary>
+
+```sql
+WITH scores(player, match_id, ver, points) AS (
+  VALUES ('A','M1',1,10), ('A','M1',2,7), ('A','M2',1,3),
+         ('B','M1',1,10), ('C','M3',1,8)
+), latest AS (
+  SELECT * FROM scores
+  QUALIFY ROW_NUMBER() OVER (
+    PARTITION BY player, match_id ORDER BY ver DESC
+  ) = 1
+), totals AS (
+  SELECT player, SUM(points) AS score FROM latest GROUP BY player
+)
+SELECT player, score FROM totals ORDER BY score DESC, player LIMIT 2
+```
+
+“Em giữ player trong khóa trận vì A và B cùng chơi M1. Em chọn phiên cao nhất, không chọn điểm cao nhất.” Nếu muốn hai mức điểm cao nhất, dùng `DENSE_RANK` theo điểm rồi lọc hạng ≤ 2. Khi đó C cũng được chọn.
+
+</details>
