@@ -34,3 +34,19 @@ Nếu P1 thu 100 ngày 1 và hoàn 20 ngày 3, báo cáo theo ngày ghi sổ cho
 **Vì sao chọn stack?** Kafka hữu ích khi cần lưu và phát lại sự kiện cho nhiều bên. Nếu nguồn ít và ghi thẳng vào bảng có khóa duy nhất đáp ứng hai phút, thử kiến trúc đơn giản đó trước. Kho SQL chạy phép so theo lô, dbt quản lý model và test, Airflow chờ đủ tệp rồi điều phối kiểm tra và chuyển phiên.
 
 </details>
+
+## Vòng 2 · System design và sự cố · 25 phút
+
+**Đổi giả định.** 06:35 mới nhận đủ tệp. Còn 3,6 triệu dòng chưa xử lý, nguồn vẫn thêm 1.000 dòng/s. Đích xử lý được 3.500 dòng/s. Cần 5 phút cuối để kiểm và phát hành. Bạn có hứa kịp 07:00 không?
+
+<details>
+<summary>Tính hai phương án và quyết định</summary>
+
+Hỏi ngay 1.000 dòng/s có tranh cùng tài nguyên và có thuộc kỳ bắt buộc hay không.
+
+- Nếu cùng hàng đợi và phải bắt kịp, tốc độ giảm tồn là 2.500/s. Cần 1.440 giây = 24 phút, cộng 5 phút thành 07:04. Muốn kịp cần tối thiểu 4.000/s trong 20 phút, chưa tính biên dự phòng.
+- Nếu cố định kỳ đã đóng và dành trọn 3.500/s cho nó, cần khoảng 17 phút 9 giây. Cộng kiểm cuối có thể xong 06:57:09. Chỉ chọn khi tách được tải mới mà vẫn giữ cam kết hai phút ở nhánh vận hành và không bỏ bản sửa thuộc kỳ.
+
+**Hỏi sâu.** Dashboard chưa đổi nhưng lệnh công bố timeout. Tra phiên đọc hiện tại, biên nhận và tổng kiểm của lô. Nếu đã đổi, xử lý cache. Nếu chưa rõ, dừng phát hành lại và thông báo thời điểm cập nhật. Theo dõi riêng tuổi callback, số tệp còn thiếu và số bút toán lệch.
+
+</details>
