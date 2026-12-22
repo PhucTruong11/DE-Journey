@@ -1,0 +1,34 @@
+# VNGGames · Bảng xếp hạng và log đến muộn
+
+[Đề và nguồn tham khảo Q81–Q88](../02_vnggames.md) · [Hướng dẫn và thang điểm](README.md)
+
+**Buổi mô phỏng 90 phút.** Tự vẽ trước khi mở đáp án. Mọi SLA, số liệu và lựa chọn công nghệ trong bài là giả định luyện tập.
+
+## Vòng 1 · Kiến trúc dữ liệu · 25 phút
+
+**Người phỏng vấn.** Thiết kế bảng xếp hạng top 100 cho mùa giải. Người chơi phải thấy điểm mới trong 5 giây. Đội vận hành muốn dựng lại kết quả trước khi trao thưởng. Bạn tin điểm từ điện thoại hay máy chủ?
+
+**Khi ứng viên hỏi lại**, chốt máy chủ xác nhận kết quả trận. Một trận có nhiều người. Mỗi bản sửa thay thế toàn bộ điểm của một người trong trận. Điểm có thể giảm, đồng điểm ưu tiên ID người chơi tăng dần. Mùa giải dùng UTC.
+
+<details>
+<summary>Mở sơ đồ và câu trả lời mẫu</summary>
+
+```mermaid
+flowchart LR
+  S["Máy chủ · kết quả đã xác nhận"] --> K["Kafka · khóa theo mùa và người chơi"]
+  K --> F["Flink · phiên thắng của mỗi trận"]
+  F --> R["Bảng điểm hiện tại theo người chơi"]
+  R --> T["Top 100 tạm"]
+  K --> L["Raw · lưu cả bản sửa"]
+  L --> B["Spark · tính lại tại mốc khóa sổ"]
+  B --> C{"So từng người và kiểm đủ trận"}
+  R -->|Ảnh cùng mốc| C
+  C -->|Đạt| P["Bản duyệt trao thưởng"]
+  C -->|Lệch| D["Kiểm trận thiếu và phiên sai"]
+```
+
+“Em giữ khóa kết quả gồm mùa, trận và người chơi. Trận M1 của A từ 10 điểm sửa xuống 7, em điều chỉnh tổng −3 đúng một lần. Khi retry cùng phiên, tổng giữ nguyên. Em phát tổng điểm tuyệt đối kèm phiên tăng theo người chơi để reader từ chối bản cũ.”
+
+Nhánh luồng giữ trạng thái theo khóa để cập nhật nhanh. Nhánh Spark tính lại từ Raw để phát hiện thiếu hoặc sai phiên. Dùng cùng tập vị trí log đã chốt cho hai ảnh, kiểm thêm danh sách trận kỳ vọng từ máy chủ. Khi tải nhỏ, thử bảng SQL có index theo mùa, điểm và ID với cập nhật giao dịch trước khi vận hành cụm stream.
+
+</details>
