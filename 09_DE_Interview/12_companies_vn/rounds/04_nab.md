@@ -34,3 +34,18 @@ flowchart LR
 Với lịch báo cáo ngày, nạp theo lô vào kho SQL và dùng dbt kiểm quan hệ, tính duy nhất và điều kiện thời gian. Chỉ tách thêm đường streaming nếu cần cảnh báo vận hành tức thời. Hạn chế quyền đọc nội dung ticket, đưa các trường cần thiết đã duyệt vào mart.
 
 </details>
+
+## Vòng 2 · System design và sự cố · 25 phút
+
+**Interviewer.** “Our change failure rate fell from 10% to 6%. Would you announce a 40% improvement?” Kỳ trước có Đông 6/60 và Tây 4/40. Kỳ này có Đông 3/50. Nguồn sự cố của Tây bị gián đoạn, log triển khai cho thấy 50 đợt đủ tuổi ở Tây. Một giờ sau nhận lại 9 đợt có sự cố ở Tây.
+
+<details>
+<summary>Hướng xử lý dưới áp lực và số liệu cần tính</summary>
+
+“East improved from 10% to 6%, a four percentage point drop. We have no comparable figure for West yet. I would show East separately and keep the bank-wide figure pending.”
+
+Trước khi bù, 6% là của Đông. Lấy 3/100 thành 3% tương đương giả định Tây không có sự cố. Khi đủ, hai vùng có (3 + 9) / (50 + 50) = 12%, tăng 2 điểm phần trăm so với kỳ trước. Ghi phiên chỉnh sửa và thông báo cho người đã nhận số tạm.
+
+**Hỏi sâu.** Làm sao ngăn tái diễn? Dùng danh sách nguồn kỳ vọng có phiên, mốc hoàn tất độc lập và kiểm theo vùng. Giữ mẫu số của kỳ thiếu để hiển thị độ phủ. Thử tắt riêng nguồn Tây trên dữ liệu giả và xác minh dashboard không hiển thị màu xanh cho toàn hệ thống.
+
+</details>
