@@ -80,3 +80,35 @@ SELECT t, SUM(amount) AS net FROM chosen GROUP BY t ORDER BY t
 Thử thêm A phiên 3 nhận phút 12, giá trị 0. Tổng mới là 120 và 20. Với hàng nghìn mốc, cân nhắc lưu khoảng hiệu lực của phiên thắng thay vì nhân bản theo từng cutoff. Tách riêng trường hợp chưa có dữ liệu để tránh báo nhầm 0.
 
 </details>
+
+### Python · 18 phút · Đối soát từng khóa
+
+Hai phía đã có một giá trị nguyên cho mỗi mã. Với sổ `{"A":100,"B":0,"C":30}` và đối tác `{"A":90,"C":30,"D":0}`, trả các mã khác nhau và cả hai giá trị. Dùng `None` cho phía thiếu. Kết quả phải phân biệt khoản 0 với khoản chưa thấy.
+
+<details>
+<summary>Lời giải, test và phản biện</summary>
+
+```python
+def reconcile(book: dict[str, int], partner: dict[str, int]) -> dict:
+    """Giữ hai phía của từng khoản lệch, kể cả khoản có giá trị 0."""
+    return {
+        key: (book.get(key), partner.get(key))
+        for key in book.keys() | partner.keys()
+        if book.get(key) != partner.get(key)
+    }
+
+
+assert reconcile({"A": 100, "B": 0, "C": 30}, {"A": 90, "C": 30, "D": 0}) == {
+    "A": (100, 90), "B": (0, None), "D": (None, 0)
+}
+assert reconcile({"A": 0}, {"A": 0}) == {}
+assert reconcile({}, {}) == {}
+```
+
+Trung bình O(n + m) thời gian và bộ nhớ. Nếu file vượt RAM, sắp xếp ngoài theo khóa rồi duyệt song song. Kiểm trùng trước khi chuyển thành dict vì phép tạo dict có thể ghi đè bản cũ.
+
+</details>
+
+**Câu chốt.** Nếu hai phía cùng tổng nhưng có mã lệch, em giữ phiên đã kiểm, giao danh sách lệch cho người phụ trách và chỉ phát hành khi có kết quả xử lý theo quy tắc đã duyệt.
+
+[Chọn case khác](README.md) · [Ôn câu hỏi theo kỹ năng](../../README.md)
