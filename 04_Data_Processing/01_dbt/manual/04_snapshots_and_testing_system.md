@@ -181,6 +181,7 @@ Nguồn: [Contract](https://docs.getdbt.com/reference/resource-configs/contract)
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     I["Complete raw inputs + snapshot state"] --> U["Unit tests: selected logic"]

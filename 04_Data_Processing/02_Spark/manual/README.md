@@ -33,6 +33,7 @@ PySpark DataFrame expressions mô tả computation để Spark thực thi; Pytho
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     R["Raw files / tables"] --> E["Spark executors đọc / transform / ghi"]

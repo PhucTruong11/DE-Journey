@@ -10,6 +10,7 @@
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     D["Canonical data + versioned feature computation"] --> O["Offline feature history"]

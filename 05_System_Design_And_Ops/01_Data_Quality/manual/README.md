@@ -33,6 +33,7 @@ Data Docs là tài liệu/report đọc được về expectations và results k
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     D["Fixed candidate + input scope"] --> B["GX Batch"]

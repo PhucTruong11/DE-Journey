@@ -40,6 +40,7 @@ Workers có thể gọi warehouse/Spark/platform job; Airflow chỉ giữ contro
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     B["DAG bundle/version"] --> DP["DAG processor"]

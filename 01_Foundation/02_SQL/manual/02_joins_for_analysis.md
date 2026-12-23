@@ -30,6 +30,7 @@ Với một key có `m` rows trái và `n` rows phải, equi-JOIN tạo `m × n`
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     I["Items: một row / line"] --> A["Aggregate sales: một row / order"]

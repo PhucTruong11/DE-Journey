@@ -17,6 +17,7 @@ Window nhìn tập rows sau FROM/WHERE/GROUP BY/HAVING của query level đó. V
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     F["Facts: đúng grain + business time"] --> D["Daily aggregate: một row / ngày / kênh"]

@@ -114,6 +114,7 @@ Ephemeral là ngoại lệ quan trọng của câu “ref luôn trỏ một bả
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     P["SQL/Jinja + source/properties/config"] --> G["Parse resources + dependencies"]
@@ -158,6 +159,7 @@ View/table/incremental là cách hiện thực layer, không thay cho layer resp
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     RO["source: orders"] --> SO["stg_orders"]

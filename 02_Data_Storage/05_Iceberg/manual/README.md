@@ -23,6 +23,7 @@ Iceberg không sửa một ô trực tiếp trong Parquet như spreadsheet; engi
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     W["Spark / Flink / engine writer"] --> D["Data files + delete files khi cần"]
@@ -69,6 +70,7 @@ Question: net sales theo ngày đặt đơn tại as-of đã chốt là bao nhi�
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     R["Committed raw + source versions"] --> C["Clean + deterministic current state"]

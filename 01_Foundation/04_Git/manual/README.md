@@ -8,6 +8,7 @@ Git ghi lịch sử logic, schemas và tài liệu để hiểu một số liệ
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     C["Metric / schema / SQL change"] --> B["Branch + reviewable diff"]
@@ -53,6 +54,17 @@ git log --oneline -5
 ```
 
 Đây là các thao tác đọc trạng thái/lịch sử. Những thao tác thay đổi lịch sử hoặc dữ liệu cần hiểu rõ scope và quy trình của repo; không dùng reset/force push như cách mặc định để sửa pipeline.
+
+## Cheatsheet thao tác DE hằng ngày
+
+| Nhu cầu | Lệnh gọn | Lưu ý an toàn |
+| --- | --- | --- |
+| Tạo nhánh tính năng/sửa SQL | `git switch -c feat/mart-refunds` | Không sửa thẳng trên `main` |
+| Cập nhật nhánh cá nhân theo `main` | `git fetch origin && git rebase origin/main` | Chỉ rebase nhánh chưa chia sẻ chung; tránh force-push lên `main` |
+| Gộp nhánh có review rõ | PR **Squash & merge** hoặc **Merge commit** | Ghi rõ ảnh hưởng metric/backfill trong mô tả PR |
+| Lấy đúng 1 bản vá từ nhánh khác | `git cherry-pick <commit-sha>` | Kiểm lại xung đột SQL/schema |
+| Hoàn tác commit đã push an toàn | `git revert <commit-sha>` | Tạo commit đảo chiều mới (giữ lịch sử, nhớ tự xử lý dữ liệu đã ghi!) |
+| Gỡ bỏ nhầm file lớn/secret chưa commit | `git restore --staged <file>` | Nếu secret **đã push**, phải **xoay (rotate) khóa ngay** — xóa commit thôi chưa đủ |
 
 ## Đủ hiểu khi
 

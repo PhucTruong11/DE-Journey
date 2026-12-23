@@ -4,11 +4,9 @@
 
 ## Chọn bộ đề
 
-**[Luyện trọn 3 vòng trong 90 phút](rounds/README.md)** · 25 phút vẽ kiến trúc, 25 phút giải tình huống hệ thống và 40 phút viết SQL cùng Python. Mỗi case có sơ đồ Mermaid, hướng trả lời thành tiếng, dữ kiện thay đổi và lời giải ẩn. Bộ này bổ sung 10 bài coding riêng ngoài 11 câu SQL trong Q73–Q160.
+**[Luyện trọn 3 vòng trong 90 phút](rounds/README.md)** · 25 phút vẽ kiến trúc, 25 phút giải tình huống hệ thống và 40 phút viết SQL cùng Python. Mỗi case có sơ đồ Mermaid, hướng trả lời thành tiếng, dữ kiện thay đổi và lời giải ẩn. Bộ này bổ sung 14 bài coding riêng (7 SQL + 7 Python) ngoài 11 câu SQL trong Q73–Q160.
 
-Xem thêm [bản đồ 4 nhóm công ty tại VN (Vừa → Lớn, Local → Global)](../13_company_tiers_and_round_playbook.md) và [lộ trình phỏng vấn thời đại AI](../14_ai_era_interview_and_study_optimization.md).
-
-[MoMo · chốt doanh số](rounds/01_momo.md) · [VNGGames · top K](rounds/02_vnggames.md) · [FPT Software · chuyển công nợ](rounds/03_fpt_software.md) · [NAB · báo cáo song ngữ](rounds/04_nab.md) · [Viettel · cảnh báo](rounds/05_viettel.md)
+[MoMo · chốt doanh số](rounds/01_momo.md) · [VNGGames · top K](rounds/02_vnggames.md) · [FPT Software · chuyển công nợ](rounds/03_fpt_software.md) · [NAB · báo cáo song ngữ](rounds/04_nab.md) · [Viettel · cảnh báo](rounds/05_viettel.md) · [VinFast · Charging360](rounds/06_vinfast.md) · [Global Fashion Group · FX & AI](rounds/07_global_fashion_group.md)
 
 | Câu | Đơn vị tham khảo | Quyết định cần bảo vệ | Bài SQL |
 | --- | --- | --- | --- |

@@ -20,6 +20,7 @@ Sales cần net sales theo ngày đặt đơn/channel tại as-of đã chốt. F
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     API["Orders API / source exports"] --> PY["Python: pages + raw load"]

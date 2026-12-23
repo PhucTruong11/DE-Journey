@@ -1,5 +1,7 @@
 # VinFast · telemetry xe điện, Data Products và ngữ cảnh cho trợ lý AI
 
+**[Luyện 3 vòng · Kiến trúc, tải trạm sạc, SQL và Python](rounds/06_vinfast.md)**
+
 Dựa trên các tin tuyển dụng Data Engineer công khai của VinFast (tham khảo tổng hợp JD thị trường trong lộ trình học tập): hệ sinh thái xe điện và trợ lý ảo đòi hỏi nền tảng **Airflow 3 (MWAA), Spark/PySpark (EMR Serverless), ClickHouse (MergeTree), dbt, AWS (S3/IAM)** theo kiến trúc Medallion, xây các Data Products (`Vehicle360`, `Mobility360`, `Customer360`, `Charging360`, `Service360`) và cung cấp ngữ cảnh an toàn cho AI (bao gồm MCP server).
 
 **Đề mô phỏng (Nhóm B/D · tập đoàn EV & IoT quy mô lớn).** Không suy ra kiến trúc nội bộ từ bài tập này; toàn bộ số liệu và tình huống đều là giả định luyện tập.

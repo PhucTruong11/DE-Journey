@@ -13,6 +13,7 @@ Python nối source với raw, kiểm soát I/O và trạng thái ingestion. Hư
 | 03 | [State và recovery](03_state_and_recovery.md) | Cursor, ties, commit, idempotency, retry, replay và run metadata |
 | 04 | [Case ingestion orders API](04_ingestion_case.md) | Ghép các concept thành API → raw → target SQL, có input/output và failure cases |
 | 05 | [Giới hạn tài nguyên và retry](05_bounded_ingestion_and_retries.md) | Bộ nhớ, quota chung, ghi mất phản hồi và xác nhận trang liên tục |
+| 06 | [Type Hints, Testing & Concurrency](06_testing_typing_and_concurrency.md) | `dataclass`/`Decimal`, test tách pure/I/O, GIL (`asyncio`/`threading`/`multiprocessing`) |
 
 Đọc theo thứ tự này vì code gọi nguồn chỉ là một phần của ingestion: record semantics quyết định parsing, parsing ảnh hưởng raw contract, còn recovery quyết định dữ liệu có bị mất/trùng khi chạy lại hay không.
 
@@ -22,6 +23,7 @@ Python nối source với raw, kiểm soát I/O và trạng thái ingestion. Hư
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     S["Source: API / file / DB"] --> P["Python: extract + bounded I/O"]

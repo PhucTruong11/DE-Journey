@@ -1,5 +1,7 @@
 # Global Fashion Group · đa thị trường, quản trị dữ liệu và AI-ready platform
 
+**[Luyện 3 vòng · Song ngữ EN, FX/AI-ready, SQL và Python](rounds/07_global_fashion_group.md)**
+
 Dựa trên thông tin tuyển dụng công khai của [Global Fashion Group (GFG)](https://global-fashion-group.com/) — tập đoàn đứng sau các nền tảng thời trang **ZALORA** và **THE ICONIC** với engineering hub tại TP.HCM — trọng tâm vai trò Data Engineer xoay quanh **SQL & Data Modeling, Python, dbt, Cloud Data Warehouse (BigQuery/Snowflake), Data Governance, chất lượng dữ liệu, Data Enablement for AI** và **tiếng Anh giao tiếp môi trường đa quốc gia**.
 
 **Đề mô phỏng song ngữ (Nhóm D · global product MNC tại VN).** Số liệu và tình huống bên dưới là giả định luyện tập; hãy thử trả lời các câu tiếng Anh thành tiếng trong 60–90 giây trước khi mở đáp án.

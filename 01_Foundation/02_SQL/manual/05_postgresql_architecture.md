@@ -8,6 +8,7 @@ PostgreSQL có thể là OLTP source, đích dữ liệu nhỏ hoặc query serv
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     C["Client / loader connection"] --> P["Parse + analyze + rewrite"]

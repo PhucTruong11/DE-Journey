@@ -155,6 +155,7 @@ Chỉ tính aggregate từ những dòng vừa thay đổi cũng sai nếu targe
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     C["Changed refund/order/item keys"] --> K["Affected lines + orders"]

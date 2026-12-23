@@ -20,6 +20,7 @@ Chúng mô tả architecture tham chiếu; không đại diện một deployment
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     S["PostgreSQL / API JSON / CSV"] --> E["Python hoặc dlt: E + L"]
@@ -58,6 +59,7 @@ Refund đến muộn có thể làm mart ngày đơn cũ đổi; payment là mea
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     P["OMS / carrier producers"] --> K["Kafka partitioned event log"]
@@ -95,6 +97,7 @@ Broker không phải processing engine; checkpoint tại một phía không bả
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     S["WMS API / CSV / JSON / Parquet"] --> L["Ingestion + raw context"]

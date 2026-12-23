@@ -10,6 +10,7 @@
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     S["Sources"] --> L["Loader"] --> R["Raw schema"]
@@ -55,6 +56,7 @@ Load orders/items/refunds vào raw schema. Từ raw tạo typed staging, tổng 
 2. [Khi nào cần bridge, chiều dùng chung và hai trục thời gian?](02_shared_dimensions_and_history.md)
 3. [Star Schema, Snowflake, Galaxy hay One Big Table (OBT)?](03_star_snowflake_galaxy_and_obt.md)
 4. [Hai trục thời gian khi nguồn đính chính lịch sử](04_bitemporal_corrections.md)
+5. [OLTP vs OLAP, Row vs Columnar, Indexing & Partitioning vs Sharding](05_oltp_olap_row_columnar_indexing.md)
 
 ## Khi nào đã hiểu?
 

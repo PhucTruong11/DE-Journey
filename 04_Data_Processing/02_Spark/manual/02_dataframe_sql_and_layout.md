@@ -76,6 +76,7 @@ Timezone cũng cần chốt: timestamp giao dịch, ngày business và thời đ
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     R["Refund transactions"] --> RA["One row / line"]

@@ -10,6 +10,7 @@ Chọn format phải trả lời được giữ nguyên thông tin gì, chuyển
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     B["Bytes + encoding/compression"] --> P["Parse theo JSON/CSV/Parquet contract"]
@@ -164,6 +165,7 @@ Data type hợp lệ và business domain hợp lệ đều cần checks trước
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     F["Enumerate committed batch files"] --> I["Inspect schema + source/contract version"]

@@ -18,6 +18,7 @@ Fact không chỉ là “bảng nhiều số”; dimension không mặc định 
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     R["Raw + source key/version"] --> S["Typed records + resolve state"]

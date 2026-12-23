@@ -21,6 +21,7 @@
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     S["DB / API / files"] --> L["Extract + loader"]

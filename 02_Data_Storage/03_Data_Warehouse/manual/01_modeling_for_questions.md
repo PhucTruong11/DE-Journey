@@ -24,6 +24,7 @@ Grain mô tả sự kiện/trạng thái một dòng ghi nhận; khóa nhận di
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     I["Items: một line"] --> IL["Line fact"]

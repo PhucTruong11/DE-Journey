@@ -10,6 +10,7 @@
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 sequenceDiagram
   participant D as Spark driver

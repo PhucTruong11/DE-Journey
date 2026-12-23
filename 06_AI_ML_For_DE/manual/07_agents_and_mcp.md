@@ -21,6 +21,7 @@ Một **workflow** xác định trước các bước và nhánh. **Agent** dùn
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 sequenceDiagram
   participant U as Người hỏi

@@ -12,6 +12,7 @@ Looker là nền tảng BI: modeler định nghĩa semantic model, người dùn
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     R["Raw / source data"] --> T["SQL / dbt clean + model"]

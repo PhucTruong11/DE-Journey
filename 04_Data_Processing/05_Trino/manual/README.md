@@ -21,6 +21,7 @@ Tên relation thường có dạng `catalog.schema.table`, ví dụ `lakehouse.g
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart TB
     U["SQL / BI client"] --> C["Trino coordinator: plan + dispatch"]
@@ -68,6 +69,7 @@ Question: net sales theo ngày/kênh tại input as-of đã chốt là bao nhiê
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     S["Orders API / CSV exports"] --> I["Ingestion + fixed batch scope"]

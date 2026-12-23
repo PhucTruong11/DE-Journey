@@ -72,6 +72,7 @@ High-water mark quan sát được khác coverage upper bound đã chứng minh.
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 sequenceDiagram
     participant S as Source
@@ -123,6 +124,7 @@ Giả sử O1 có L1=100000, L2=50000. Refund mới của L1=20000 làm O1 net=1
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     C["Changed source keys / new raw batches"] --> K["Affected lines / orders"]

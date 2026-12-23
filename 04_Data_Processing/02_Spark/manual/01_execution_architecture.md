@@ -10,6 +10,7 @@ Spark application có driver điều phối công việc và các executors ch�
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     O["Airflow / platform job"] -. "khởi chạy" .-> D["Driver: plan + schedule"]

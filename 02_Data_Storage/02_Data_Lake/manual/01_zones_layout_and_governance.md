@@ -16,6 +16,7 @@ Zone tổ chức dữ liệu theo **mức độ tin cậy và hợp đồng sử
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     S["DB / API / Files"] --> R["Raw zone<br/>(JSON/CSV + _manifest.json)"]

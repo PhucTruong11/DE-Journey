@@ -48,6 +48,19 @@ Task A báo thành công và ghi vào đường dẫn nội bộ. Task B trên w
 
 Tham khảo 14/12/2026 theo [Linux proc filesystem](https://www.kernel.org/doc/html/latest/filesystems/proc.html) và [Docker storage](https://docs.docker.com/engine/storage/).
 
+## Cheatsheet lệnh DE hay dùng khi điều tra lỗi
+
+| Tình huống | Lệnh mẫu |
+| --- | --- |
+| Kiểm dòng lỗi đầu/cuối & đếm dòng CSV | `head -n 5 data.csv`, `tail -n 20 app.log`, `wc -l data.csv` |
+| Tìm nhanh lỗi hoặc lọc JSON log | `grep -iE "error\|traceback\|oom" pipeline.log`, `jq '.event_id, .status' sample.jsonl \| head` |
+| Cắt cột, sắp xếp & tìm khóa trùng nhanh | `cut -d, -f1 data.csv \| sort \| uniq -d \| head` |
+| Kiểm đĩa, RAM, dung lượng folder | `df -h`, `free -h`, `du -sh /data/*` |
+| Tìm tiến trình đang chiếm cổng DB | `lsof -i :5432` hoặc `ss -tlnp` |
+| Bọc bash script an toàn trong CI/Cron | `set -euo pipefail` *(dừng ngay khi lệnh lỗi, biến chưa khai báo hoặc lỗi trong pipe)* |
+
+*Mã thoát (exit code) hay gặp:* `0` = thành công theo tiến trình (vẫn phải check data quality!), `1` = lỗi logic/script, `127` = không tìm thấy lệnh/sai `PATH`, `137` = bị kill do hết RAM (`OOMKilled`), `143` = nhận tín hiệu dừng `SIGTERM`.
+
 ## Đủ hiểu khi
 
 - Nói được task chạy ở host/container nào, dùng environment nào và ghi vào đâu.

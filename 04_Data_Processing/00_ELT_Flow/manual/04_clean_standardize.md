@@ -69,6 +69,7 @@ Parse format đã chốt; ngày như `03/04/2026` không được tự đoán DD
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     R["Complete raw + schema/version"] --> P["Parse / normalize / domain checks"]

@@ -79,6 +79,7 @@ Tách **đã lưu**, **đã kiểm** và **đã công bố**. Cách triển khai
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 sequenceDiagram
   participant A as Điều phối

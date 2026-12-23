@@ -41,6 +41,7 @@ Phiên bản provider, auth method và khả năng deferrable phải tương th�
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     N["Chưa đủ dependencies"] --> S["scheduled"] --> Q["queued"] --> R["running"]
@@ -78,6 +79,7 @@ Nguồn cho rules, branching và grouping: [DAG control flow](https://airflow.ap
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     B{"Có changes?"} --> C["Build changed candidate"]
@@ -104,6 +106,7 @@ Nguồn: [Dynamic task mapping](https://airflow.apache.org/docs/apache-airflow/s
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     M["Resolve complete manifest refs"] --> A["Load shop A"]

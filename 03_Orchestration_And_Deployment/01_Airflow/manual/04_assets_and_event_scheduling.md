@@ -43,6 +43,7 @@ Nguồn: [Asset-aware scheduling](https://airflow.apache.org/docs/apache-airflow
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     S["Read fixed source scope"] --> W["Write raw batch"] --> C["Commit + verify manifest"]

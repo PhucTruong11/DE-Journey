@@ -23,6 +23,7 @@ Dates được giữ dạng TEXT cùng ISO format để ví dụ SELECT chạy t
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     R["Refund transactions"] --> RL["Refund totals / line"]

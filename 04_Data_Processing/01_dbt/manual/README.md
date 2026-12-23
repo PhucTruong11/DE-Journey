@@ -26,6 +26,7 @@ Nền tảng đọc trước: [SQL](../../../01_Foundation/02_SQL/manual/README.
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     S["Source API / DB / files"] --> L["Python hoặc connector: E + L"]

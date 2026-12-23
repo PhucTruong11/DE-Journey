@@ -16,6 +16,7 @@ Redshift là warehouse SQL phân tích. Ở mô hình provisioned, leader lập 
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     S["API / operational DB"] --> I["Extract / CDC collector"] --> R["S3 raw + batch manifest"]

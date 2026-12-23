@@ -9,6 +9,8 @@ Chọn một case và giữ nguyên bối cảnh qua ba vòng. Bạn có thể l
 | [FPT Software](03_fpt_software.md) | CRM và ERP khác mốc, quyết định có chuyển hệ thống không | Kiểm mapping thiếu hoặc nhiều đích | Tìm trùng qua hai file đã sắp |
 | [NAB · song ngữ](04_nab.md) | Dựng lại báo cáo, giải trình KPI khi thiếu một vùng | Gắn sự cố theo hai mốc thời gian | Gộp khoảng gián đoạn chồng nhau |
 | [Viettel](05_viettel.md) | Tách luồng hiện tại và phát lại, kiểm soát phiếu sự cố | Nhóm các phút thiếu liên tiếp | Mô phỏng thời điểm mở và đóng phiếu |
+| [VinFast](06_vinfast.md) | Telemetry trạm sạc, `Charging360` & MCP server khóa `vin` | Tổng `kWh` phiên sạc giữ cả `0` | Phát hiện khoảng mất heartbeat |
+| [Global Fashion Group · song ngữ](07_global_fashion_group.md) | Đa thị trường FX/returns, AI-ready RAG & quản trị chi phí | Quy EUR giữ `missing_fx_rows` | Incremental hash diff cho embedding |
 
 ## Vòng 1 · Vẽ kiến trúc trong 25 phút
 

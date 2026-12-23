@@ -18,6 +18,7 @@ Kafka là nền tảng event streaming. Trong sơ đồ này, **Kafka broker** g
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     DB["Source DB"] --> CDC["CDC connector nếu cần"]

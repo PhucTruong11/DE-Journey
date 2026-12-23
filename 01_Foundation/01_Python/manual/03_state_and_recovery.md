@@ -63,6 +63,7 @@ Checksum giúp nhận diện payload đã nhận; phải rõ checksum raw bytes 
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 sequenceDiagram
     participant P as Python worker

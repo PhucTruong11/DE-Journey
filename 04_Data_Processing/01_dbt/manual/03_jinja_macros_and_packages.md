@@ -14,6 +14,7 @@ Nguồn: [Jinja và macros](https://docs.getdbt.com/docs/build/jinja-macros).
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     M["Model SQL/Jinja"] --> J["dbt render context"]

@@ -23,6 +23,7 @@ IDs/source versions xác định state; order date không thay cho extraction cu
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     S["DB / API / files"] --> E["Python hoặc connector"]
@@ -47,6 +48,7 @@ Target engine lưu/biến đổi dữ liệu; metadata DB của Airflow không c
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     W["Wait for source readiness"] --> L["Load raw"]
@@ -131,6 +133,7 @@ Ordinary AND giữa hai assets chỉ là scheduling signal, chưa bảo đảm c
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     O["Orders producer: commit M25-O"] --> OA["orders_raw asset event"]
