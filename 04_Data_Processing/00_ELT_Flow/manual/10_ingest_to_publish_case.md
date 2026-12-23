@@ -25,6 +25,7 @@ Baseline: O1 ngày 20/web gồm L1=100000, L2=50000; O2 ngày 21/app gồm L3=80
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     API["API JSON: orders + refunds"] --> I["Python ingestion"]

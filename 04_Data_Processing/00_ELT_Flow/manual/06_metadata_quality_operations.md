@@ -35,6 +35,7 @@ Sơ đồ dependency tĩnh khác bằng chứng một run cụ thể đã đọc
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     S["Source context"] --> R["Raw + load ledger"]

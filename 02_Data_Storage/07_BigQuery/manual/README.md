@@ -17,6 +17,7 @@ BigQuery là warehouse phân tích của Google Cloud, tách storage khỏi comp
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     S["API / DB / files"] --> I["Ingestion + source contract"]

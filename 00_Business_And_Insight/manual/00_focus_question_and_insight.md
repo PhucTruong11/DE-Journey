@@ -41,6 +41,7 @@ Finance xác nhận metric; DE xác định nguồn, grain và khả năng tái 
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart TD
     B["Business decision"] --> Q["Focus question + scope"]

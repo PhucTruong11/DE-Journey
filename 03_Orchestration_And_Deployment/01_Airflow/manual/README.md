@@ -46,6 +46,7 @@ XCom phù hợp metadata nhỏ như batch ID, URI hoặc job ID; không mặc đ
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     D["DAG + input scope"] --> A["Airflow control plane"]

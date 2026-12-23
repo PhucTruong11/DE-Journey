@@ -8,6 +8,7 @@ ClickHouse là database SQL dạng cột cho OLAP, có bản open source và clo
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     S["API batches / event producers"] --> I["Collector / consumer"]

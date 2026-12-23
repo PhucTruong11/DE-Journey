@@ -26,6 +26,7 @@ Modeling thường đọc **clean relations được dẫn xuất từ raw**, kh
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     S["Source contract + scope"] --> I["Ingestion: extract + load + completion"]
@@ -104,6 +105,7 @@ Không gọi bản đã normalize là original bytes. Nếu giữ cả payload v
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 sequenceDiagram
     participant S as Source

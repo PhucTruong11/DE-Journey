@@ -20,6 +20,7 @@ Crawling và scraping có thể là phần **extract/collection trong ingestion*
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     W["Web pages"] --> C["Crawl scope + fetch"]

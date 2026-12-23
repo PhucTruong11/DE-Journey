@@ -39,6 +39,7 @@ Loader sở hữu raw fidelity/completion và extraction state; dbt không tự 
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     RO["source: raw_orders"] --> SO["stg_orders"]

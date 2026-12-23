@@ -78,6 +78,7 @@ Giả sử Gold đang phục vụ bản R1, R2 vừa xây xong bảng KPI ngày 
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 sequenceDiagram
   participant D as Dashboard

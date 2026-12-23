@@ -56,6 +56,7 @@ Nguồn: [dlt load strategy](https://dlthub.com/docs/general-usage/incremental-l
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     S["PostgreSQL / API JSON / CSV"] --> P["Python hoặc dlt ingestion"]

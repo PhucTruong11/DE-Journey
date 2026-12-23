@@ -20,6 +20,7 @@
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     DD["dim_date<br/>(date_key, day, month, quarter)"] --- F["fact_sales_line<br/>(line_id, date_key, product_key,<br/>customer_key, shop_key, qty, net_vnd)"]
@@ -37,6 +38,7 @@ flowchart LR
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     F["fact_sales_line"] --- DP["dim_product<br/>(product_key, sku, category_id)"]
@@ -52,6 +54,7 @@ Chỉ nên tách kiểu Snowflake khi thuộc tính con thực sự lớn, thay 
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     FS["fact_sales_line"] --- DD["dim_date"]

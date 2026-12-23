@@ -18,6 +18,7 @@ Không mặc định một action write tương đương một release atomic g�
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     R["Bounded raw / table version"] --> C["Compute candidate"]
@@ -54,6 +55,7 @@ Batch xử lý một phạm vi hữu hạn; streaming biểu đạt computation 
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     K["Kafka records hoặc file arrival"] --> R["Raw ingestion nếu architecture yêu cầu"]

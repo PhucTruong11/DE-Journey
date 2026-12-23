@@ -16,6 +16,7 @@ Databricks là platform; Spark là một compute engine, Delta Lake là công ng
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     S["API / DB / cloud files / events"] --> I["Ingestion / jobs"]

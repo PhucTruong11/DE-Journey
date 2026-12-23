@@ -20,6 +20,7 @@ Delta mở rộng Parquet bằng transaction log; một folder Parquet tự ghi 
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     S["API / DB / events"] --> I["Collector / connector"] --> R["Cloud files / source log"]

@@ -25,6 +25,7 @@ Vì vậy đọc code theo ba câu: phần nào khai báo, phần nào thực hi
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     I["Import / load module"] --> D["Định nghĩa functions"]

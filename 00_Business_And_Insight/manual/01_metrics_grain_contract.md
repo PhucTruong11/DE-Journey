@@ -56,6 +56,7 @@ Một inventory balance cuối ngày không phải một dòng doanh thu phát s
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     I["Items: nhiều dòng / order"] --> IA["Aggregate / order"]

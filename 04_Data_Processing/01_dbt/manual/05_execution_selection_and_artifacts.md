@@ -35,6 +35,7 @@ Nguồn: [Seeds](https://docs.getdbt.com/docs/build/seeds), [Exposures](https://
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart TD
     P["Project + packages + target config"] --> G["Parse resource graph"]
@@ -80,6 +81,7 @@ Nguồn: [Build](https://docs.getdbt.com/reference/commands/build), [Test](https
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     I["Ingest + commit fixed raw manifest"] --> C["Coverage/readiness checks"]

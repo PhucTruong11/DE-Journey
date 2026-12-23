@@ -4,7 +4,7 @@
 
 [Thư viện DE](../README.md) · [Lộ trình Core và Advanced](../DE_Hub/README.md) · [Viết SQL và Python](10_live_coding.md) · [Phỏng vấn mô phỏng](11_mock_interviews.md)
 
-**[Vòng phỏng vấn theo công ty (Vừa → Lớn, Local → Global)](13_company_tiers_and_round_playbook.md)** · **[Ôn luyện & phỏng vấn thời đại AI](14_ai_era_interview_and_study_optimization.md)** · **[3 bài Drill thực chiến AI](15_ai_era_mock_drills.md)**
+**[Vòng phỏng vấn theo công ty (Vừa → Lớn, Local → Global)](13_company_tiers_and_round_playbook.md)** · **[Ôn luyện & phỏng vấn thời đại AI](14_ai_era_interview_and_study_optimization.md)** · **[3 bài Drill thực chiến AI](15_ai_era_mock_drills.md)** · **[8 DSA patterns](16_dsa_patterns_for_de.md)** · **[CV, Portfolio & Offer VN](17_cv_portfolio_and_offer_vn.md)** · **[English Phrasebook](18_english_interview_phrasebook.md)**
 
 ## 160 câu chính và 160 câu đào sâu
 
@@ -28,7 +28,7 @@ Mỗi nhóm có 2 câu cơ bản, 3 câu ứng dụng và 3 câu chuyên sâu. M
 
 ### Theo công ty · Q73–Q160
 
-**[Luyện 3 vòng theo từng công ty](12_companies_vn/rounds/README.md)** · 5 case có sơ đồ kiến trúc, tình huống system design, 5 bài SQL và 5 bài Python mới. Có lời giải, cách trả lời và phiếu chấm từng vòng.
+**[Luyện 3 vòng theo từng công ty](12_companies_vn/rounds/README.md)** · 7 case có sơ đồ kiến trúc, tình huống system design, 7 bài SQL và 7 bài Python riêng. Có lời giải, cách trả lời và phiếu chấm từng vòng.
 
 | Câu | Bộ đề mô phỏng | Nội dung nổi bật |
 | --- | --- | --- |

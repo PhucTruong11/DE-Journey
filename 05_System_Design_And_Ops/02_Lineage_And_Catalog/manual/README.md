@@ -41,6 +41,7 @@ Nguồn: [OpenLineage run cycle](https://openlineage.io/docs/spec/run-cycle/).
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart TB
     P["Payload: raw -> clean -> models -> serving"]

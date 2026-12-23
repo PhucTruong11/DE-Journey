@@ -23,6 +23,7 @@ Trước đây doanh nghiệp phải vận hành **hai hệ thống song song**:
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     subgraph OLD["Kiến trúc 2 tầng cũ (nhân đôi dữ liệu)"]

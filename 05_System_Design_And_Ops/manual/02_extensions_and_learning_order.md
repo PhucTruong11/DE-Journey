@@ -34,6 +34,7 @@ Sources, API/SDKs, feature support và ngày đối chiếu được dẫn tại
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     Q["Question + metric/grain"] --> I["Source ingestion"]

@@ -28,6 +28,7 @@
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     S["Orders API JSON / CSV export"] --> P["Parse theo source contract"]

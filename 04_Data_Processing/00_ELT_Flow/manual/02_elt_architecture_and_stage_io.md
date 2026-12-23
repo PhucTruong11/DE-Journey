@@ -35,6 +35,7 @@ Metadata phát sinh tại nhiều stage, không chỉ sau khi modeling xong.
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     S["DB / API / JSON / CSV / events"] --> E["E: collector hoặc connector"]

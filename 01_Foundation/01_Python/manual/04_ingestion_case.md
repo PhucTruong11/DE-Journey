@@ -39,6 +39,7 @@ Nếu nguồn không hỗ trợ những bảo đảm này, phải đổi thiết
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     Q["Question + metric + grain"] --> C["Config + source contract"]

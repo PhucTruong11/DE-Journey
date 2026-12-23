@@ -20,6 +20,7 @@
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     S["Raw/source data"] --> W["Writer engine"]

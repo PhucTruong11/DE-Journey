@@ -70,6 +70,7 @@ Parquet không tự cung cấp table transactions, source history hoặc catalog
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     P["One API page / file chunk"] --> D["Decode buffer"]

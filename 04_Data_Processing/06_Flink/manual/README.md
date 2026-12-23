@@ -14,6 +14,7 @@
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     P["Producers / CDC"] --> K["Kafka / compatible broker"]

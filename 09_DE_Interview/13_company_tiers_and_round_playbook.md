@@ -2,7 +2,7 @@
 
 **Mục tiêu.** Khi ứng tuyển Data Engineer tại Việt Nam, cùng chức danh "DE" nhưng **cấu trúc vòng phỏng vấn, trọng số chấm điểm và bẫy trượt** khác nhau rất mạnh giữa một startup 50 người, một tập đoàn nội địa như MoMo/Viettel, một công ty outsourcing/consulting như FPT Software/Concentrix, và một trung tâm công nghệ toàn cầu (GCC/MNC) như NAB hay Global Fashion Group.
 
-Bài này nối kết [11 bộ đề công ty có sẵn (Q73–Q160)](12_companies_vn/README.md) và [5 case luyện 3 vòng](12_companies_vn/rounds/README.md) thành **một bản đồ chiến lược duy nhất** để bạn chuẩn bị đúng trọng tâm cho từng loại doanh nghiệp.
+Bài này nối kết [11 bộ đề công ty có sẵn (Q73–Q160)](12_companies_vn/README.md) và [7 case luyện 3 vòng](12_companies_vn/rounds/README.md) thành **một bản đồ chiến lược duy nhất** để bạn chuẩn bị đúng trọng tâm cho từng loại doanh nghiệp.
 
 > **Nguồn và giới hạn.** Tổng hợp từ các tin tuyển dụng công khai, mô tả kỹ thuật và xu hướng tuyển dụng công khai tại Việt Nam (đối chiếu 2025–2026). Số vòng, bài test và ngôn ngữ phỏng vấn thay đổi theo **từng team, level và thời điểm tuyển** — luôn đối chiếu lại với recruiter và JD bạn nhận khi ứng tuyển.
 
@@ -138,12 +138,12 @@ flowchart LR
 | **VNGGames / VNG** | B · Lớn, Local | Log người chơi, retention D1/D7, Spark skew, bảng xếp hạng | [Q81–Q88](12_companies_vn/02_vnggames.md) · [3 vòng](12_companies_vn/rounds/02_vnggames.md) |
 | **Viettel** | B · Tập đoàn lớn, Local | IoT/telemetry tải đỉnh, thiếu dữ liệu vs thiết bị ngừng, cảnh báo trùng | [Q105–Q112](12_companies_vn/05_viettel.md) · [3 vòng](12_companies_vn/rounds/05_viettel.md) |
 | **Home Credit Vietnam** | B/D · Tài chính tiêu dùng MNC | Point-in-time credit features, PII vault, Databricks/Spark/Airflow | [Q121–Q128](12_companies_vn/07_home_credit.md) |
-| **VinFast** *(theo JD công khai)* | B/D · Tập đoàn EV lớn | Telemetry xe, Data Products (`Vehicle360`/`Charging360`), Airflow 3/Spark/ClickHouse/dbt/AWS, MCP/AI | [Q137–Q144](12_companies_vn/09_vinfast.md) · [Drill 3](15_ai_era_mock_drills.md) |
+| **VinFast** *(theo JD công khai)* | B/D · Tập đoàn EV lớn | Telemetry xe, Data Products (`Vehicle360`/`Charging360`), Airflow 3/Spark/ClickHouse/dbt/AWS, MCP/AI | [Q137–Q144](12_companies_vn/09_vinfast.md) · [3 vòng](12_companies_vn/rounds/06_vinfast.md) |
 | **Shopee** *(e-commerce khu vực)* | D · Regional/Global | Flash sale, voucher/GMV fan-out, Spark skew, ClickHouse/CDC | [Q145–Q152](12_companies_vn/10_shopee.md) · [06_streaming.md](06_streaming.md) |
 | **FPT Software** | C · Outsourcing lớn | Migration CRM/ERP, reconciliation, nghiệm thu, giao tiếp khách hàng | [Q89–Q96](12_companies_vn/03_fpt_software.md) · [3 vòng](12_companies_vn/rounds/03_fpt_software.md) |
 | **KMS Technology** *(consulting Mỹ/toàn cầu)* | C · Global Services | Migration theo wave, AI-native PR review, client English, bàn giao | [Q129–Q136](12_companies_vn/08_kms_technology.md) · Mini-case 3 bên dưới |
 | **NAB Innovation Centre VN** | D · Global Banking GCC | Compliance, lineage, SWE rigor (CI/CD, test, IaC), báo cáo song ngữ | [Q97–Q104](12_companies_vn/04_nab.md) · [3 vòng](12_companies_vn/rounds/04_nab.md) |
-| **Global Fashion Group** *(theo JD công khai)* | D · Global Product | E-commerce đa quốc gia (FX/returns), governed & AI-ready data, Snowflake/BigQuery, dbt, EN | [Q153–Q160](12_companies_vn/11_global_fashion_group.md) · Mini-case 2 bên dưới |
+| **Global Fashion Group** *(theo JD công khai)* | D · Global Product | E-commerce đa quốc gia (FX/returns), governed & AI-ready data, Snowflake/BigQuery, dbt, EN | [Q153–Q160](12_companies_vn/11_global_fashion_group.md) · [3 vòng](12_companies_vn/rounds/07_global_fashion_group.md) |
 
 ---
 

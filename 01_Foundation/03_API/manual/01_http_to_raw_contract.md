@@ -27,6 +27,7 @@ Nguồn: [OpenAPI Specification](https://spec.openapis.org/oas/latest.html).
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     C["Contract + fixed request scope"] --> H["HTTP client: auth, params, time budget"]

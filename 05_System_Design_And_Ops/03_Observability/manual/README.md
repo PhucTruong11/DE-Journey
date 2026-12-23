@@ -38,6 +38,7 @@ Nguồn: [Grafana data sources](https://grafana.com/docs/grafana/latest/datasour
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     A["Ingestion / Airflow / engines / APIs"] --> L["Structured logs"]

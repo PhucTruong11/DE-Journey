@@ -21,6 +21,7 @@ Học API/networking để biết dữ liệu đi từ hệ thống nguồn về
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     Q["Source contract + interval"] --> H["HTTP request: auth + params"]

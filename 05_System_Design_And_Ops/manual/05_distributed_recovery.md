@@ -20,6 +20,7 @@ Ví dụ mốc đọc tiếp của hai phân vùng đơn là `{p0: 43, p1: 18}`.
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 sequenceDiagram
     participant S as Nguồn

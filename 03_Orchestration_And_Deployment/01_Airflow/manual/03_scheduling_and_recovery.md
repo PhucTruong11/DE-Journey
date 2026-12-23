@@ -48,6 +48,7 @@ Một attempt retry không nhất thiết tạo batch nghiệp vụ mới hoặc
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     O["Orders completeness signal"] --> R{"Readiness contract"}

@@ -8,6 +8,7 @@ Hai flow dưới đây là lựa chọn để hiểu vai trò công nghệ. Chú
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     A["REST API: JSON / files: CSV"] --> P["Python / ingestion connector"]
@@ -42,6 +43,7 @@ flowchart LR
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     F["Cloud files: JSON / CSV / Parquet"] --> L["File ingestion"]
@@ -91,6 +93,7 @@ dbt project tổ chức transformation; Airflow điều phối workflow; Spark t
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart TB
     A["Airflow: load raw task"] --> B["Airflow: build candidate task"]

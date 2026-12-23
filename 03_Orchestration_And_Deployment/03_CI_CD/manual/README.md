@@ -10,6 +10,7 @@
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     C["Commit: code / SQL / contract"] --> V["Validate syntax + dependencies"]
@@ -74,6 +75,7 @@ Nguồn: [GitHub self-hosted runners](https://docs.github.com/en/actions/concept
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     C["Reviewed commit"] --> CI["Actions workflow hoặc Jenkins Pipeline"]

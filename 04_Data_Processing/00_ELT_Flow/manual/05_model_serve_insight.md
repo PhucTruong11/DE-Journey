@@ -28,6 +28,7 @@ Một hệ thống có thể dùng cả hai cách nhìn mà không cần thêm s
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     R["Refund transactions"] --> RA["Refund total / line"]

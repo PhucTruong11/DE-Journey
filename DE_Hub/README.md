@@ -4,7 +4,7 @@
 
 [Luyện phỏng vấn theo chủ đề](../09_DE_Interview/README.md) · [Tự kiểm tra SQL và Python](../09_DE_Interview/10_live_coding.md) · [Thiết kế và bảo vệ kiến trúc](../09_DE_Interview/11_mock_interviews.md)
 
-[Phỏng vấn mô phỏng theo 11 công ty tại VN (Q73–Q160)](../09_DE_Interview/12_companies_vn/README.md) · [Bản đồ vòng phỏng vấn Vừa→Lớn / Local→Global](../09_DE_Interview/13_company_tiers_and_round_playbook.md) · [Tối ưu kiến thức thời đại AI](../09_DE_Interview/14_ai_era_interview_and_study_optimization.md) · [3 Drill AI](../09_DE_Interview/15_ai_era_mock_drills.md)
+[Phỏng vấn mô phỏng theo 11 công ty tại VN (Q73–Q160)](../09_DE_Interview/12_companies_vn/README.md) · [Bản đồ vòng phỏng vấn Vừa→Lớn / Local→Global](../09_DE_Interview/13_company_tiers_and_round_playbook.md) · [Tối ưu kiến thức thời đại AI](../09_DE_Interview/14_ai_era_interview_and_study_optimization.md) · [8 DSA patterns](../09_DE_Interview/16_dsa_patterns_for_de.md) · [CV & Offer VN](../09_DE_Interview/17_cv_portfolio_and_offer_vn.md) · [English Phrasebook](../09_DE_Interview/18_english_interview_phrasebook.md)
 
 **Core 00–05** theo một lô dữ liệu đến khi người dùng đọc được kết quả. **Advanced 06 và các nhánh** dành cho trường hợp phải xử lý lịch sử, tải lớn, nhiều consumer hoặc cần bằng chứng mạnh hơn cho quyết định. Các bước ở đây là thứ tự đọc, độc lập với số thư mục. [Nhánh AI/ML](../06_AI_ML_For_DE/README.md) có thể đọc ngay sau Core. [Tra cứu riêng phần nghiệp vụ và insight](../00_Business_And_Insight/README.md).
 

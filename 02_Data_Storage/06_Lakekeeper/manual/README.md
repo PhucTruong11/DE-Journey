@@ -18,6 +18,7 @@
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart TB
     E["Spark / Trino / supported client"] -. "REST: load / commit metadata" .-> L["Lakekeeper"]
