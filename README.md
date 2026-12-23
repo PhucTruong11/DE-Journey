@@ -4,7 +4,7 @@ Bắt đầu từ **một quyết định cần dữ liệu**. Chọn đối tư
 
 **[Lộ trình Core và Advanced](DE_Hub/README.md)** · [Tra theo triệu chứng và công nghệ](05_System_Design_And_Ops/manual/04_stack_decisions.md) · [Bản đồ nguồn](DE_Hub/sources.md)
 
-**[Luyện phỏng vấn DE](09_DE_Interview/README.md)** · [Viết SQL và Python](09_DE_Interview/10_live_coding.md) · [Bảo vệ hai dự án](09_DE_Interview/08_projects.md) · [Ba buổi phỏng vấn mô phỏng](09_DE_Interview/11_mock_interviews.md)
+**[Luyện phỏng vấn DE](09_DE_Interview/README.md)** · [12 bài SQL theo dạng đề](09_DE_Interview/21_sql/README.md) · [4 case watermark](09_DE_Interview/19_watermark_cases.md) · [5 case bảo vệ quyết định](09_DE_Interview/20_decision_cases.md) · [Bảo vệ hai dự án](09_DE_Interview/08_projects.md)
 
 **Theo một lượt chạy** → [Input, output và điểm kiểm tra từng bước](04_Data_Processing/00_ELT_Flow/manual/12_stack_handoffs.md) → [ca trực LapLapTech](07_LapLapTech_Pipeline/09_Operations/README.md) · [ca trực Stock_Prediction](08_Stock_Prediction/09_Operations/README.md) · [tra sự cố theo triệu chứng](05_System_Design_And_Ops/03_Observability/manual/01_pipeline_operations.md).
 
@@ -61,10 +61,10 @@ Sơ đồ dùng ELT cho phần dữ liệu được phép lưu ở đích. Khi c
 | [03 · Điều phối và phát hành](03_Orchestration_And_Deployment/README.md) | Airflow, Docker, CI/CD và chuyển từ truy vấn sang chỉ số dùng chung |
 | [04 · Xử lý](04_Data_Processing/README.md) | Luồng ELT, dbt, Spark, Kafka, Databricks, Trino, Flink, Feast |
 | [05 · Thiết kế và vận hành](05_System_Design_And_Ops/README.md) | Chất lượng, lineage, quản trị, quan sát, BI, chi phí, khôi phục và case dự án |
-| [06 · AI/ML cho DE](06_AI_ML_For_DE/README.md) | Toán và dữ liệu, đánh giá ML, feature và nhãn, deep learning, MLOps, RAG, agent và MCP |
+| [06 · AI/ML cho DE](06_AI_ML_For_DE/README.md) | [Ôn AI Thực chiến VinUni](06_AI_ML_For_DE/vinuni/README.md), toán nền tảng, ML, deep learning, MLOps, RAG, agent và MCP |
 | [07 · Case study LapLapTech](07_LapLapTech_Pipeline/README.md) | Domain, insight, 12 bảng Gold, lựa chọn stack, kiến trúc, ELT, phục hồi và điều kiện thay đổi |
 | [08 · Case study Stock_Prediction](08_Stock_Prediction/README.md) | Crypto & DeFi, nến và snapshot, đối soát liên sàn, Parquet, DuckDB, Silver và [so sánh với LapLapTech](05_System_Design_And_Ops/cases/laplaptech_vs_stock_prediction.md) |
-| [09 · Luyện phỏng vấn DE](09_DE_Interview/README.md) | 72 câu kỹ năng, [88 câu theo 11 công ty](09_DE_Interview/12_companies_vn/README.md), 160 câu hỏi tiếp, 6 bài coding, 3 buổi theo cấp độ, [7 case 3 vòng](09_DE_Interview/12_companies_vn/rounds/README.md), [bản đồ công ty](09_DE_Interview/13_company_tiers_and_round_playbook.md), [ôn luyện thời đại AI](09_DE_Interview/14_ai_era_interview_and_study_optimization.md), [3 Drill AI](09_DE_Interview/15_ai_era_mock_drills.md), [8 DSA patterns](09_DE_Interview/16_dsa_patterns_for_de.md), [CV/Offer VN](09_DE_Interview/17_cv_portfolio_and_offer_vn.md) và [English Phrasebook](09_DE_Interview/18_english_interview_phrasebook.md) |
+| [09 · Luyện phỏng vấn DE](09_DE_Interview/README.md) | 72 câu kỹ năng, [88 câu theo 11 công ty](09_DE_Interview/12_companies_vn/README.md), [SQL và Python](09_DE_Interview/10_live_coding.md), [3 buổi theo cấp độ](09_DE_Interview/11_mock_interviews.md) và [7 case trọn 3 vòng](09_DE_Interview/12_companies_vn/rounds/README.md) |
 
 ## Advanced · mở đúng nhánh khi gặp giới hạn
 

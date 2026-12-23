@@ -58,6 +58,8 @@ Chốt giá trị trước giảm, hàng đủ điều kiện và đơn vị ti�
 
 ## Q04 · Ứng dụng
 
+[C1 · Có nên rollback khi tỷ lệ chung giảm?](20_decision_cases.md#c1--product-muốn-rollback-vì-conversion-giảm) · [S02 · Kiểm mẫu số bằng SQL](21_sql/01_joins_and_rank.md#s02--tỷ-lệ-chuyển-đổi-theo-kênh--12-phút)
+
 **Cả mobile lẫn desktop đều tăng conversion, vì sao tổng giảm?**
 
 <details>

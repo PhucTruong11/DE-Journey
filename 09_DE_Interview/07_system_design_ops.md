@@ -22,6 +22,8 @@ Chọn retention cho đầu vào đã được phép lưu, giữ schema và pars
 
 ## Q50 · Cơ bản
 
+[C2 · Quyết định giao số khi thiếu nguồn](20_decision_cases.md#c2--airflow-xanh-dbt-xanh-0700-phải-giao-báo-cáo) · [W2 · Tìm khoảng nạp bị thiếu](19_watermark_cases.md#w2--bốn-khoảng-song-song-khoảng-thứ-hai-bị-lỗi)
+
 **Thiết kế dashboard có SLA 07:30. Bạn hỏi gì trước?**
 
 <details>

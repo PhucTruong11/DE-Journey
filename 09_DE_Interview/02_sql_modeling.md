@@ -1,5 +1,7 @@
 # 02 · SQL và mô hình dữ liệu
 
+[12 bài SQL từ JOIN tới watermark](21_sql/README.md) có dữ liệu nhỏ, bảng kết quả, lời giải và câu hỏi đổi giả định.
+
 Khi trả lời, hãy vẽ vài dòng input và dự đoán số dòng output trước khi viết SQL. [Bài viết SQL trực tiếp](10_live_coding.md) có các tình huống tương ứng.
 
 ## Q09 · Cơ bản

@@ -2,7 +2,7 @@
 
 [Thư viện](../README.md) · [Nguồn và chủ đề được chọn](sources.md) · [Tra theo lỗi từng công nghệ](../05_System_Design_And_Ops/manual/04_stack_decisions.md)
 
-[Luyện phỏng vấn theo chủ đề](../09_DE_Interview/README.md) · [Tự kiểm tra SQL và Python](../09_DE_Interview/10_live_coding.md) · [Thiết kế và bảo vệ kiến trúc](../09_DE_Interview/11_mock_interviews.md)
+[Luyện phỏng vấn theo chủ đề](../09_DE_Interview/README.md) · [Watermark và replay](../09_DE_Interview/19_watermark_cases.md) · [Bảo vệ quyết định](../09_DE_Interview/20_decision_cases.md) · [12 bài SQL](../09_DE_Interview/21_sql/README.md) · [SQL và Python](../09_DE_Interview/10_live_coding.md) · [Mô phỏng phỏng vấn](../09_DE_Interview/11_mock_interviews.md)
 
 [Phỏng vấn mô phỏng theo 11 công ty tại VN (Q73–Q160)](../09_DE_Interview/12_companies_vn/README.md) · [Bản đồ vòng phỏng vấn Vừa→Lớn / Local→Global](../09_DE_Interview/13_company_tiers_and_round_playbook.md) · [Tối ưu kiến thức thời đại AI](../09_DE_Interview/14_ai_era_interview_and_study_optimization.md) · [8 DSA patterns](../09_DE_Interview/16_dsa_patterns_for_de.md) · [CV & Offer VN](../09_DE_Interview/17_cv_portfolio_and_offer_vn.md) · [English Phrasebook](../09_DE_Interview/18_english_interview_phrasebook.md)
 
@@ -135,6 +135,8 @@ Chốt kiến trúc bằng [ước lượng dung lượng, chi phí, SLO và rec
 [Khôi phục khi nhiều worker và nhiều nơi ghi](../05_System_Design_And_Ops/manual/05_distributed_recovery.md) nối thứ tự dữ liệu, log, checkpoint và phát hành. Với truy vấn liên nguồn, xem [Trino](../04_Data_Processing/05_Trino/manual/README.md).
 
 ## AI/ML cho DE · từ dữ liệu đã kiểm đến quyết định
+
+**Nhánh chuẩn bị AI Thực chiến VinUni** · [Tự kiểm 45 phút](../06_AI_ML_For_DE/vinuni/01_self_assessment.md) → [Lịch ôn 7 ngày hoặc 8 tuần](../06_AI_ML_For_DE/vinuni/README.md) → [Dự báo lô trễ](../06_AI_ML_For_DE/cases/03_pipeline_delay.md) → [Trợ lý ca trực](../06_AI_ML_For_DE/cases/04_incident_assistant.md).
 
 Bắt đầu với [lập trình, toán và xử lý dữ liệu](../06_AI_ML_For_DE/manual/01_programming_math_and_data.md). Có hai đường đọc trong [bản đồ AI/ML](../06_AI_ML_For_DE/README.md).
 

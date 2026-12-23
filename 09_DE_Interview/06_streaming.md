@@ -58,6 +58,8 @@ Khoanh khoảng thiếu, lấy snapshot nhất quán cùng điểm nối log h�
 
 ## Q44 · Ứng dụng
 
+[W1–W4 · Tính mốc và xử lý bản sửa](19_watermark_cases.md#w1--api-đơn-hàng-bản-sửa-đến-muộn-và-lỗi-giữa-hai-trang) · [C4 · Consumer đọc lại sau khi DB đã commit](20_decision_cases.md#c4--consumer-ghi-xong-rồi-chết-khách-nhận-thông-báo-hai-lần)
+
 **Watermark batch và watermark event time khác nhau thế nào?**
 
 <details>

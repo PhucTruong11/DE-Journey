@@ -10,17 +10,17 @@
 
 | Câu | Đơn vị tham khảo | Quyết định cần bảo vệ | Bài SQL |
 | --- | --- | --- | --- |
-| Q73–Q80 | [MoMo](01_momo.md) | Chốt số tiền sau hoàn và quyết định khi nào chuyển dashboard sang kho mới | Q75 · khử trùng theo mã hoàn |
-| Q81–Q88 | [VNGGames](02_vnggames.md) | Đo người chơi quay lại, xử lý lệch tải Spark và giao vật phẩm | Q83 · retention D1 |
-| Q89–Q96 | [FPT Software](03_fpt_software.md) | Chốt mapping và điều kiện chuyển dữ liệu của khách hàng | Q91 · tìm dòng thiếu, dư, lệch |
-| Q97–Q104 | [NAB Innovation Centre Vietnam](04_nab.md) | Giải trình thay đổi chỉ số vận hành bằng tiếng Anh | Q99 · tính tỷ lệ triển khai có sự cố |
-| Q105–Q112 | [Viettel](05_viettel.md) | Phân biệt thiết bị dừng với log tới trễ, tránh phát phiếu trùng | Q107 · phát hiện phút bị thiếu |
-| Q113–Q120 | [Haravan](06_haravan.md) | Đồng bộ đơn đa kênh, tối ưu chi phí BigQuery & multi-tenant | Q115 · `net_units` tránh lọc trước `QUALIFY` |
-| Q121–Q128 | [Home Credit Vietnam](07_home_credit.md) | Dữ liệu tín dụng đúng thời điểm, PII vault & Spark/Databricks | Q123 · feature quá hạn point-in-time |
-| Q129–Q136 | [KMS Technology](08_kms_technology.md) | Chuyển kho theo wave, kiểm soát phạm vi & bàn giao khách Mỹ | Q131 · đối soát `src` vs `tgt` giữ cả `0` |
-| Q137–Q144 | [VinFast](09_vinfast.md) | Telemetry xe điện, Data Products `360` & MCP server an toàn | Q139 · `kWh` trụ sạc xử lý trùng/reset |
-| Q145–Q152 | [Shopee](10_shopee.md) | Flash sale, Spark skew, CDC delete & phân tầng phục hồi | Q147 · GMV/voucher tránh fan-out |
-| Q153–Q160 | [Global Fashion Group](11_global_fashion_group.md) | Đa thị trường/tiền tệ, governance & dữ liệu AI-ready (EN) | Q155 · tỷ lệ hoàn & doanh thu quy EUR |
+| Q73–Q80 | [MoMo](01_momo.md) | Chốt số tiền sau hoàn và quyết định khi nào chuyển dashboard sang kho mới | [Q75 · khử trùng theo mã hoàn](01_momo.md#q75--ứng-dụng--sql) |
+| Q81–Q88 | [VNGGames](02_vnggames.md) | Đo người chơi quay lại, xử lý lệch tải Spark và giao vật phẩm | [Q83 · retention D1](02_vnggames.md#q83--ứng-dụng--sql) |
+| Q89–Q96 | [FPT Software](03_fpt_software.md) | Chốt mapping và điều kiện chuyển dữ liệu của khách hàng | [Q91 · tìm dòng thiếu, dư, lệch](03_fpt_software.md#q91--ứng-dụng--sql) |
+| Q97–Q104 | [NAB Innovation Centre Vietnam](04_nab.md) | Giải trình thay đổi chỉ số vận hành bằng tiếng Anh | [Q99 · tính tỷ lệ triển khai có sự cố](04_nab.md#q99--ứng-dụng--sql) |
+| Q105–Q112 | [Viettel](05_viettel.md) | Phân biệt thiết bị dừng với log tới trễ, tránh phát phiếu trùng | [Q107 · phát hiện phút bị thiếu](05_viettel.md#q107--ứng-dụng--sql) |
+| Q113–Q120 | [Haravan](06_haravan.md) | Đồng bộ đơn đa kênh, tối ưu chi phí BigQuery & multi-tenant | [Q115 · `net_units` tránh lọc trước `QUALIFY`](06_haravan.md#q115--ứng-dụng--sql) |
+| Q121–Q128 | [Home Credit Vietnam](07_home_credit.md) | Dữ liệu tín dụng đúng thời điểm, PII vault & Spark/Databricks | [Q123 · feature quá hạn point-in-time](07_home_credit.md#q123--ứng-dụng--sql) |
+| Q129–Q136 | [KMS Technology](08_kms_technology.md) | Chuyển kho theo wave, kiểm soát phạm vi & bàn giao khách Mỹ | [Q131 · đối soát `src` vs `tgt` giữ cả `0`](08_kms_technology.md#q131--ứng-dụng--sql) |
+| Q137–Q144 | [VinFast](09_vinfast.md) | Telemetry xe điện, Data Products `360` & MCP server an toàn | [Q139 · `kWh` trụ sạc xử lý trùng/reset](09_vinfast.md#q139--ứng-dụng--sql) |
+| Q145–Q152 | [Shopee](10_shopee.md) | Flash sale, Spark skew, CDC delete & phân tầng phục hồi | [Q147 · GMV/voucher tránh fan-out](10_shopee.md#q147--ứng-dụng--sql) |
+| Q153–Q160 | [Global Fashion Group](11_global_fashion_group.md) | Đa thị trường/tiền tệ, governance & dữ liệu AI-ready (EN) | [Q155 · tỷ lệ hoàn & doanh thu quy EUR](11_global_fashion_group.md#q155--ứng-dụng--sql) |
 
 ## Nguồn và giới hạn
 

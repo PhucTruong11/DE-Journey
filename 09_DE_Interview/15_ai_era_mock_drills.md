@@ -1,6 +1,6 @@
 # 15 · Ba bài Drill thực chiến thời đại AI
 
-Mỗi drill mô phỏng một vòng phỏng vấn **2025–2026 thực tế** theo [chiến lược bài 14](14_ai_era_interview_and_study_optimization.md) và [khung công ty bài 13](13_company_tiers_and_round_playbook.md). Tự làm và nói thành tiếng trước khi mở `<details>`.
+Ba bài mô phỏng theo [chiến lược bài 14](14_ai_era_interview_and_study_optimization.md) và [khung công ty bài 13](13_company_tiers_and_round_playbook.md). Chọn một bài cho buổi 35–45 phút hoặc dành 120 phút để làm cả ba. Tự làm và nói thành tiếng trước khi mở gợi ý.
 
 > **Kiểm chứng mã nguồn.** Các đoạn SQL (**DuckDB**) và Python (**stdlib 3.10+**) trong Drill 1 đã được chạy kiểm thử trực tiếp để xác nhận cả đầu ra lỗi lẫn đầu ra sau khi sửa. Đoạn PySpark trong Drill 1C là mẫu **code review kiến trúc** (chưa chạy trên cụm Spark). Các số liệu tải/hệ thống là giả định luyện tập.
 

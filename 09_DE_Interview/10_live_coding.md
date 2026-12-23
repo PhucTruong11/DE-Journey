@@ -1,6 +1,6 @@
 # 10 · Viết SQL và Python trực tiếp
 
-[Luyện thêm 10 bài SQL và Python trong 5 case phỏng vấn theo công ty](12_companies_vn/rounds/README.md)
+[12 bài SQL theo dạng đề, mẹo và cách giải](21_sql/README.md) · [14 bài SQL và Python trong 7 case phỏng vấn theo công ty](12_companies_vn/rounds/README.md)
 
 Mỗi bài có thể làm độc lập. Dùng SQL DuckDB và Python 3 thuần. Đặt đồng hồ 12 phút mỗi bài SQL, 10 phút mỗi bài Python. Trước khi viết, nói rõ grain đầu ra và tự dự đoán một trường hợp khiến lời giải sai. Dữ liệu đều giả lập.
 

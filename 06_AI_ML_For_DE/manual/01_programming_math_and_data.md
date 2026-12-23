@@ -16,6 +16,8 @@ Xem [Python cho ELT](../../01_Foundation/01_Python/manual/README.md), [JOIN và 
 
 ## 1B · Toán qua một booking
 
+Nếu cần học lại từ gốc, bắt đầu với [logic và hàm số](math/00_logic_functions.md) rồi theo [lịch tự học](../vinuni/README.md) để đi qua đại số, xác suất, thống kê và gradient.
+
 Một **scalar** là một số, chẳng hạn 14 ngày từ lúc đặt tới lúc nhận phòng. Vector `x = [14, 2, 1]` gồm số ngày chờ, số đêm và số lần hủy trước đó. Xếp 500 dòng giống cấu trúc này thành ma trận `X` có shape `(500, 3)`. Nhãn `y` có 500 giá trị sau khi quan sát đủ. Giữ bảng khóa bên cạnh để lần từ dự đoán về booking.
 
 Với trọng số minh họa `w = [0.05, −0.2, 0.7]` và hệ số chặn `b = −1`, tích vô hướng cộng hệ số chặn cho `z = 14×0,05 + 2×(−0,2) + 1×0,7 − 1 = 0`. Hàm sigmoid `1 / (1 + exp(−z))` đưa z về 0,5. Đổi nhầm số đêm và số lần hủy làm z thành 0,9, đầu ra khoảng 0,711. Shape và kiểu dữ liệu vẫn đúng. Phải kiểm **thứ tự và ý nghĩa từng cột**.

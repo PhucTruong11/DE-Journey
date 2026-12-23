@@ -1,5 +1,7 @@
 # 04 · Deep learning, Transformer và embedding
 
+Đọc [vector và ma trận](math/01_vectors_matrices.md) nếu cần ôn phép tính cosine. Đọc tiếp [mạng nơ-ron và attention](08_neural_networks_and_attention.md) để tính thử trọng số giữa các token.
+
 **Câu hỏi của DE.** Một phiên truy cập là chuỗi sự kiện, một tài liệu có nhiều đoạn, một sản phẩm có nhiều ảnh. Phải tổ chức đầu vào thế nào để mô hình nhận đúng đối tượng, thứ tự và phần có nghĩa?
 
 ## Từ một phép tính đến mạng nơ-ron

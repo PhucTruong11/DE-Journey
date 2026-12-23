@@ -1,5 +1,7 @@
 # 02 · Học máy để hỗ trợ một quyết định
 
+Để tự tính chi phí báo nhầm, đọc [xác suất và Bayes](math/02_probability_bayes.md), rồi chạy [thí nghiệm dự báo lô trễ](../cases/03_pipeline_delay.md).
+
 Một bộ quy tắc có thể đủ khi cần phát hiện đơn thiếu khóa. ML hữu ích khi kết quả còn chưa biết, có dữ liệu học và có thể đo lợi ích so với phương án đơn giản. Trước khi train, ghi rõ người hành động, thời điểm, năng lực xử lý và chi phí quyết định sai.
 
 ## Học gì từ dữ liệu?

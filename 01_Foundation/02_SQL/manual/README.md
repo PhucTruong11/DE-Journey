@@ -1,5 +1,7 @@
 # SQL · query → JOIN → window → state → engine → case
 
+[Luyện phỏng vấn SQL theo 12 dạng bài](../../../09_DE_Interview/21_sql/README.md) · Mỗi lời giải có dữ liệu giả lập chạy độc lập, cách tính tay và câu hỏi phản biện.
+
 Trước mỗi phép nối, dự đoán số dòng cần giữ. Trước mỗi cửa sổ, chốt tập dòng, thứ tự và cách xử lý đồng hạng. Xem [hướng dẫn window của PostgreSQL](https://www.postgresql.org/docs/current/tutorial-window.html), đối chiếu 14/12/2026.
 
 SQL là kỹ năng cốt lõi để profile nguồn, clean/model sau load, kiểm chứng metric và phục vụ dữ liệu. Học nghĩa của tập rows trước, rồi mới học cách engine tối ưu. Các bài hướng tới DE; không trải thành danh mục mọi hàm SQL hoặc toàn bộ DBA.

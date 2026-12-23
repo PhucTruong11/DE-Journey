@@ -58,6 +58,8 @@ Không. Cần kiểm khóa không NULL và duy nhất ở input lẫn target, c�
 
 ## Q28 · Ứng dụng
 
+[C2 · Tập quyết định giao số trong 10 phút](20_decision_cases.md#c2--airflow-xanh-dbt-xanh-0700-phải-giao-báo-cáo) khi chỉ có 8/10 cửa hàng.
+
 **DAG xanh nhưng dashboard cũ. Kiểm bốn thứ nào?**
 
 <details>
