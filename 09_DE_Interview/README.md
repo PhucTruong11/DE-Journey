@@ -1,14 +1,37 @@
 # Luyện phỏng vấn Data Engineer
 
-**Bắt đầu bằng một câu.** Dashboard hôm nay tăng 60% lượt tìm kiếm. Bạn sẽ khuyên Product làm gì trong 90 giây tới? Nói câu trả lời trước, rồi mở [Q05 trong phần nghiệp vụ](01_business_grain.md). Nếu câu trả lời chưa chỉ ra cách phân biệt người dùng tìm nhiều hơn với hệ thống ghi sự kiện hai lần, hãy thử lại với ví dụ cụ thể.
+[Thư viện DE](../README.md) · [Lộ trình Core và Advanced](../DE_Hub/README.md) · [12 bài SQL](21_sql/README.md) · [11 công ty](12_companies_vn/README.md) · [Phỏng vấn mô phỏng](11_mock_interviews.md)
 
-[Thư viện DE](../README.md) · [Lộ trình Core và Advanced](../DE_Hub/README.md) · [Viết SQL và Python](10_live_coding.md) · [Phỏng vấn mô phỏng](11_mock_interviews.md)
+**Nếu mới bắt đầu**, thử [Q05 · Lượt tìm kiếm tăng 60%](01_business_grain.md#q05--ứng-dụng). Trước khi mở gợi ý, hãy nêu cách phân biệt người dùng tìm nhiều hơn với hệ thống ghi trùng. Sau đó chọn một dòng trong bảng dưới đây và đi từ trái sang phải.
 
-**[Vòng phỏng vấn theo công ty (Vừa → Lớn, Local → Global)](13_company_tiers_and_round_playbook.md)** · **[Ôn luyện & phỏng vấn thời đại AI](14_ai_era_interview_and_study_optimization.md)** · **[3 bài Drill thực chiến AI](15_ai_era_mock_drills.md)** · **[8 DSA patterns](16_dsa_patterns_for_de.md)** · **[CV, Portfolio & Offer VN](17_cv_portfolio_and_offer_vn.md)** · **[English Phrasebook](18_english_interview_phrasebook.md)**
+## Chọn bài theo kỹ năng cần luyện
+
+| Mục tiêu | Ôn khái niệm | Giải tình huống | Viết code hoặc bảo vệ đáp án |
+| --- | --- | --- | --- |
+| Giải thích KPI | [Q04 · Mẫu số](01_business_grain.md#q04--ứng-dụng) | [C1 · Conversion giảm](20_decision_cases.md#c1--product-muốn-rollback-vì-conversion-giảm) | [S02 · Tỷ lệ theo kênh](21_sql/01_joins_and_rank.md#s02--tỷ-lệ-chuyển-đổi-theo-kênh--12-phút) |
+| Nạp API | [Q19 · Trùng timestamp](03_python_ingestion.md#q19--ứng-dụng) | [W1 · Bản sửa về muộn](19_watermark_cases.md#w1--api-đơn-hàng-bản-sửa-đến-muộn-và-lỗi-giữa-hai-trang) | [S10 · Cursor phân trang](21_sql/03_pipeline.md#s10--trang-thứ-hai-có-ba-dòng-trùng-giây-ở-biên--10-phút) |
+| Khôi phục sau lỗi | [Q24 · Dừng sau ghi](03_python_ingestion.md#q24--chuyên-sâu) | [W2 · Thiếu một khoảng](19_watermark_cases.md#w2--bốn-khoảng-song-song-khoảng-thứ-hai-bị-lỗi) | [S11 · Mốc liên tục](21_sql/03_pipeline.md#s11--tìm-watermark-liên-tục-khi-mất-cả-bản-ghi--18-phút) và [Python 1](10_live_coding.md#python-1--biên-nhận-tới-trái-thứ-tự) |
+| Bảo vệ LapLapTech | [Q61 · Hai lookback](08_projects.md#q61--ứng-dụng) | [W3 · Raw có, Silver thiếu](19_watermark_cases.md#w3--raw-có-id-nhưng-silver-thiếu-sau-backfill) | [SQL 3 · Dựng lại phiên](10_live_coding.md#sql-3--tách-phiên-khi-trùng-timestamp) |
+| Xử lý streaming | [Q44 · Hai loại watermark](06_streaming.md#q44--ứng-dụng) | [W4 · Partition im lặng](19_watermark_cases.md#w4--streaming-có-một-partition-im-lặng) | [C4 · Consumer đọc lại](20_decision_cases.md#c4--consumer-ghi-xong-rồi-chết-khách-nhận-thông-báo-hai-lần) |
+| Giao số đúng hạn | [Q28 · Dashboard cũ](04_airflow_dbt.md#q28--ứng-dụng) | [C2 · Thiếu hai cửa hàng](20_decision_cases.md#c2--airflow-xanh-dbt-xanh-0700-phải-giao-báo-cáo) | [S12 · So hai bảng cùng tổng](21_sql/03_pipeline.md#s12--hai-hệ-thống-cùng-tổng-tiền-vẫn-lệch-dữ-liệu--15-phút) |
+| Tối ưu Spark | [Q36 · Task chậm](05_storage_compute.md#q36--ứng-dụng) | [C3 · Khóa nóng](20_decision_cases.md#c3--spark-chậm-tăng-máy-liệu-có-kịp) | [Q37 · Khi nào broadcast?](05_storage_compute.md#q37--ứng-dụng) |
+| Dữ liệu cho ML | [Q67 · Giờ biết dữ liệu](09_ml_behavior.md#q67--ứng-dụng) | [C5 · Rò rỉ tương lai](20_decision_cases.md#c5--ml-đánh-giá-rất-cao-triển-khai-lại-tệ) | [SQL 2 · Trạng thái tại cutoff](10_live_coding.md#sql-2--khôi-phục-trạng-thái-tại-giờ-chốt) |
+
+**Tra theo mã.** Q là câu hỏi ngắn, W là [4 case watermark](19_watermark_cases.md), C là [5 case bảo vệ quyết định](20_decision_cases.md), S01–S12 là [bài SQL theo dạng đề](21_sql/README.md). SQL 1–4 và Python 1–2 thuộc [buổi live coding](10_live_coding.md).
+
+## Chọn theo buổi sắp phỏng vấn
+
+| Thời gian tự luyện | Thứ tự gợi ý |
+| --- | --- |
+| 20 phút giới thiệu dự án | [Q57](08_projects.md#q57--cơ-bản) → [Q58](08_projects.md#q58--cơ-bản) → [Q61](08_projects.md#q61--ứng-dụng) → [Q62](08_projects.md#q62--chuyên-sâu) → [Q64](08_projects.md#q64--chuyên-sâu). Mỗi câu 90 giây, sau đó nêu bằng chứng và một giới hạn |
+| 30 phút vòng quản lý | [Q06](01_business_grain.md#q06--chuyên-sâu) → [Q08](01_business_grain.md#q08--chuyên-sâu) → [Q70](09_ml_behavior.md#q70--chuyên-sâu) → [Q71](09_ml_behavior.md#q71--chuyên-sâu) → [Q72](09_ml_behavior.md#q72--chuyên-sâu). Nêu trách nhiệm cá nhân, lựa chọn đã bỏ và điều đã học |
+| 35 phút vòng đầu | [Mô phỏng Junior · Tỷ lệ so sánh laptop](11_mock_interviews.md#buổi-1--junior--35-phút--tỷ-lệ-so-sánh-laptop) |
+| 45 phút watermark | 10 phút [W1](19_watermark_cases.md#w1--api-đơn-hàng-bản-sửa-đến-muộn-và-lỗi-giữa-hai-trang) → 10 phút [S10](21_sql/03_pipeline.md#s10--trang-thứ-hai-có-ba-dòng-trùng-giây-ở-biên--10-phút) → 18 phút [S11](21_sql/03_pipeline.md#s11--tìm-watermark-liên-tục-khi-mất-cả-bản-ghi--18-phút) → 7 phút phản biện khi nguồn xóa cứng hoặc hết quota |
+| 45 phút SQL và Python | 5 phút [Q09](02_sql_modeling.md#q09--cơ-bản) và [Q12](02_sql_modeling.md#q12--ứng-dụng) → 34 phút [SQL 1](10_live_coding.md#sql-1--đối-soát-thanh-toán), [SQL 2](10_live_coding.md#sql-2--khôi-phục-trạng-thái-tại-giờ-chốt), [Python 1](10_live_coding.md#python-1--biên-nhận-tới-trái-thứ-tự) → 6 phút [Q24](03_python_ingestion.md#q24--chuyên-sâu) |
+| 60 phút điều tra lỗi | 10 phút [Q28](04_airflow_dbt.md#q28--ứng-dụng), [Q32](04_airflow_dbt.md#q32--chuyên-sâu), [Q46](06_streaming.md#q46--chuyên-sâu), [Q48](06_streaming.md#q48--chuyên-sâu) → 50 phút [mô phỏng Middle](11_mock_interviews.md#buổi-2--middle--50-phút--dag-xanh-báo-cáo-lệch) |
+| 90 phút thiết kế hệ thống | 25 phút [Q36](05_storage_compute.md#q36--ứng-dụng), [Q38](05_storage_compute.md#q38--chuyên-sâu), [Q40](05_storage_compute.md#q40--chuyên-sâu), [Q51](07_system_design_ops.md#q51--ứng-dụng), [Q55](07_system_design_ops.md#q55--chuyên-sâu), [Q56](07_system_design_ops.md#q56--chuyên-sâu) → 65 phút [mô phỏng Senior](11_mock_interviews.md#buổi-3--senior--65-phút--đổi-kho-và-bảo-toàn-lịch-sử) |
 
 ## 160 câu chính và 160 câu đào sâu
-
-Thư viện gồm 72 câu theo kỹ năng và [88 câu mô phỏng theo 11 công ty tại Việt Nam](12_companies_vn/README.md) (trải từ công ty vừa/tăng trưởng đến tập đoàn nội địa, outsourcing/consulting và MNC/GCC toàn cầu). Mỗi câu có một câu hỏi tiếp. Đề theo công ty được biên soạn từ nguồn công khai, chưa được xác nhận là câu hỏi tuyển dụng thực tế.
 
 ### Theo kỹ năng · Q01–Q72
 
@@ -28,35 +51,16 @@ Mỗi nhóm có 2 câu cơ bản, 3 câu ứng dụng và 3 câu chuyên sâu. M
 
 ### Theo công ty · Q73–Q160
 
-**[Luyện 3 vòng theo từng công ty](12_companies_vn/rounds/README.md)** · 7 case có sơ đồ kiến trúc, tình huống system design, 7 bài SQL và 7 bài Python riêng. Có lời giải, cách trả lời và phiếu chấm từng vòng.
+- [Chọn một trong 11 công ty](12_companies_vn/README.md) để luyện 88 câu theo bối cảnh ngành. Mỗi công ty có một bài SQL trong bộ câu hỏi và gợi ý tự luyện 45 phút.
+- [Luyện trọn 3 vòng trong 90 phút](12_companies_vn/rounds/README.md) với 7 case có sơ đồ kiến trúc, sự cố, SQL và Python riêng. Đề mô phỏng dựa trên thông tin công khai, chưa xác nhận là đề tuyển dụng thực tế.
 
-| Câu | Bộ đề mô phỏng | Nội dung nổi bật |
-| --- | --- | --- |
-| Q73–Q80 | [MoMo](12_companies_vn/01_momo.md) | Đối soát ví điện tử, BigQuery và chuyển kho |
-| Q81–Q88 | [VNGGames](12_companies_vn/02_vnggames.md) | Retention D1, Spark và log người chơi |
-| Q89–Q96 | [FPT Software](12_companies_vn/03_fpt_software.md) | Chuyển dữ liệu, kiểm thử nghiệm thu và trao đổi với khách hàng |
-| Q97–Q104 | [NAB Innovation Centre Vietnam](12_companies_vn/04_nab.md) | Chỉ số vận hành, lineage và phỏng vấn song ngữ |
-| Q105–Q112 | [Viettel](12_companies_vn/05_viettel.md) | Dữ liệu IoT, tải đỉnh và cảnh báo |
-| Q113–Q120 | [Haravan](12_companies_vn/06_haravan.md) | SaaS thương mại đa kênh, BigQuery cost & multi-tenant |
-| Q121–Q128 | [Home Credit Vietnam](12_companies_vn/07_home_credit.md) | Point-in-time credit features, PII vault & Databricks |
-| Q129–Q136 | [KMS Technology](12_companies_vn/08_kms_technology.md) | Migration theo wave, client English & review PR |
-| Q137–Q144 | [VinFast](12_companies_vn/09_vinfast.md) | Telemetry EV, Data Products `360` & MCP server |
-| Q145–Q152 | [Shopee](12_companies_vn/10_shopee.md) | Flash sale, Spark skew, voucher & CDC |
-| Q153–Q160 | [Global Fashion Group](12_companies_vn/11_global_fashion_group.md) | Đa thị trường FX/returns, governance & AI-ready (EN) |
+## Chuẩn bị theo vòng tuyển dụng
 
-[Luyện 45 phút theo công ty và so sánh cách xử lý cùng một sự cố](12_companies_vn/README.md)
-
-## Chọn theo buổi sắp phỏng vấn
-
-| Thời gian tự luyện | Thứ tự gợi ý |
+| Khi cần | Tài liệu |
 | --- | --- |
-| 20 phút giới thiệu dự án | [Q57, Q58, Q61, Q62, Q64](08_projects.md). Mỗi câu 90 giây, sau đó đưa bằng chứng và nêu một giới hạn |
-| 45 phút vòng kỹ thuật | [Q09, Q12](02_sql_modeling.md) → [SQL 1, SQL 2, Python 1](10_live_coding.md) → [Q24](03_python_ingestion.md) |
-| 60 phút điều tra lỗi | [Q28, Q32](04_airflow_dbt.md) → [Q46, Q48](06_streaming.md) → [buổi 2](11_mock_interviews.md) |
-| 90 phút thiết kế hệ thống | [Q36, Q38, Q40](05_storage_compute.md) → [Q51, Q55, Q56](07_system_design_ops.md) → [buổi 3](11_mock_interviews.md) |
-| 30 phút vòng quản lý | [Q06, Q08](01_business_grain.md) → [Q70–72](09_ml_behavior.md). Nêu trách nhiệm cá nhân, lựa chọn đã bỏ và điều đã học |
-| 45 phút chuẩn bị thời đại AI | [Ma trận 80/20 & playbook AI](14_ai_era_interview_and_study_optimization.md) → [Drill 1–3](15_ai_era_mock_drills.md) (bắt lỗi ngầm, Defense, AI-ready data) |
-| 30 phút định vị loại công ty | [Bản đồ 4 nhóm công ty VN (Vừa → Lớn, Local → Global)](13_company_tiers_and_round_playbook.md) → chọn [bộ case phù hợp](12_companies_vn/rounds/README.md) |
+| Chọn công ty và chuẩn bị hồ sơ | [4 nhóm công ty và quy trình](13_company_tiers_and_round_playbook.md) · [CV, portfolio và offer](17_cv_portfolio_and_offer_vn.md) |
+| Luyện nói và viết code | [Phỏng vấn bằng tiếng Anh](18_english_interview_phrasebook.md) · [8 dạng cấu trúc dữ liệu và thuật toán](16_dsa_patterns_for_de.md) |
+| Phỏng vấn có AI | [Cách ôn và giới hạn dùng AI](14_ai_era_interview_and_study_optimization.md) · Chọn [kiểm tra code · 45 phút](15_ai_era_mock_drills.md#drill-1--ai-assisted-code-audit--bug-hunt--45-phút), [bảo vệ bài về nhà · 35 phút](15_ai_era_mock_drills.md#drill-2--take-home-defense--live-extension--35-phút) hoặc [thiết kế hệ thống · 40 phút](15_ai_era_mock_drills.md#drill-3--global--enterprise-system-design--ai-ready-data--40-phút) |
 
 ## Cách trả lời có thể kiểm chứng
 
