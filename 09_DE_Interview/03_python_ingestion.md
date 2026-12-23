@@ -130,6 +130,8 @@ So cột nghiệp vụ sau chuẩn hóa có kiểm soát. Tách checksum byte đ
 
 ## Q24 · Chuyên sâu
 
+[Tập trả lời W1–W2](19_watermark_cases.md#w1--api-đơn-hàng-bản-sửa-đến-muộn-và-lỗi-giữa-hai-trang) với ảnh API hết hạn, trang trùng timestamp và khoảng nạp bị thiếu.
+
 **Tiến trình chết sau khi ghi file nhưng trước khi lưu watermark. Tránh mất và nhân dữ liệu thế nào?**
 
 <details>

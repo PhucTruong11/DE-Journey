@@ -40,6 +40,8 @@ Với 1% ca dương, đoán tất cả âm cũng đạt 99%. Xem precision, reca
 
 ## Q67 · Ứng dụng
 
+[C5 · Chọn đúng bản dữ liệu khi chấm lúc 06:30](20_decision_cases.md#c5--ml-đánh-giá-rất-cao-triển-khai-lại-tệ) và giải thích khi nào cần đổi model.
+
 **Snapshot 10:00 được sửa lúc 12:00. Chấm điểm 11:00 dùng giá nào?**
 
 <details>

@@ -76,6 +76,8 @@ Rerun chỉ xét 282 cặp trong cửa sổ ngắn. Muốn kết luận phải x
 
 ## Q61 · Ứng dụng
 
+[W3 · Lần theo ID bị bỏ sót tới tỷ lệ so sánh](19_watermark_cases.md#w3--raw-có-id-nhưng-silver-thiếu-sau-backfill). Thử cả trường hợp một event nối hai phiên.
+
 **Vì sao LapLapTech có hai lookback 2 giờ mà vẫn mất event sau backfill?**
 
 <details>

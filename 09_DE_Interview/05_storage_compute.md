@@ -58,6 +58,8 @@ Nếu rất nhiều ID, dễ sinh thư mục và file nhỏ. Thử phân vùng t
 
 ## Q36 · Ứng dụng
 
+[C3 · Bảo vệ phương án xử lý lệch khóa](20_decision_cases.md#c3--spark-chậm-tăng-máy-liệu-có-kịp) khi không thể tăng RAM.
+
 **Stage Spark có 199 task 5 giây, một task 3 phút. Xử lý thế nào?**
 
 <details>
