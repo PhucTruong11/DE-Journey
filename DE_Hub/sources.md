@@ -54,6 +54,8 @@
 
 ## AI/ML trong DE → đối chiếu thiết kế với mã
 
+[VinUni](https://vinuni.edu.vn/aithucchien/) công bố mục tiêu, quy trình tuyển chọn và cấu trúc chương trình AI Thực chiến. [Lịch ôn và bài tự kiểm](../06_AI_ML_For_DE/vinuni/README.md) do thư viện tự biên soạn. Đối chiếu phần toán với [Mathematics for Machine Learning](https://mml-book.github.io/) và phần đánh giá mô hình với [An Introduction to Statistical Learning](https://www.statlearning.com/).
+
 [Bảng đối chiếu bốn bài toán](../06_AI_ML_For_DE/cases/01_platform_comparison.md) liên kết tới đúng phiên bản README, tài liệu kiến trúc, DAG và mã huấn luyện đã tham khảo. Đường dẫn Agent Harness bị rút gọn nên giữ cả hai ứng viên có README trùng nhau.
 
 | Câu hỏi | Bài đọc và nguồn chuyên môn trong bài |

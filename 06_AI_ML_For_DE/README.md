@@ -1,5 +1,7 @@
 # AI/ML cho Data Engineer
 
+**[Chuẩn bị AI Thực chiến VinUni](vinuni/README.md)** · Làm [bài tự kiểm 45 phút](vinuni/01_self_assessment.md) để chọn phần cần ôn. Có lịch 7 ngày cho đầu vào và 8 tuần để đi từ toán tới demo AI cho DE.
+
 **Một khách hỏi “Mặt hàng này dễ bị trả không, và nếu trả thì áp dụng điều khoản nào?”** Hai vế cần hai nguồn bằng chứng. Nhóm vận hành có thể dùng mô hình dự đoán để ưu tiên kiểm tra. Bộ phận hỗ trợ phải dựa vào phiên bản chính sách áp dụng cho đơn. Nếu khách hỏi số lần trả đã ghi nhận, cần truy vấn số liệu đã đối soát.
 
 | Câu hỏi | Đường đi ngắn nhất | Đầu ra cần kiểm |
@@ -65,6 +67,15 @@ flowchart TD
 | [05 · Backend và triển khai](manual/05_serving_and_mlops.md) | Đưa model vào sử dụng và phục hồi khi sai thế nào? | Hợp đồng API, bản phát hành, drift và rollback |
 | [06 · Generative AI và RAG](manual/06_rag_pipeline.md) | Làm sao tìm đúng tài liệu còn hiệu lực? | Kho đoạn văn có quyền, chỉ mục và bộ kiểm truy xuất |
 | [07 · Agent và MCP](manual/07_agents_and_mcp.md) | Khi nào cho mô hình gọi công cụ? | Phạm vi quyền, luồng gọi, giới hạn và đánh giá |
+| [08 · Mạng nơ-ron và attention](manual/08_neural_networks_and_attention.md) | Mạng học và kết hợp thông tin giữa các token ra sao? | Tính một hàng attention và kiểm tác dụng của mask |
+
+## Toán nền tảng qua các quyết định của DE
+
+1. [Logic, tỷ lệ và hàm số](manual/math/00_logic_functions.md) · Khi nào được công bố một lô dữ liệu?
+2. [Vector và ma trận](manual/math/01_vectors_matrices.md) · Đảo thứ tự cột có thể làm sai dự đoán ra sao?
+3. [Xác suất và Bayes](manual/math/02_probability_bayes.md) · Bao nhiêu cảnh báo thực sự là lỗi?
+4. [Thống kê và độ bất định](manual/math/03_statistics.md) · Nên tính số mẫu theo dòng hay theo kỳ?
+5. [Đạo hàm và gradient](manual/math/04_gradients.md) · Mô hình học từ một lần dự báo sai như thế nào?
 
 **Core DE → ML.** Đọc 01, 02, 03 rồi 05. Có thể bắt đầu bằng SQL, một bảng feature theo ngày và một lần chấm điểm theo lô. Đọc thêm [Feast](../04_Data_Processing/07_Feast/manual/README.md) khi cần chia sẻ feature hoặc truy xuất trực tuyến.
 
@@ -74,5 +85,7 @@ flowchart TD
 
 - [Bốn bài toán tham khảo](cases/01_platform_comparison.md) nối ví điện tử, khách sạn, thương mại đa kênh và trợ lý phân tích với tài liệu hoặc mã nguồn cụ thể.
 - [Trợ lý phân tích laptop](cases/02_laptop_assistant.md) dùng dữ liệu giả lập để nối SQL, dự đoán, tìm tài liệu và kiểm câu trả lời. Đây là phương án thiết kế riêng.
+- [Dự báo lô trễ trước 07:00](cases/03_pipeline_delay.md) dựng dữ liệu đúng thời điểm và so hồi quy logistic với một ngưỡng theo phút.
+- [Trợ lý ca trực](cases/04_incident_assistant.md) tìm hướng dẫn xử lý sự cố, kiểm quyền đọc và từ chối trả lời khi thiếu bằng chứng.
 
 [Trở về lộ trình](../DE_Hub/README.md) · [Thư viện DE](../README.md)
