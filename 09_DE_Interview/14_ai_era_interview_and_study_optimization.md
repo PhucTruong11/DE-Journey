@@ -43,9 +43,9 @@ Không có thời gian học mọi công cụ cùng lúc. Hãy chia toàn bộ k
 
 | Năng lực | Mức độ cần đạt (không mở AI) | Học/Ôn ở đâu trong repo |
 | --- | --- | --- |
-| **SQL · Grain, JOIN, Window, NULL** | Tự viết sạch CTE, phát hiện fan-out, xử lý ties (`ROW_NUMBER`/`RANK`/`DENSE_RANK`), anti-join (`NOT EXISTS`), cutoff thời gian | [01_Foundation/02_SQL](../01_Foundation/02_SQL/manual/README.md) · [Q09–Q16](02_sql_modeling.md) |
+| **SQL · Grain, JOIN, Window, NULL** | Tự viết sạch CTE, phát hiện fan-out, xử lý ties (`ROW_NUMBER`/`RANK`/`DENSE_RANK`), anti-join (`NOT EXISTS`), cutoff thời gian | [01_Foundation/02_SQL](../01_Foundation/02_SQL/manual/README.md) · [Q09–Q16](02_sql_modeling.md#q09--cơ-bản) |
 | **SQL Performance & Internals** | Giải thích `EXPLAIN ANALYZE`, seq vs index scan, partition pruning, chi phí quét cột (BigQuery/ClickHouse/DuckDB) | [08_query_plan_and_cardinality.md](../01_Foundation/02_SQL/manual/08_query_plan_and_cardinality.md) |
-| **Python Core cho Data** | Dict/set/heap/iterator, streaming theo lô không nổ RAM, `Decimal` cho tiền, retry/backoff/timeout, checkpoint an toàn | [01_Foundation/01_Python](../01_Foundation/01_Python/manual/README.md) · [Q17–Q24](03_python_ingestion.md) |
+| **Python Core cho Data** | Dict/set/heap/iterator, streaming theo lô không nổ RAM, `Decimal` cho tiền, retry/backoff/timeout, checkpoint an toàn | [01_Foundation/01_Python](../01_Foundation/01_Python/manual/README.md) · [Q17–Q24](03_python_ingestion.md#q17--cơ-bản) |
 | **Data Modeling & Semantics** | Fact/Dim, grain 1 câu, Star/Galaxy/OBT, SCD Type 1/2, bitemporal (`valid` vs `recorded`), metric contract | [02_Data_Storage/03_Data_Warehouse](../02_Data_Storage/03_Data_Warehouse/manual/README.md) |
 | **Reliability & Idempotency** | Chống trùng, atomic publish, quarantine, reconciliation 2 chiều (khóa + số tiền), late-arriving data & lookback | [09_incremental_state_and_late_data.md](../04_Data_Processing/00_ELT_Flow/manual/09_incremental_state_and_late_data.md) |
 | **System Design & Back-of-the-envelope** | Tính dung lượng/ngày, `B / (μ − λ)`, chọn kiến trúc tối thiểu, đánh đổi chi phí–độ trễ–độ mới | [07_capacity_recovery_and_migration.md](../05_System_Design_And_Ops/manual/07_capacity_recovery_and_migration.md) |

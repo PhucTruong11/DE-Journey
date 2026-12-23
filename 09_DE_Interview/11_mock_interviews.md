@@ -1,5 +1,7 @@
 # 11 · Ba buổi phỏng vấn mô phỏng
 
+Để luyện riêng vòng hỏi sâu, chọn [4 case watermark](19_watermark_cases.md), [5 case bảo vệ quyết định](20_decision_cases.md) hoặc [12 bài SQL trực tiếp](21_sql/README.md).
+
 Một người đóng vai ứng viên và một người đưa dữ kiện theo từng mốc. Nếu tự luyện, chỉ đọc tới mốc hiện tại, nói thành tiếng và ghi quyết định ban đầu trước khi xem dữ kiện tiếp. Mọi mốc thời gian, chi phí và sự cố ở đây đều là giả lập.
 
 ## Buổi 1 · Junior · 35 phút · Tỷ lệ so sánh laptop
@@ -8,7 +10,7 @@ Một người đóng vai ứng viên và một người đưa dữ kiện theo 
 
 **Phút 5–15.** Bạn chỉ có event xem chi tiết và mở trang so sánh, mã phiên, mã thiết bị, giờ nhận và danh sách laptop. Một phiên có thể xem nhiều máy. Hãy vẽ từ dữ liệu thô tới chỉ số theo ngày. Chọn khóa và giải thích một phép JOIN nguy hiểm.
 
-**Phút 15–27.** Làm [SQL 3](10_live_coding.md) trên bảng sự kiện giả định khi thiếu mã phiên. Nêu điểm khác nếu công ty dùng phiên-ngày có sẵn.
+**Phút 15–27.** Làm [SQL 3](10_live_coding.md#sql-3--tách-phiên-khi-trùng-timestamp) trên bảng sự kiện giả định khi thiếu mã phiên. Nêu điểm khác nếu công ty dùng phiên-ngày có sẵn.
 
 **Phút 27–35.** Hai ngày có 8/10 và 18/90 phiên đủ điều kiện chạm cả hai trang. Trưởng nhóm nhận được báo cáo 50%. Giải thích trong 60 giây, sau đó đề xuất cách đo hiệu quả nút ở lần triển khai tới.
 
@@ -21,7 +23,7 @@ Trên bảng, vẽ event → cờ theo phiên-ngày → tổng cờ và mẫu s�
 
 **Truy vấn sâu hơn** — Nếu chỉ có giờ nhận, hai event cùng giây có thể sắp theo ID cho kết quả ổn định, nhưng thứ tự thao tác thật vẫn chưa được chứng minh. Trừ điểm nếu tự gọi đây là tỷ lệ mua.
 
-Ôn [Q01–08](01_business_grain.md) và [Q57, Q59](08_projects.md).
+Ôn [Q01–08](01_business_grain.md#q01--cơ-bản) và [Q57, Q59](08_projects.md#q57--cơ-bản).
 
 </details>
 
@@ -31,7 +33,7 @@ Trên bảng, vẽ event → cờ theo phiên-ngày → tổng cờ và mẫu s�
 
 **Phút 8–20.** Cả hai trang dùng cùng kỳ. Tổng đọc phiên 42, chi tiết dùng cache phiên 41. Nguồn lại vừa gửi một tệp sửa 6 đơn từ hôm kia. Tách hai vấn đề và nêu phép thử bác bỏ từng giả thuyết.
 
-**Phút 20–32.** Làm [SQL 2](10_live_coding.md). Nếu một đơn đổi ngày, khoanh vùng các bảng cần sửa. Giải thích vì sao source freshness đạt chưa đủ.
+**Phút 20–32.** Làm [SQL 2](10_live_coding.md#sql-2--khôi-phục-trạng-thái-tại-giờ-chốt). Nếu một đơn đổi ngày, khoanh vùng các bảng cần sửa. Giải thích vì sao source freshness đạt chưa đủ.
 
 **Phút 32–42.** Worker mất phản hồi ngay sau bước đổi phiên. Viết ra những bằng chứng cần đọc trước khi retry. Nếu không có đường xác minh, bạn xử lý thế nào?
 
@@ -47,7 +49,7 @@ Trên bảng, vẽ event → cờ theo phiên-ngày → tổng cờ và mẫu s�
 
 **Ví dụ lúc 07:15** — “Hai màn hình đơn hàng đang đọc khác phiên. Tạm dùng bản đã xác nhận lúc 06:30 cho phạm vi ghi trên báo cáo. Sáu điều chỉnh lịch sử đang được kiểm riêng. Đội dữ liệu sẽ cập nhật lại lúc 07:25.” Chỉ nêu bản 06:30 nếu thực sự có. Phòng ngừa bằng cache theo phiên, ghim phiên cho một lượt xem và kiểm từ quyền BI sau phát hành.
 
-Ôn [Q25–32](04_airflow_dbt.md), [Q48](06_streaming.md) và [ca trực](../05_System_Design_And_Ops/03_Observability/manual/01_pipeline_operations.md).
+Ôn [Q25–32](04_airflow_dbt.md#q25--cơ-bản), [Q48](06_streaming.md#q48--chuyên-sâu) và [ca trực](../05_System_Design_And_Ops/03_Observability/manual/01_pipeline_operations.md).
 
 </details>
 
@@ -71,7 +73,7 @@ Trên bảng, vẽ event → cờ theo phiên-ngày → tổng cờ và mẫu s�
 - Dừng mở rộng vì chưa giải thích được phân bổ. So cùng cutoff, đơn vị, mapping, bộ lọc, quyền và khóa đổi nhóm. Hai tỷ lệ đối dấu không tự triệt tiêu nếu quy mô gốc khác nhau. Ghi riêng ở đích mới đòi đồng bộ bù và xác minh trước khi quay lại.
 - Chín tháng tiết kiệm 4.500, thiếu 1.500 so với chi phí chuyển. Hòa vốn sau 12 tháng nếu giả định giữ nguyên. Có thể chọn thay đổi nhỏ trước, trừ khi yêu cầu bắt buộc về tái hiện, quyền hoặc độ trễ khiến phương án cũ không còn đáp ứng.
 
-Ôn [Q49–56](07_system_design_ops.md), [Q60, Q62](08_projects.md), [Q67–68](09_ml_behavior.md) và [bài tính dung lượng](../05_System_Design_And_Ops/manual/07_capacity_recovery_and_migration.md).
+Ôn [Q49–56](07_system_design_ops.md#q49--cơ-bản), [Q60, Q62](08_projects.md#q60--ứng-dụng), [Q67–68](09_ml_behavior.md#q67--ứng-dụng) và [bài tính dung lượng](../05_System_Design_And_Ops/manual/07_capacity_recovery_and_migration.md).
 
 </details>
 
