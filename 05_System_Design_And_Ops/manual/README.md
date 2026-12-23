@@ -16,6 +16,7 @@ Khi đã hiểu ba mặt bên dưới, dùng [bản thiết kế có số liệu
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     Q["Question + metric/grain"] --> A["Architecture + contracts"]
@@ -46,4 +47,4 @@ Không đoán stack từ trend. Với mỗi công nghệ, ghi một trách nhi�
 
 Đọc [các kiến trúc tham chiếu và cách ghép graph/evidence](01_reference_architectures.md), [metadata/quality/operations](../../04_Data_Processing/00_ELT_Flow/manual/06_metadata_quality_operations.md) và [roadmap tổng](../../DE_Hub/README.md). Phần graph phân biệt SQL query, dbt resources, Airflow DAG/assets và Spark execution; case điều tra nối IDs/artifacts tới release consumer thực sự đọc.
 
-[Phục hồi phân tán, outbox và quyền công bố](05_distributed_recovery.md) · [Case sản phẩm](../cases/product_funnel.md) · [Chỉ mục vận hành](../README.md).
+[Phục hồi phân tán, outbox và quyền công bố](05_distributed_recovery.md) · [FinOps & Security/IAM cho DE](08_finops_and_security_for_de.md) · [Ánh xạ AWS/GCP/Azure, IaC & K8s](09_cloud_mapping_iac_and_k8s.md) · [Case sản phẩm](../cases/product_funnel.md) · [Chỉ mục vận hành](../README.md).
