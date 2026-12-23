@@ -68,4 +68,4 @@ Mỗi hàng 5 điểm. Mỗi ý thể hiện được nhận 1 điểm. Người
 
 Mục tiêu tự luyện là đạt 8/10 ở từng vòng. Nếu còn làm sai tiền, để lộ dữ liệu, dùng thông tin tương lai hoặc tạo hiệu ứng lặp khi retry, làm lại case đó trước khi tăng độ khó. Đổi đúng một giả định ở lần sau và giải thích phần thiết kế nào còn giữ được.
 
-[Quay lại 40 câu theo công ty](../README.md) · [Ba buổi theo cấp độ](../../11_mock_interviews.md)
+[Quay lại 88 câu theo 11 công ty](../README.md) · [Ba buổi theo cấp độ](../../11_mock_interviews.md) · [Bản đồ 4 nhóm công ty VN](../../13_company_tiers_and_round_playbook.md) · [3 Drill thời đại AI](../../15_ai_era_mock_drills.md)

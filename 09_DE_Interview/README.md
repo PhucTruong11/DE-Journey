@@ -4,9 +4,11 @@
 
 [Thư viện DE](../README.md) · [Lộ trình Core và Advanced](../DE_Hub/README.md) · [Viết SQL và Python](10_live_coding.md) · [Phỏng vấn mô phỏng](11_mock_interviews.md)
 
-## 112 câu chính và 112 câu đào sâu
+**[Vòng phỏng vấn theo công ty (Vừa → Lớn, Local → Global)](13_company_tiers_and_round_playbook.md)** · **[Ôn luyện & phỏng vấn thời đại AI](14_ai_era_interview_and_study_optimization.md)** · **[3 bài Drill thực chiến AI](15_ai_era_mock_drills.md)**
 
-Thư viện gồm 72 câu theo kỹ năng và [40 câu mô phỏng theo 5 công ty tại Việt Nam](12_companies_vn/README.md). Mỗi câu có một câu hỏi tiếp. Đề theo công ty được biên soạn từ nguồn công khai, chưa được xác nhận là câu hỏi tuyển dụng thực tế.
+## 160 câu chính và 160 câu đào sâu
+
+Thư viện gồm 72 câu theo kỹ năng và [88 câu mô phỏng theo 11 công ty tại Việt Nam](12_companies_vn/README.md) (trải từ công ty vừa/tăng trưởng đến tập đoàn nội địa, outsourcing/consulting và MNC/GCC toàn cầu). Mỗi câu có một câu hỏi tiếp. Đề theo công ty được biên soạn từ nguồn công khai, chưa được xác nhận là câu hỏi tuyển dụng thực tế.
 
 ### Theo kỹ năng · Q01–Q72
 
@@ -24,7 +26,7 @@ Mỗi nhóm có 2 câu cơ bản, 3 câu ứng dụng và 3 câu chuyên sâu. M
 | Q57–Q64 | [Bảo vệ LapLapTech và Stock_Prediction](08_projects.md) | Bằng chứng từ hai case study, lookback và độ phủ |
 | Q65–Q72 | [AI/ML, giao tiếp và trách nhiệm](09_ml_behavior.md) | Rò rỉ dữ liệu tương lai, RAG, bất đồng và báo sự cố |
 
-### Theo công ty · Q73–Q112
+### Theo công ty · Q73–Q160
 
 **[Luyện 3 vòng theo từng công ty](12_companies_vn/rounds/README.md)** · 5 case có sơ đồ kiến trúc, tình huống system design, 5 bài SQL và 5 bài Python mới. Có lời giải, cách trả lời và phiếu chấm từng vòng.
 
@@ -35,6 +37,12 @@ Mỗi nhóm có 2 câu cơ bản, 3 câu ứng dụng và 3 câu chuyên sâu. M
 | Q89–Q96 | [FPT Software](12_companies_vn/03_fpt_software.md) | Chuyển dữ liệu, kiểm thử nghiệm thu và trao đổi với khách hàng |
 | Q97–Q104 | [NAB Innovation Centre Vietnam](12_companies_vn/04_nab.md) | Chỉ số vận hành, lineage và phỏng vấn song ngữ |
 | Q105–Q112 | [Viettel](12_companies_vn/05_viettel.md) | Dữ liệu IoT, tải đỉnh và cảnh báo |
+| Q113–Q120 | [Haravan](12_companies_vn/06_haravan.md) | SaaS thương mại đa kênh, BigQuery cost & multi-tenant |
+| Q121–Q128 | [Home Credit Vietnam](12_companies_vn/07_home_credit.md) | Point-in-time credit features, PII vault & Databricks |
+| Q129–Q136 | [KMS Technology](12_companies_vn/08_kms_technology.md) | Migration theo wave, client English & review PR |
+| Q137–Q144 | [VinFast](12_companies_vn/09_vinfast.md) | Telemetry EV, Data Products `360` & MCP server |
+| Q145–Q152 | [Shopee](12_companies_vn/10_shopee.md) | Flash sale, Spark skew, voucher & CDC |
+| Q153–Q160 | [Global Fashion Group](12_companies_vn/11_global_fashion_group.md) | Đa thị trường FX/returns, governance & AI-ready (EN) |
 
 [Luyện 45 phút theo công ty và so sánh cách xử lý cùng một sự cố](12_companies_vn/README.md)
 
@@ -47,6 +55,8 @@ Mỗi nhóm có 2 câu cơ bản, 3 câu ứng dụng và 3 câu chuyên sâu. M
 | 60 phút điều tra lỗi | [Q28, Q32](04_airflow_dbt.md) → [Q46, Q48](06_streaming.md) → [buổi 2](11_mock_interviews.md) |
 | 90 phút thiết kế hệ thống | [Q36, Q38, Q40](05_storage_compute.md) → [Q51, Q55, Q56](07_system_design_ops.md) → [buổi 3](11_mock_interviews.md) |
 | 30 phút vòng quản lý | [Q06, Q08](01_business_grain.md) → [Q70–72](09_ml_behavior.md). Nêu trách nhiệm cá nhân, lựa chọn đã bỏ và điều đã học |
+| 45 phút chuẩn bị thời đại AI | [Ma trận 80/20 & playbook AI](14_ai_era_interview_and_study_optimization.md) → [Drill 1–3](15_ai_era_mock_drills.md) (bắt lỗi ngầm, Defense, AI-ready data) |
+| 30 phút định vị loại công ty | [Bản đồ 4 nhóm công ty VN (Vừa → Lớn, Local → Global)](13_company_tiers_and_round_playbook.md) → chọn [bộ case phù hợp](12_companies_vn/rounds/README.md) |
 
 ## Cách trả lời có thể kiểm chứng
 

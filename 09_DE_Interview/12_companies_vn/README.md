@@ -1,10 +1,12 @@
 # 12 · Phỏng vấn Data Engineer theo công ty tại Việt Nam
 
-**40 câu chính, 40 câu hỏi tiếp và 5 bài SQL nằm trong các câu chính.** Q73–Q112 nối tiếp [72 câu theo kỹ năng](../README.md). Mỗi chương có 2 câu cơ bản, 3 câu ứng dụng và 3 câu chuyên sâu. Mở gợi ý sau khi trả lời, rồi thử xử lý giả định mới trước khi mở đáp án thứ hai.
+**88 câu chính, 88 câu hỏi tiếp và 11 bài SQL nằm trong các câu chính.** Q73–Q160 nối tiếp [72 câu theo kỹ năng](../README.md). Mỗi chương có 2 câu cơ bản, 3 câu ứng dụng và 3 câu chuyên sâu. Mở gợi ý sau khi trả lời, rồi thử xử lý giả định mới trước khi mở đáp án thứ hai.
 
 ## Chọn bộ đề
 
-**[Luyện trọn 3 vòng trong 90 phút](rounds/README.md)** · 25 phút vẽ kiến trúc, 25 phút giải tình huống hệ thống và 40 phút viết SQL cùng Python. Mỗi case có sơ đồ Mermaid, hướng trả lời thành tiếng, dữ kiện thay đổi và lời giải ẩn. Bộ này bổ sung 10 bài coding riêng ngoài 5 câu SQL trong Q73–Q112.
+**[Luyện trọn 3 vòng trong 90 phút](rounds/README.md)** · 25 phút vẽ kiến trúc, 25 phút giải tình huống hệ thống và 40 phút viết SQL cùng Python. Mỗi case có sơ đồ Mermaid, hướng trả lời thành tiếng, dữ kiện thay đổi và lời giải ẩn. Bộ này bổ sung 10 bài coding riêng ngoài 11 câu SQL trong Q73–Q160.
+
+Xem thêm [bản đồ 4 nhóm công ty tại VN (Vừa → Lớn, Local → Global)](../13_company_tiers_and_round_playbook.md) và [lộ trình phỏng vấn thời đại AI](../14_ai_era_interview_and_study_optimization.md).
 
 [MoMo · chốt doanh số](rounds/01_momo.md) · [VNGGames · top K](rounds/02_vnggames.md) · [FPT Software · chuyển công nợ](rounds/03_fpt_software.md) · [NAB · báo cáo song ngữ](rounds/04_nab.md) · [Viettel · cảnh báo](rounds/05_viettel.md)
 
@@ -15,6 +17,12 @@
 | Q89–Q96 | [FPT Software](03_fpt_software.md) | Chốt mapping và điều kiện chuyển dữ liệu của khách hàng | Q91 · tìm dòng thiếu, dư, lệch |
 | Q97–Q104 | [NAB Innovation Centre Vietnam](04_nab.md) | Giải trình thay đổi chỉ số vận hành bằng tiếng Anh | Q99 · tính tỷ lệ triển khai có sự cố |
 | Q105–Q112 | [Viettel](05_viettel.md) | Phân biệt thiết bị dừng với log tới trễ, tránh phát phiếu trùng | Q107 · phát hiện phút bị thiếu |
+| Q113–Q120 | [Haravan](06_haravan.md) | Đồng bộ đơn đa kênh, tối ưu chi phí BigQuery & multi-tenant | Q115 · `net_units` tránh lọc trước `QUALIFY` |
+| Q121–Q128 | [Home Credit Vietnam](07_home_credit.md) | Dữ liệu tín dụng đúng thời điểm, PII vault & Spark/Databricks | Q123 · feature quá hạn point-in-time |
+| Q129–Q136 | [KMS Technology](08_kms_technology.md) | Chuyển kho theo wave, kiểm soát phạm vi & bàn giao khách Mỹ | Q131 · đối soát `src` vs `tgt` giữ cả `0` |
+| Q137–Q144 | [VinFast](09_vinfast.md) | Telemetry xe điện, Data Products `360` & MCP server an toàn | Q139 · `kWh` trụ sạc xử lý trùng/reset |
+| Q145–Q152 | [Shopee](10_shopee.md) | Flash sale, Spark skew, CDC delete & phân tầng phục hồi | Q147 · GMV/voucher tránh fan-out |
+| Q153–Q160 | [Global Fashion Group](11_global_fashion_group.md) | Đa thị trường/tiền tệ, governance & dữ liệu AI-ready (EN) | Q155 · tỷ lệ hoàn & doanh thu quy EUR |
 
 ## Nguồn và giới hạn
 
@@ -23,6 +31,7 @@
 - Với MoMo, VNGGames và NAB, phạm vi bám theo mô tả của các vị trí cụ thể. Tin tuyển dụng có thể đã đóng. Đối chiếu lại với JD bạn nhận khi ứng tuyển.
 - Với FPT Software, phần chuyển dữ liệu dựa trên case study công khai. Nguồn ứng viên ẩn danh được ghi riêng và chỉ gợi ý chủ đề để luyện.
 - Với Viettel, phần IoT phát triển từ tài liệu sản phẩm của Viettel AI. Không suy ra quy trình tuyển dụng hoặc hạ tầng nội bộ từ tài liệu này.
+- Với Haravan, Home Credit Vietnam, KMS Technology, VinFast, Shopee và Global Fashion Group, câu hỏi được biên soạn theo bối cảnh công khai (trang chủ, careers/cloud case study và xu hướng JD thị trường); không xác nhận là đề tuyển dụng nội bộ.
 
 ## Một buổi tự luyện 45 phút
 
