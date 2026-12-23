@@ -24,6 +24,7 @@
 ---
 config:
   look: classic
+  htmlLabels: false
 ---
 flowchart LR
     C["Code + pinned dependencies"] --> I["Versioned image"]
@@ -47,6 +48,20 @@ Lần chạy lại cùng image chưa bảo đảm cùng input hoặc output: sou
 - Secrets truyền qua cơ chế runtime phù hợp; biến môi trường không tự bảo đảm bí mật nếu bị inspect/log.
 - Cần biết image có tương thích OS/CPU/runtime không; “cùng image” không có nghĩa mọi môi trường đều giống tuyệt đối.
 - Chỉ thêm container khi nó giải quyết quản lý môi trường/deployment; kiến trúc DE không bắt buộc Kubernetes.
+
+## Checklist Dockerfile & Compose chuẩn cho DE
+
+- **`.dockerignore` bắt buộc:** loại `.git`, `.venv`, `__pycache__`, `.env`, `.data/`, file CSV/Parquet mẫu lớn để image nhẹ và không lọt secrets.
+- **Tối ưu layer caching:** copy `requirements.txt` (hoặc `pyproject.toml`) và `pip install` **trước** khi `COPY . .` — sửa code không phải cài lại toàn bộ thư viện.
+- **Multi-stage & image gọn:** ưu tiên `python:3.12-slim` (kiểm tương thích wheel C/Arrow), pin phiên bản thư viện rõ ràng.
+- **Chạy non-root user:** tránh chạy tiến trình ETL bằng `root` trong container production.
+- **Debug Compose nhanh:**
+  ```bash
+  docker compose ps
+  docker compose logs -f --tail=100 airflow-worker
+  docker compose exec db psql -U postgres -d analytics -c "\dt"
+  ```
+- **Healthcheck trước khi chạy phụ thuộc:** dùng `depends_on: { db: { condition: service_healthy } }` để worker không crash lúc Postgres mới khởi động.
 
 ## Khi nào đã hiểu?
 
